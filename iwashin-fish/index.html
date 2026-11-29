@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#e9f8ff">
+ <meta name="theme-color" content="#e9f8ff">
+<meta name="description" content="イワシんを動かして氷見の港で釣りを楽しみ、丸干し・塩干し・みりん干しに加工しよう。">
 <title>イワシん！氷見のおさかな釣り</title>
 <style>
 :root{--navy:#123c63;--blue:#1689c9;--sky:#dff5ff;--deep:#075985;--gold:#ffcf55;--coral:#ff806c;--ink:#183b59;--paper:#fff;--muted:#55758e;--green:#238769;--shadow:0 8px 24px #0e5b7c18}
@@ -22,6 +23,18 @@
 .record-list{display:grid;gap:8px}.record-row{display:flex;align-items:center;gap:9px;padding:10px;border-radius:13px;background:#f7fbfc}.record-row span:nth-child(2){flex:1;font-weight:800}.record-row small{display:block;color:var(--muted);font-weight:500;font-size:11px}.record-row strong{font-size:13px;color:var(--navy)}
 .modal-backdrop{position:fixed;inset:0;z-index:10;background:#092d43a8;display:grid;place-items:center;padding:18px}.modal{width:min(100%,420px);background:white;border-radius:24px;padding:22px;text-align:center;box-shadow:0 18px 60px #03273e55;animation:pop .22s ease-out}.modal img{width:90px;height:95px;object-fit:contain}.modal .bigfish{font-size:54px}.modal h2{margin:3px 0 6px;color:var(--navy)}.modal p{color:#496a80;line-height:1.6;margin:6px 0}.modal .fact{margin:14px 0;background:#eff9fc;padding:12px;border-radius:14px;text-align:left;font-size:14px}.modal button{border:0;background:var(--blue);color:white;font-weight:900;padding:12px 22px;border-radius:14px;min-height:46px}@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 footer{padding:4px 5px 8px;text-align:center;color:#628298;font-size:11px;line-height:1.55}
+/* Playable Himi harbor field: the generated art is a real scene, with Iwashin and game objects layered above it. */
+.game-scene{position:relative;isolation:isolate;overflow:hidden;height:320px;border-radius:20px;margin:10px 0 12px;border:1px solid #a8d3de;background:#73c8dd url('himi-port-field.webp') center center/cover no-repeat;box-shadow:inset 0 -32px 45px #083f4a22}
+.game-scene:after{content:"";position:absolute;z-index:0;inset:72% 0 0;background:linear-gradient(180deg,transparent,#0b47554a);pointer-events:none}
+.field-tag{position:absolute;z-index:4;left:11px;top:10px;padding:7px 10px;border-radius:11px;background:#fffefaed;color:#123c63;font-size:13px;font-weight:900;box-shadow:0 2px 8px #092d4322}
+.player{position:absolute;z-index:3;width:76px;height:86px;object-fit:contain;left:var(--px,18%);top:var(--py,62%);transform-origin:center;filter:drop-shadow(0 5px 3px #06384d68);transition:left .18s ease-out,top .18s ease-out,transform .16s}
+.player.face-left{transform:scaleX(-1)}.player.walking{animation:step .18s infinite alternate}@keyframes step{to{translate:0 -3px}}
+.held-rod{position:absolute;z-index:4;left:calc(var(--px,18%) + 39px);top:calc(var(--py,62%) + 19px);font-size:26px;filter:drop-shadow(0 2px 1px #164357);pointer-events:none;transition:left .18s,top .18s}
+.cast-line{position:absolute;z-index:2;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.cast-line path{stroke:#fffdf4;stroke-width:1.15;stroke-dasharray:3 2;filter:drop-shadow(0 1px 1px #164357);opacity:0;transition:opacity .2s}.game-scene.casting .cast-line path{opacity:.95}
+.bobber{position:absolute;z-index:3;left:69%;top:40%;font-size:25px;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 2px #082b47);opacity:0;transition:left .2s,top .2s,opacity .2s}.game-scene.casting .bobber{opacity:1}.bobber.bite{animation:bob .24s infinite alternate}.scene-message{position:absolute;z-index:5;left:12px;right:12px;bottom:10px;text-align:center;color:#fff;font-weight:900;font-size:14px;text-shadow:0 2px 4px #063044;min-height:22px;pointer-events:none}
+.field-actions{display:grid;grid-template-columns:122px minmax(0,1fr);align-items:center;gap:12px}.direction-pad{display:grid;grid-template-columns:repeat(3,38px);grid-template-rows:repeat(2,38px);gap:3px;justify-content:center}.direction-pad button{border:1px solid #b9dae5;background:#f4fbff;border-radius:11px;font-size:20px;font-weight:900;color:#12466c;box-shadow:0 2px 0 #c4e0e8;touch-action:manipulation;min-height:38px}.direction-pad button:active{transform:translateY(2px);box-shadow:none}.direction-pad [data-dir="up"]{grid-column:2;grid-row:1}.direction-pad [data-dir="left"]{grid-column:1;grid-row:2}.direction-pad [data-dir="down"]{grid-column:2;grid-row:2}.direction-pad [data-dir="right"]{grid-column:3;grid-row:2}.field-action-copy{min-width:0}.field-action-copy .castrow{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}.field-action-copy .status{font-size:12px;min-height:32px}.field-hint{font-size:12px;color:#587990;margin:9px 0 0;line-height:1.45}
+.process-options{display:grid;gap:8px;margin:14px 0}.process-choice{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:10px;text-align:left;border:1.5px solid #d5e9ef;border-radius:15px;background:#f8fcfd;padding:10px 12px;min-height:65px}.process-choice:active{transform:scale(.99)}.process-choice .method-icon{font-size:29px}.process-choice strong{display:block;color:#123c63}.process-choice small{display:block;color:#55758e;font-size:12px;margin-top:2px}.process-choice .go{font-size:12px;color:#1689c9;font-weight:900}.product-badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.product-badges span{background:#eaf8f3;color:#27745f;border-radius:99px;padding:6px 9px;font-size:12px;font-weight:850}.product-card{display:flex;align-items:center;gap:11px;padding:12px 13px;border:1px solid #d8e9ed;border-radius:15px;background:#f8fcfd}.product-card+.product-card{margin-top:8px}.product-card .product-icon{font-size:29px}.product-card strong{color:#123c63}.product-card small{display:block;color:#55758e;margin-top:3px}
+@media(max-width:430px){.game-scene{height:285px;background-position:center center}.player{width:66px;height:78px}.held-rod{left:calc(var(--px,18%) + 33px);font-size:23px}.field-actions{grid-template-columns:112px minmax(0,1fr);gap:8px}.direction-pad{grid-template-columns:repeat(3,35px);grid-template-rows:repeat(2,35px)}.direction-pad button{min-height:35px}.cast{padding:12px 10px;font-size:14px}.panel h2{font-size:17px}}
 @media(min-width:600px){.shell{padding:18px 20px 32px}.scene{height:270px}.panel{padding:20px}.hero{padding:25px 26px}.hero img{width:155px;height:168px}.hero h1{margin-right:140px}}
 @media(max-width:370px){.shell{padding-left:10px;padding-right:10px}.topbar{gap:7px}.back{padding:8px 9px;font-size:13px}.title{font-size:12px}.hero{padding:16px}.hero h1{font-size:22px;margin-right:92px}.hero img{width:112px;height:128px}.pill{padding:8px}.pill strong{font-size:15px}.panel{padding:13px}.choice{padding:8px 6px}.choice strong{font-size:13px}.scene{height:205px}}
 @media(max-width:420px){.brand{display:none}}
@@ -48,6 +61,7 @@ footer{padding:4px 5px 8px;text-align:center;color:#628298;font-size:11px;line-h
     <button class="tab" role="tab" aria-selected="true" data-tab="fish">🎣 つり</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="book">📖 図かん</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="log">📝 つり手ちょう</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="products">🍱 かこう</button>
   </nav>
   <main id="view"></main>
   <footer>あそんだ記録はこの端末に保存されます。魚の出現や釣り方はゲーム用の演出です。</footer>
@@ -67,36 +81,44 @@ footer{padding:4px 5px 8px;text-align:center;color:#628298;font-size:11px;line-h
  const spots=[{id:'port',name:'港',emoji:'⚓',desc:'魚が集まる港のそば',unlock:0},{id:'coast',name:'海辺',emoji:'🏖️',desc:'砂地の魚をねらおう',unlock:3},{id:'offshore',name:'沖合',emoji:'⛵',desc:'大物に出会えるかも',unlock:5}];
  const baits=[{id:'えび',name:'えび',emoji:'🦐',desc:'いろんな魚に人気'},{id:'むし',name:'ごかい',emoji:'🪱',desc:'海底の魚をねらう'},{id:'こざかな',name:'こざかな',emoji:'🐟',desc:'大物・イカにおすすめ'}];
  const key='iwashinFishing_v1';
- const blank=()=>({total:0,points:0,catches:{},records:[],best:0});
- let state=load(),tab='fish',spot='port',bait='えび',phase='idle',biteTimer=null,biteFish=null,sceneText='エサをえらんで「つりをはじめる」をおしてね！';
+ const blank=()=>({total:0,points:0,catches:{},records:[],best:0,rawFish:[],products:[]});
+ const methods=[{id:'maruboshi',name:'丸干し',icon:'☀️',desc:'魚の形をそのまま生かして、干物にしよう。'},{id:'shio',name:'塩干し',icon:'🧂',desc:'塩で味つけして、すっきりした干物に。'},{id:'mirin',name:'みりん干し',icon:'🍯',desc:'みりんだれをぬって、ごまをふろう。'}];
+ let state=load(),tab='fish',spot='port',bait='えび',phase='idle',biteTimer=null,biteFish=null,sceneText='矢印でイワシんを動かして、釣り場へ行こう！',playerPos={x:18,y:57,dir:'right'};
  const view=document.getElementById('view'), modalRoot=document.getElementById('modalRoot');
- function load(){try{const raw=JSON.parse(localStorage.getItem(key)||'null');if(!raw||typeof raw!=='object')return blank();return{...blank(),...raw,catches:raw.catches||{},records:Array.isArray(raw.records)?raw.records:[]}}catch(_){return blank()}}
+ function load(){try{const raw=JSON.parse(localStorage.getItem(key)||'null');if(!raw||typeof raw!=='object')return blank();return{...blank(),...raw,catches:raw.catches||{},records:Array.isArray(raw.records)?raw.records:[],rawFish:Array.isArray(raw.rawFish)?raw.rawFish:[],products:Array.isArray(raw.products)?raw.products:[]}}catch(_){return blank()}}
  function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(_){}}
  function seenCount(){return fishData.filter(f=>(state.catches[f.id]||0)>0).length}
  function updateHud(){document.getElementById('totalCatch').textContent=`${state.total}匹`;document.getElementById('bookCount').textContent=`${seenCount()} / ${fishData.length}`;document.getElementById('points').textContent=state.points}
  function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
  function render(){
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
-  if(tab==='fish')renderFishing();else if(tab==='book')renderBook();else renderLog();
+  if(tab==='fish')renderFishing();else if(tab==='book')renderBook();else if(tab==='products')renderProducts();else renderLog();
   updateHud();
  }
  function renderFishing(){
-  const loc=spots.find(s=>s.id===spot)||spots[0];
-  const caught3=seenCount()>=3,caught5=seenCount()>=5;
+  const loc=spots.find(s=>s.id===spot)||spots[0],caught3=seenCount()>=3,caught5=seenCount()>=5;
   const progress=Math.min(state.total,3),done=state.total>=3;
   view.innerHTML=`
-   <section class="panel"><h2>① つり場をえらぼう</h2><p class="sub">魚が集まる場所を選んでね。魚を集めると、新しい場所が開くよ。</p>
-    <div class="locations">${spots.map(s=>{const locked=(s.id==='coast'&&!caught3)||(s.id==='offshore'&&!caught5);return `<button class="choice ${spot===s.id?'active':''} ${locked?'locked':''}" data-spot="${s.id}" ${locked?'disabled':''}><strong><span class="emoji">${s.emoji}</span>${s.name}${locked?' 🔒':''}</strong><small>${locked?`図かん ${s.unlock}種類で開く`:s.desc}</small></button>`}).join('')}</div>
-   </section>
-   <section class="panel"><h2>② エサをえらぼう</h2><div class="bait-row">${baits.map(b=>`<button class="choice ${bait===b.id?'active':''}" data-bait="${b.id}"><strong><span class="emoji">${b.emoji}</span>${b.name}</strong><small>${b.desc}</small></button>`).join('')}</div>
-    <div class="scene" aria-label="氷見の海の釣り場"><span class="sun"></span><i class="mountain m1"></i><i class="mountain m2"></i><i class="mountain m3"></i><i class="island"></i><span class="boat">⛵</span><span class="waterline"></span><span class="scene-label">${loc.emoji} 氷見の${loc.name}</span><span class="float ${phase==='bite'?'bite':''}" aria-hidden="true">${phase==='bite'?'🔴':'🔴'}</span><span class="scene-message" aria-live="polite">${esc(sceneText)}</span></div>
-    <div class="castrow"><button class="cast" id="castBtn" ${phase==='waiting'?'disabled':''}>${phase==='bite'?'🎣 いまだ！ タップ！':phase==='waiting'?'🌊 あたりをまってね…':'🎣 つりをはじめる'}</button><div class="status" id="status">${phase==='bite'?'ウキがしずんだ！ すぐにタップ！':phase==='waiting'?'ウキを見てね…':'1回のつりはすぐ遊べるよ。'}</div></div>
-    <p class="tip">💡 ${bait==='えび'?'イワシやアジなど、いろんな魚をねらえるよ。':bait==='むし'?'キスやカレイをねらうなら、このエサ！':'大きな魚やイカに出会えるかも！'}</p>
-   </section>
+   <section class="panel"><h2>① つり場をえらぼう</h2><p class="sub">魚が集まる場所を選んでね。魚を集めると、新しい場所が開くよ。</p><div class="locations">${spots.map(s=>{const locked=(s.id==='coast'&&!caught3)||(s.id==='offshore'&&!caught5);return `<button class="choice ${spot===s.id?'active':''} ${locked?'locked':''}" data-spot="${s.id}" ${locked?'disabled':''}><strong><span class="emoji">${s.emoji}</span>${s.name}${locked?' 🔒':''}</strong><small>${locked?`図かん ${s.unlock}種類で開く`:s.desc}</small></button>`}).join('')}</div></section>
+   <section class="panel"><h2>② イワシんを動かそう</h2><p class="sub">矢印ボタンかキーボードで動かせるよ。海のそばで釣りをしよう！</p>
+    <div id="fishingScene" class="game-scene ${phase==='waiting'||phase==='bite'?'casting':''} ${spot}" aria-label="斜め上から見た氷見の港の釣り場">
+      <span class="field-tag">${loc.emoji} 氷見の${loc.name}</span>
+      <svg class="cast-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="castPath" d="M25 72 Q48 45 69 42"/></svg>
+      <img class="player ${playerPos.dir==='left'?'face-left':''} ${phase==='moving'?'walking':''}" id="player" src="iwashin-player.webp" alt="釣り場を歩くイワシん" style="--px:${playerPos.x}%;--py:${playerPos.y}%">
+      <span class="held-rod" aria-hidden="true" style="--px:${playerPos.x}%;--py:${playerPos.y}%">🎣</span>
+      <span class="bobber ${phase==='bite'?'bite':''}" aria-hidden="true">${phase==='bite'?'🔴❗':'🔴'}</span>
+      <span class="scene-message" aria-live="polite">${esc(sceneText)}</span>
+    </div>
+    <div class="field-actions"><div class="direction-pad" aria-label="移動操作"><button data-dir="up" aria-label="上へ移動">↑</button><button data-dir="left" aria-label="左へ移動">←</button><button data-dir="down" aria-label="下へ移動">↓</button><button data-dir="right" aria-label="右へ移動">→</button></div>
+      <div class="field-action-copy"><div class="castrow"><button class="cast" id="castBtn" ${phase==='waiting'?'disabled':''}>${phase==='bite'?'🎣 いまだ！ ひいて！':phase==='waiting'?'🌊 あたりをまってね…':'🎣 つりざおを投げる'}</button><div class="status" id="status">${phase==='bite'?'ウキがしずんだ！ すぐにボタン！':phase==='waiting'?'ウキを見てね…':'海のそばで投げてみよう。'}</div></div></div>
+    </div><p class="field-hint">💡 マウス・指で矢印を押すか、パソコンならW・A・S・Dでも歩けるよ。</p>
+    <h2 style="margin-top:18px">③ エサをえらぼう</h2><div class="bait-row">${baits.map(b=>`<button class="choice ${bait===b.id?'active':''}" data-bait="${b.id}"><strong><span class="emoji">${b.emoji}</span>${b.name}</strong><small>${b.desc}</small></button>`).join('')}</div></section>
    <section class="panel"><div class="mission"><span class="mission-icon">🎯</span><div class="mission-copy"><strong>きょうのミッション：魚を3匹つろう</strong><small>${done?'クリア！ つりポイントをもらったよ。':`${progress} / 3匹`}</small><div class="progress"><i style="width:${Math.round(progress/3*100)}%"></i></div></div><span class="reward">${done?'達成！':'＋10pt'}</span></div></section>`;
-  view.querySelectorAll('[data-spot]').forEach(b=>b.addEventListener('click',()=>{spot=b.dataset.spot;sceneText=`${spots.find(s=>s.id===spot).name}でつってみよう！`;render()}));
+  view.querySelectorAll('[data-spot]').forEach(b=>b.addEventListener('click',()=>{spot=b.dataset.spot;sceneText=`${spots.find(s=>s.id===spot).name}の釣り場へ移動したよ。`;render()}));
   view.querySelectorAll('[data-bait]').forEach(b=>b.addEventListener('click',()=>{bait=b.dataset.bait;render()}));
+  view.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>movePlayer(b.dataset.dir)));
   document.getElementById('castBtn').addEventListener('click',cast);
+  updateCastLine();
  }
  function renderBook(){
   view.innerHTML=`<section class="panel"><h2>おさかな図かん</h2><p class="sub">つった魚が図かんにふえていくよ。まだ出会っていない魚は、つり場やエサを変えてみよう！</p><div class="fish-grid">${fishData.map(f=>{let n=state.catches[f.id]||0;return `<article class="fish-card ${n?'':'unknown'}"><span class="fish-icon">${n?f.emoji:'❔'}</span><div><h3>${n?f.name:'？？？'}</h3><p>${n?esc(f.fact):'まだ出会っていない魚'}</p><span class="count">${n?`つった数：${n}匹`:f.habitat+'で会えるかも'}</span></div></article>`}).join('')}</div></section><section class="panel"><h2>氷見の海をもっと知ろう</h2><p class="sub">氷見の魚や海の話を、ゲームの中で少しずつ集めていこう。魚の豆知識は図かんの魚カードをタップすると、くわしく読めるよ。</p></section>`;
@@ -108,6 +130,45 @@ footer{padding:4px 5px 8px;text-align:center;color:#628298;font-size:11px;line-h
   <section class="panel"><h2>記録</h2><div class="record-list"><div class="record-row">🏆 <span>いちばん大きい魚</span><strong>${state.best?`${state.best}cm`:'—'}</strong></div><div class="record-row">🐟 <span>つった魚の数</span><strong>${state.total}匹</strong></div><div class="record-row">📖 <span>図かんの魚</span><strong>${seenCount()} / ${fishData.length}種類</strong></div></div><button id="resetBtn" style="margin-top:13px;border:1px solid #d8e7ed;background:white;color:#7890a0;padding:9px 12px;border-radius:11px;font-weight:750">記録をリセット</button></section>`;
   document.getElementById('resetBtn').addEventListener('click',()=>{if(confirm('釣りの記録を消しますか？この操作は元に戻せません。')){state=blank();save();tab='fish';render()}});
  }
+ function renderProducts(){
+  const pending=state.rawFish||[],products=state.products||[];
+  view.innerHTML=`<section class="panel"><h2>つった魚を加工しよう</h2><p class="sub">魚を丸干し・塩干し・みりん干しにして、加工品コレクションに集めよう。</p>${pending.length?pending.map(p=>{const f=fishData.find(x=>x.id===p.id)||fishData[0];return `<div class="product-card"><span class="product-icon">${f.emoji}</span><div style="flex:1"><strong>${f.name}　${p.size}cm</strong><small>まだ加工していない魚</small></div><button class="cast" style="flex:0 0 auto;padding:10px 12px;min-height:42px" data-process-raw="${esc(p.uid)}">加工する</button></div>`}).join(''):'<div class="empty">つった魚はここで加工できるよ。<br>釣り上げたら、好きな作り方を選んでね。</div>'}</section>
+   <section class="panel"><h2>加工品コレクション</h2><div class="product-badges">${methods.map(m=>`<span>${m.icon} ${m.name}：${products.filter(p=>p.method===m.id).length}こ</span>`).join('')}</div>${products.length?products.slice(0,30).map(p=>{const f=fishData.find(x=>x.id===p.id)||fishData[0],m=methods.find(x=>x.id===p.method)||methods[0];return `<div class="product-card"><span class="product-icon">${m.icon}</span><div><strong>${f.name}の${m.name}</strong><small>${p.size}cm・${new Date(p.date).toLocaleDateString('ja-JP')}につくったよ</small></div></div>`}).join(''):'<div class="empty">できあがった干物は、ここに並ぶよ。</div>'}</section>
+   <section class="panel"><h2>三つの作り方</h2><p class="sub">丸干しは魚の形を生かす干物、塩干しは塩で味をつける干物、みりん干しはたれの甘みとごまの風味を楽しむ干物として、ゲームの中で作り分けるよ。</p></section>`;
+  view.querySelectorAll('[data-process-raw]').forEach(b=>b.addEventListener('click',()=>{const p=pending.find(x=>x.uid===b.dataset.processRaw);if(p)openProcessModal(p)}));
+ }
+ function movePlayer(dir){
+  if(phase==='waiting'||phase==='bite')return;
+  const delta={left:[-5,0],right:[5,0],up:[0,-5],down:[0,5]}[dir];if(!delta)return;
+  playerPos.x=Math.max(7,Math.min(58,playerPos.x+delta[0]));playerPos.y=Math.max(37,Math.min(72,playerPos.y+delta[1]));
+  playerPos.dir=dir==='left'?'left':dir==='right'?'right':playerPos.dir;
+  const player=document.getElementById('player'),rod=document.querySelector('.held-rod');
+  if(player){player.style.setProperty('--px',playerPos.x+'%');player.style.setProperty('--py',playerPos.y+'%');player.classList.add('walking');setTimeout(()=>player.classList.remove('walking'),190)}
+  if(rod){rod.style.setProperty('--px',playerPos.x+'%');rod.style.setProperty('--py',playerPos.y+'%')}
+  sceneText=`イワシんが${({left:'左',right:'右',up:'奥',down:'手前'})[dir]}へ歩いたよ。`;
+  const message=document.querySelector('.scene-message');if(message)message.textContent=sceneText;updateCastLine();
+ }
+ function updateCastLine(){
+  const path=document.getElementById('castPath');if(!path)return;
+  const sx=Math.min(playerPos.x+6,68),sy=Math.min(playerPos.y+11,86),tx=69,ty=40;
+  path.setAttribute('d',`M${sx} ${sy} Q${(sx+tx)/2} ${Math.max(8,Math.min(sy,ty)-15)} ${tx} ${ty}`);
+ }
+ function openProcessModal(p){
+  const f=fishData.find(x=>x.id===p.id)||fishData[0];
+  modalRoot.innerHTML=`<div class="modal-backdrop" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="processTitle"><div class="bigfish">${f.emoji}</div><h2 id="processTitle">${f.name}がつれた！</h2><p>${p.size}cmの魚だよ。どんな干物にする？</p><div class="fact"><strong>🐟 ${f.name}の豆ちしき</strong><br>${esc(f.fact)}</div><div class="process-options">${methods.map(m=>`<button class="process-choice" data-process="${m.id}"><span class="method-icon">${m.icon}</span><span><strong>${m.name}</strong><small>${m.desc}</small></span><span class="go">つくる</span></button>`).join('')}</div><button id="processLater" style="background:#eef7fa;color:#315c76">あとで加工する</button></section></div>`;
+  modalRoot.querySelectorAll('[data-process]').forEach(b=>b.addEventListener('click',()=>processFish(p.uid,b.dataset.process)));
+  document.getElementById('processLater').addEventListener('click',()=>{modalRoot.innerHTML='';sceneText=`${f.name}を加工待ちにしたよ。「かこう」からいつでも作れるよ。`;render()});
+ }
+ function processFish(uid,methodId){
+  const index=state.rawFish.findIndex(p=>p.uid===uid),method=methods.find(m=>m.id===methodId);if(index<0||!method)return;
+  const p=state.rawFish.splice(index,1)[0],f=fishData.find(x=>x.id===p.id)||fishData[0];
+  state.products.unshift({id:p.id,size:p.size,method:method.id,date:new Date().toISOString()});state.points+=3;save();tab='products';sceneText=`${f.name}の${method.name}ができたよ！`;render();openProcessedModal(f,method,p.size);
+ }
+ function openProcessedModal(f,method,size){
+  modalRoot.innerHTML=`<div class="modal-backdrop" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="finishedTitle"><div class="bigfish">${method.icon}</div><h2 id="finishedTitle">${f.name}の${method.name}完成！</h2><p>${size}cmの魚を加工品コレクションに加えたよ。</p><div class="fact"><strong>${method.icon} ${method.name}</strong><br>${method.id==='maruboshi'?'魚の形をそのまま生かして干物にしたよ。':method.id==='shio'?'塩で味をつけた干物ができたよ。':'みりんだれをぬって、ごまをふったよ。'}<br>うろこポイント ＋3</div><button id="productsDone">加工品をみる</button><button id="returnFishing" style="margin-left:6px;background:#eff7fa;color:#315c76">つり場へ</button></section></div>`;
+  document.getElementById('productsDone').addEventListener('click',()=>{modalRoot.innerHTML=''});
+  document.getElementById('returnFishing').addEventListener('click',()=>{modalRoot.innerHTML='';tab='fish';render()});
+ }
  function pool(){
   let candidates=fishData.filter(f=>f.habitat.split('・').includes(spots.find(s=>s.id===spot).name));
   let matching=candidates.filter(f=>f.bait===bait);
@@ -115,14 +176,15 @@ footer{padding:4px 5px 8px;text-align:center;color:#628298;font-size:11px;line-h
   if(!candidates.length)candidates=fishData.slice(0,2);
   return candidates[Math.floor(Math.random()*candidates.length)];
  }
- function cast(){if(phase!=='idle')return;phase='waiting';sceneText='ぽちゃん！ ウキをよく見てね…';render();let delay=1400+Math.random()*1800;biteTimer=setTimeout(()=>{if(phase!=='waiting')return;biteFish=pool();phase='bite';sceneText='ウキがしずんだ！ いまだ！';render();biteTimer=setTimeout(()=>miss(),1450)},delay)}
+ function cast(){if(phase!=='idle')return;phase='waiting';sceneText='イワシんが釣りざおを投げたよ。ウキを見てね！';render();let delay=1400+Math.random()*1500;biteTimer=setTimeout(()=>{if(phase!=='waiting')return;biteFish=pool();phase='bite';sceneText='ウキがしずんだ！ いまだ！';render();biteTimer=setTimeout(()=>miss(),1800)},delay)}
  function miss(){if(phase!=='bite')return;clearTimeout(biteTimer);phase='idle';sceneText='あっ、魚ににげられた！ もう一度やってみよう。';render()}
- function hooked(){if(phase==='bite'){clearTimeout(biteTimer);phase='idle';let f=biteFish;let size=Math.round(12+Math.random()*14+f.difficulty*3);state.total++;state.catches[f.id]=(state.catches[f.id]||0)+1;state.points+=5;if(state.total===3){state.points+=10}state.best=Math.max(state.best,size);state.records.unshift({id:f.id,size,spot:spots.find(s=>s.id===spot).name});state.records=state.records.slice(0,50);save();sceneText=`${f.name}がつれた！ ${size}cm！`;render();openModal(f,false,size)}}
+ function hooked(){if(phase==='bite'){clearTimeout(biteTimer);phase='idle';let f=biteFish;let size=Math.round(12+Math.random()*14+f.difficulty*3),uid=`${Date.now()}-${Math.random().toString(36).slice(2,7)}`;state.total++;state.catches[f.id]=(state.catches[f.id]||0)+1;state.points+=5;if(state.total===3){state.points+=10}state.best=Math.max(state.best,size);const spotName=spots.find(s=>s.id===spot).name;state.records.unshift({id:f.id,size,spot:spotName});state.records=state.records.slice(0,50);state.rawFish.unshift({uid,id:f.id,size,spot:spotName,date:new Date().toISOString()});save();sceneText=`${f.name}がつれた！ ${size}cm！`;render();openProcessModal({uid,id:f.id,size,spot:spotName})}}
  function openModal(f,known,size){modalRoot.innerHTML=`<div class="modal-backdrop" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="caughtTitle"><div class="bigfish" aria-hidden="true">${f.emoji}</div><h2 id="caughtTitle">${known?'おさかなメモ':'つれたよ！ '+f.name+'！'}</h2>${size?`<p>大きさ <strong>${size}cm</strong>　｜　うろこポイント ＋5</p>`:''}<div class="fact"><strong>🐟 ${f.name}の豆ちしき</strong><br>${esc(f.fact)}</div><p>つった数：${state.catches[f.id]||0}匹</p><button id="closeModal">つりにもどる</button></section></div>`;document.getElementById('closeModal').addEventListener('click',()=>{modalRoot.innerHTML=''});modalRoot.querySelector('.modal-backdrop').addEventListener('click',e=>{if(e.target.classList.contains('modal-backdrop'))modalRoot.innerHTML=''})}
  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;render()}));
  // Delegated catch action so a re-render after the bite does not lose the tap handler.
  document.addEventListener('click',e=>{if(e.target.closest('#castBtn')&&phase==='bite')hooked()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modalRoot.firstChild)modalRoot.innerHTML=''});
+ document.addEventListener('keydown',e=>{if(modalRoot.firstChild)return;const d=({ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right',ArrowUp:'up',w:'up',W:'up',ArrowDown:'down',s:'down',S:'down'})[e.key];if(d){e.preventDefault();movePlayer(d)}});
  render();
 })();
 </script>
