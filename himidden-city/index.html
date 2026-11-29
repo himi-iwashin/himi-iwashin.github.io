@@ -12,11 +12,11 @@ a{color:inherit}.topbar{background:linear-gradient(110deg,var(--deep),#07516d);c
 main{width:min(1180px,100%);margin:0 auto;padding:22px 18px 38px}.intro{text-align:center;margin:3px auto 20px}.eyebrow{display:inline-flex;gap:7px;align-items:center;background:#fff;border:1px solid #d6e9e7;border-radius:999px;padding:6px 13px;color:#087082;font-weight:850;font-size:.83rem}.intro h1{font-size:clamp(1.65rem,4vw,2.45rem);line-height:1.2;margin:12px 0 7px;color:var(--navy);letter-spacing:.025em}.intro p{margin:0;color:#567080;font-weight:650}
 .game{background:#fff;border:1px solid #d8e8e7;border-radius:22px;overflow:hidden;box-shadow:0 18px 50px #0b3d5014}.scene-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px;background:linear-gradient(100deg,#effaf6,#f5fbfd);border-bottom:1px solid var(--line)}.scene-title{font-weight:900;color:var(--navy);font-size:1.08rem}.scene-sub{font-size:.83rem;color:var(--muted);margin-top:2px}.found-pill{border-radius:999px;background:#fff;border:1px solid #d5e8e8;padding:8px 14px;font-weight:900;white-space:nowrap;color:var(--sea)}
 .hud{display:grid;grid-template-columns:minmax(160px,1fr) minmax(180px,1.25fr) auto;align-items:center;gap:16px;padding:12px 20px;border-bottom:1px solid #e6eeee}.timerbox{display:flex;align-items:center;gap:10px}.clock{font-variant-numeric:tabular-nums;font-weight:950;font-size:1.25rem;color:var(--navy);min-width:54px}.clock.urgent{color:#c54236;animation:pulse .65s infinite alternate}.timer-track{height:9px;flex:1;background:#e5f0f0;border-radius:20px;overflow:hidden}.timer-fill{height:100%;width:100%;background:linear-gradient(90deg,#21a789,#8fcf6b);border-radius:20px;transition:width .3s linear}.timer-fill.urgent{background:linear-gradient(90deg,#f0a14c,#e85352)}.lives{display:flex;align-items:center;gap:7px}.lives-label{font-size:.82rem;font-weight:850;color:#647d8b;margin-right:2px}.life{width:37px;height:37px;border-radius:50%;background:#d9f0f2;border:2px solid #afd9de;display:grid;place-items:center;overflow:hidden;transition:.2s}.life img{width:31px;height:31px;object-fit:contain}.life.lost{filter:grayscale(1);opacity:.27;transform:scale(.88)}.mistake-count{font-size:.82rem;font-weight:850;color:#667e8c;white-space:nowrap}
-.instructions{padding:10px 18px 2px;text-align:center;color:#607c89;font-weight:700;font-size:.92rem}.boards{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 16px 10px}.board{min-width:0}.board-label{display:flex;align-items:center;justify-content:space-between;padding:0 3px 7px;font-size:.88rem;font-weight:900;color:#315569}.board-label span:last-child{font-size:.72rem;color:#8499a2;font-weight:750}.picture{position:relative;aspect-ratio:3/2;border-radius:13px;overflow:hidden;background:#d8e7e8;border:1px solid #d2e0e2;box-shadow:0 4px 12px #1a425010;touch-action:manipulation}.picture>img.scene{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}.picture.playing{cursor:crosshair}.picture.locked{cursor:default}.hotspot{position:absolute;z-index:2;width:clamp(42px,5.8vw,76px);height:clamp(42px,5.8vw,76px);transform:translate(-50%,-50%);border:0;border-radius:50%;background:transparent;padding:0;cursor:pointer;touch-action:manipulation}.hotspot:focus-visible{outline:3px solid #ffe06e}.hotspot.found{border:3px solid #fff;background:#14aa85aa;box-shadow:0 0 0 3px #09856b,0 0 18px #fff;animation:pop .26s ease-out}.picture:not(.playing) .hotspot{pointer-events:none}.board-found{position:absolute;inset:auto 8px 8px auto;color:white;background:#087d6acc;font-weight:900;border-radius:999px;padding:5px 9px;font-size:.75rem;z-index:3}
-.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:9px 16px 17px}.btn{border:0;border-radius:999px;padding:11px 18px;background:#eaf4f4;color:#285064;font-weight:900;cursor:pointer;font-size:.92rem}.btn.primary{background:linear-gradient(100deg,#f6bd4d,#ffd979);color:#3e351a;box-shadow:0 4px 12px #e9ad4033}.btn:hover{filter:brightness(.97);transform:translateY(-1px)}.btn:disabled{opacity:.52;cursor:not-allowed;transform:none}.feedback{min-height:27px;text-align:center;padding:0 14px 13px;color:#4d7380;font-weight:800}.feedback.good{color:#087b66}.feedback.bad{color:#bd5145}.caption{margin:14px 5px 0;text-align:center;color:#607b88;font-size:.86rem;line-height:1.65}.caption strong{color:#0c667c}
+.instructions{padding:10px 18px 2px;text-align:center;color:#607c89;font-weight:700;font-size:.92rem}.boards{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 16px 10px}.board{min-width:0}.board-label{display:flex;align-items:center;justify-content:space-between;padding:0 3px 7px;font-size:.88rem;font-weight:900;color:#315569}.board-label span:last-child{font-size:.72rem;color:#8499a2;font-weight:750}.picture{position:relative;aspect-ratio:15/8;border-radius:13px;overflow:hidden;background:#d8e7e8;border:1px solid #d2e0e2;box-shadow:0 4px 12px #1a425010;touch-action:manipulation}.picture>img.scene{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}.picture>img.scene.sprite{position:absolute;width:400%;height:500%;max-width:none;object-fit:fill}.picture.playing{cursor:crosshair}.picture.locked{cursor:default}.hotspot{position:absolute;z-index:2;width:clamp(40px,5.8vw,58px);height:clamp(40px,5.8vw,58px);transform:translate(-50%,-50%);border:0;border-radius:50%;background:transparent;padding:0;cursor:pointer;touch-action:manipulation}.hotspot:focus-visible{outline:2px solid #ffe06e}.hotspot::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-50%);border-radius:50%;opacity:0;transition:.15s}.hotspot.found::after{opacity:.88;background:#176b59b3;box-shadow:0 1px 4px #092f2866}.hotspot.found{animation:pop .18s ease-out}.picture:not(.playing) .hotspot{pointer-events:none}.board-found{position:absolute;inset:auto 8px 8px auto;color:white;background:#087d6acc;font-weight:900;border-radius:999px;padding:5px 9px;font-size:.75rem;z-index:3}
+.stage-list{display:flex;gap:7px;overflow-x:auto;padding:4px 16px 13px;scrollbar-width:thin}.stage-chip{flex:0 0 auto;min-width:38px;height:38px;border-radius:50%;border:1px solid #c9dfdf;background:#fff;color:#466575;font-weight:900;cursor:pointer}.stage-chip.selected{background:#167f70;color:white;border-color:#167f70;box-shadow:0 2px 8px #167f7044}.stage-chip[aria-current="step"]{outline:2px solid #b8e2d8;outline-offset:2px}.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:9px 16px 17px}.btn{border:0;border-radius:999px;padding:11px 18px;background:#eaf4f4;color:#285064;font-weight:900;cursor:pointer;font-size:.92rem}.btn.primary{background:linear-gradient(100deg,#f6bd4d,#ffd979);color:#3e351a;box-shadow:0 4px 12px #e9ad4033}.btn:hover{filter:brightness(.97);transform:translateY(-1px)}.btn:disabled{opacity:.52;cursor:not-allowed;transform:none}.feedback{min-height:27px;text-align:center;padding:0 14px 13px;color:#4d7380;font-weight:800}.feedback.good{color:#087b66}.feedback.bad{color:#bd5145}.caption{margin:14px 5px 0;text-align:center;color:#607b88;font-size:.86rem;line-height:1.65}.caption strong{color:#0c667c}
 .overlay{position:fixed;inset:0;z-index:10;background:#06283bd9;backdrop-filter:blur(5px);display:grid;place-items:center;padding:18px}.overlay[hidden]{display:none}.dialog{width:min(440px,100%);background:#fff;border:1px solid #d8e9e7;border-radius:24px;padding:28px 24px 24px;text-align:center;box-shadow:0 25px 80px #001e2c55}.dialog-mascot{width:82px;height:82px;object-fit:contain;margin:-5px auto 8px;display:block}.dialog h2{color:var(--navy);font-size:1.55rem;margin:4px 0 9px}.dialog p{color:#587382;line-height:1.65;margin:0 0 18px;font-weight:650}.rules{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0 20px}.rule{background:#f0f8f7;border:1px solid #dcebea;border-radius:12px;padding:10px 7px;font-weight:900;color:#246074;font-size:.88rem}.dialog .btn{min-width:175px}.small-note{font-size:.77rem!important;color:#82949b!important;margin-top:13px!important}
 @keyframes pulse{to{opacity:.55}}@keyframes pop{50%{transform:translate(-50%,-50%) scale(1.22)}}
-@media(max-width:700px){main{padding:16px 11px 30px}.topbar{padding:10px 12px}.brand{font-size:.9rem}.back{font-size:.82rem;padding:8px 12px}.intro{margin-bottom:14px}.intro p{font-size:.9rem}.game{border-radius:17px}.scene-head{padding:12px 13px}.scene-sub{font-size:.74rem}.found-pill{padding:7px 10px;font-size:.86rem}.hud{grid-template-columns:1fr auto;gap:9px 12px;padding:10px 13px}.timerbox{grid-column:1/2}.lives{grid-column:2/3;grid-row:1/2}.mistake-count{grid-column:1/-1;justify-self:center}.life{width:32px;height:32px}.life img{width:27px;height:27px}.boards{grid-template-columns:1fr;gap:9px;padding:11px 10px 7px}.board-label{padding-bottom:5px}.picture{border-radius:10px}.hotspot{width:clamp(42px,11vw,62px);height:clamp(42px,11vw,62px)}.instructions{font-size:.84rem;padding:9px 10px 1px}.controls{padding:7px 10px 14px}.caption{font-size:.82rem}}
+@media(max-width:700px){main{padding:16px 11px 30px}.topbar{padding:10px 12px}.brand{font-size:.9rem}.back{font-size:.82rem;padding:8px 12px}.intro{margin-bottom:14px}.intro p{font-size:.9rem}.game{border-radius:17px}.scene-head{padding:12px 13px}.scene-sub{font-size:.74rem}.found-pill{padding:7px 10px;font-size:.86rem}.hud{grid-template-columns:1fr auto;gap:9px 12px;padding:10px 13px}.timerbox{grid-column:1/2}.lives{grid-column:2/3;grid-row:1/2}.mistake-count{grid-column:1/-1;justify-self:center}.life{width:32px;height:32px}.life img{width:27px;height:27px}.boards{grid-template-columns:1fr;gap:9px;padding:11px 10px 7px}.board-label{padding-bottom:5px}.picture{border-radius:10px}.hotspot{width:clamp(42px,10vw,58px);height:clamp(42px,10vw,58px)}.instructions{font-size:.84rem;padding:9px 10px 1px}.controls{padding:7px 10px 14px}.caption{font-size:.82rem}}
 </style>
 </head>
 <body>
@@ -24,12 +24,12 @@ main{width:min(1180px,100%);margin:0 auto;padding:22px 18px 38px}.intro{text-ali
 <main>
   <section class="intro"><span class="eyebrow">氷見のまちを じっくり見くらべよう</span><h1>イワシん！間違い探し</h1><p>2枚の絵を見くらべて、ちがいを6こ見つけよう！</p></section>
   <section class="game" aria-label="間違い探しゲーム">
-    <div class="scene-head"><div><div class="scene-title">第1話　みりん干し工場の朝</div><div class="scene-sub">氷見の海をながめながら、工房の中を見くらべよう</div></div><div class="found-pill">見つけた <span id="foundCount">0</span> / 6</div></div>
+    <div class="scene-head"><div><div class="scene-title" id="stageTitle">第1話　みりん干し工場の朝</div><div class="scene-sub" id="stageSub">氷見の海をながめながら、工房の中を見くらべよう</div></div><div class="found-pill">見つけた <span id="foundCount">0</span> / 6</div></div>
     <div class="hud"><div class="timerbox"><span aria-hidden="true">⏱</span><span class="clock" id="clock">2:00</span><div class="timer-track"><div class="timer-fill" id="timerFill"></div></div></div><div class="lives" aria-label="イワシんのライフ"><span class="lives-label">ライフ</span><span class="life" data-life="0"><img src="https://raw.githubusercontent.com/himi-iwashin/iwashin-casino/main/iwashin.webp" alt="イワシんのライフ1"></span><span class="life" data-life="1"><img src="https://raw.githubusercontent.com/himi-iwashin/iwashin-casino/main/iwashin.webp" alt="イワシんのライフ2"></span><span class="life" data-life="2"><img src="https://raw.githubusercontent.com/himi-iwashin/iwashin-casino/main/iwashin.webp" alt="イワシんのライフ3"></span></div><div class="mistake-count">まちがい <span id="mistakeCount">0</span> / 3</div></div>
-    <div class="instructions">どちらの絵をタップしてもOK。ちがいを見つけた場所を押してね。</div>
+    <div class="instructions">どちらの絵をタップしてもOK。ちがいを見つけた場所を押してね。</div><nav class="stage-list" id="stageList" aria-label="ステージ選択"></nav>
     <div class="boards">
-      <div class="board"><div class="board-label"><span>左の絵</span><span>よく見てね</span></div><div class="picture" data-side="left"><img class="scene" src="factory-original.webp" alt="氷見の海を望むみりん干し工場の絵"></div></div>
-      <div class="board"><div class="board-label"><span>右の絵</span><span>どこがちがう？</span></div><div class="picture" data-side="right"><img class="scene" src="factory-differences.webp" alt="ちがいが隠れたみりん干し工場の絵"></div></div>
+      <div class="board"><div class="board-label"><span>左の絵</span><span>よく見てね</span></div><div class="picture" data-side="left"><img class="scene" id="leftScene" src="factory-original.webp" alt="氷見の風景の絵"></div></div>
+      <div class="board"><div class="board-label"><span>右の絵</span><span>どこがちがう？</span></div><div class="picture" data-side="right"><img class="scene" id="rightScene" src="factory-differences.webp" alt="ちがいが隠れた氷見の風景の絵"></div></div>
     </div>
     <div class="feedback" id="feedback" aria-live="polite">スタートを押すと時間が動きます。</div>
     <div class="controls"><button class="btn primary" id="startBtn">ゲームスタート</button><button class="btn" id="retryBtn">↻ はじめから</button></div>
@@ -40,109 +40,36 @@ main{width:min(1180px,100%);margin:0 auto;padding:22px 18px 38px}.intro{text-ali
 <script>
 (() => {
   const total = 120;
-  const spots = [
-    {x:9.5,y:63.2},   // 長ぐつの色
-    {x:33.3,y:28.5},  // ホースの色
-    {x:35.8,y:17.0},  // つり網の色
-    {x:32.8,y:80.0},  // カニの色
-    {x:72.2,y:59.0},  // 温度計の色
-    {x:86.8,y:84.7}   // 写真の中の船
+  const stages = [
+    {title:'第1話　みりん干し工場の朝',sub:'氷見の海をながめながら、工房の中を見くらべよう',left:'factory-original.webp',right:'factory-differences.webp',spots:[[9.5,66.5],[33.3,23.1],[35.8,8.8],[32.8,87.5],[72.2,61.3],[86.8,93.4]]},
+    {title:'第2話　干物がならぶ作業場',sub:'干し網と魚箱をよく見てみよう',sprite:[0,0],spots:[[15,30],[85,30],[15,55],[50,55],[85,55],[50,82]]},
+    {title:'第3話　氷見の干物工房',sub:'魚を干す棚のまわりに違いがあるよ',sprite:[0,1],spots:[[15,30],[85,30],[15,55],[50,55],[85,55],[50,82]]},
+    {title:'第4話　氷見漁港の朝',sub:'船やカモメ、港の道具を見くらべよう',sprite:[1,0],spots:[[15,30],[85,30],[15,55],[50,55],[85,55],[50,82]]},
+    {title:'第5話　漁具置き場の大玉',sub:'青いかごや網の中をよく見てね',sprite:[1,1],spots:[[15,30],[85,30],[15,55],[50,55],[85,55],[50,82]]},
+    {title:'第6話　氷見の魚市場',sub:'市場の魚や赤いちょうちんを探そう',sprite:[2,0],spots:[[15,30],[85,30],[15,55],[50,55],[85,55],[50,82]]},
+    {title:'第7話　海の幸がいっぱい',sub:'氷見の魚介とレモンの色を見くらべよう',sprite:[2,1],spots:[[15,30],[85,30],[15,55],[50,55],[85,55],[50,82]]},
+    {title:'第8話　氷見のまちなみ',sub:'のれんのある通りを歩いてみよう',sprite:[3,0],spots:[[15,30],[85,30],[15,55],[50,55],[85,55],[50,82]]},
+    {title:'第9話　海辺の小道',sub:'海のそばのお店に猫がいるみたい',sprite:[3,1],spots:[[15,30],[85,30],[15,55],[50,55],[85,55],[50,82]]},
+    {title:'第10話　氷見駅から海へ',sub:'駅前のバスと海辺の景色を見くらべよう',sprite:[4,0],spots:[[15,30],[85,30],[15,55],[50,55],[85,55],[50,82]]}
   ];
-  const pictures = [...document.querySelectorAll('.picture')];
-  const clock = document.getElementById('clock');
-  const timerFill = document.getElementById('timerFill');
-  const foundCount = document.getElementById('foundCount');
-  const mistakeCount = document.getElementById('mistakeCount');
-  const feedback = document.getElementById('feedback');
-  const overlay = document.getElementById('overlay');
-  const dialogTitle = document.getElementById('dialogTitle');
-  const dialogText = document.getElementById('dialogText');
-  const dialogStart = document.getElementById('dialogStart');
-  const startBtn = document.getElementById('startBtn');
-  const retryBtn = document.getElementById('retryBtn');
-  let found = new Set();
-  let mistakes = 0;
-  let seconds = total;
-  let timer = null;
-  let state = 'ready';
-
-  function renderSpots(){
-    pictures.forEach((picture, side) => {
-      picture.querySelectorAll('.hotspot,.board-found').forEach(el => el.remove());
-      spots.forEach((spot, index) => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'hotspot' + (found.has(index) ? ' found' : '');
-        button.style.left = spot.x + '%';
-        button.style.top = spot.y + '%';
-        button.setAttribute('aria-label', found.has(index) ? `見つけたちがい ${index+1}` : 'この場所をチェック');
-        button.addEventListener('click', event => {
-          event.stopPropagation();
-          if(state !== 'playing' || found.has(index)) return;
-          markFound(index);
-        });
-        picture.append(button);
-      });
-      if(found.size) {
-        const tag = document.createElement('span'); tag.className='board-found'; tag.textContent=`${found.size}こ発見`; picture.append(tag);
-      }
-    });
-  }
-  function showStatus(){
-    foundCount.textContent = found.size;
-    mistakeCount.textContent = mistakes;
-    document.querySelectorAll('.life').forEach((life,i)=>life.classList.toggle('lost',i < mistakes));
-  }
-  function setState(next){
-    state = next;
-    pictures.forEach(p=>p.classList.toggle('playing',next==='playing'));
-    pictures.forEach(p=>p.classList.toggle('locked',next!=='playing'));
-    startBtn.disabled = next==='playing';
-  }
-  function paintTimer(){
-    const m = Math.floor(seconds/60), s = String(seconds%60).padStart(2,'0');
-    clock.textContent = `${m}:${s}`;
-    const pct = Math.max(0,seconds/total*100);
-    timerFill.style.width = pct + '%';
-    const urgent = seconds <= 20;
-    clock.classList.toggle('urgent',urgent); timerFill.classList.toggle('urgent',urgent);
-  }
-  function stopTimer(){ if(timer){clearInterval(timer);timer=null;} }
-  function finish(won,reason){
-    stopTimer(); setState(won?'won':'over');
-    if(won){
-      feedback.textContent='ぜんぶ発見！イワシんと工場のたんけん大成功！'; feedback.className='feedback good';
-      dialogTitle.textContent='全問正解！'; dialogText.textContent='6このちがいを見つけたよ。氷見の工房をすみずみまで見てくれてありがとう！';
-    } else {
-      feedback.textContent=reason; feedback.className='feedback bad';
-      dialogTitle.textContent='ゲームオーバー'; dialogText.textContent=reason+' もう一度、イワシんと挑戦する？';
-    }
-    dialogStart.textContent=won?'もう一度あそぶ':'もう一度チャレンジ'; overlay.hidden=false;
-  }
-  function markFound(index){
-    found.add(index); showStatus(); renderSpots();
-    feedback.textContent='見つけた！その調子で、ほかのちがいも探そう。'; feedback.className='feedback good';
-    if(found.size===spots.length) finish(true);
-  }
-  function miss(){
-    if(state!=='playing') return;
-    mistakes++; showStatus();
-    if(mistakes>=3){finish(false,'まちがいが3回になったよ。');return;}
-    feedback.textContent=`おしい！あと${3-mistakes}回まちがえるとゲームオーバー。`; feedback.className='feedback bad';
-  }
-  pictures.forEach(picture=>picture.addEventListener('click',event=>{
-    if(state==='playing' && !event.target.closest('.hotspot')) miss();
-  }));
-  function start(){
-    stopTimer(); found=new Set(); mistakes=0; seconds=total; showStatus(); paintTimer(); renderSpots();
-    feedback.textContent='ちがいを見つけたら、その場所をタップ！'; feedback.className='feedback';
-    overlay.hidden=true; setState('playing');
-    timer=setInterval(()=>{seconds--;paintTimer();if(seconds<=0)finish(false,'時間切れ！');},1000);
-  }
-  dialogStart.addEventListener('click',start);
-  startBtn.addEventListener('click',()=>{dialogTitle.textContent='工場のちがいを見つけよう！';dialogText.textContent='2枚の絵を見くらべて、ちがうところをタップ。';dialogStart.textContent='たんけんスタート';overlay.hidden=false;});
-  retryBtn.addEventListener('click',()=>{stopTimer();setState('ready');dialogTitle.textContent='工場のちがいを見つけよう！';dialogText.textContent='2枚の絵を見くらべて、ちがうところをタップ。イワシんといっしょに、工房の中をたんけんしよう。';dialogStart.textContent='たんけんスタート';overlay.hidden=false;});
-  renderSpots(); showStatus(); paintTimer(); setState('ready');
+  const pictures=[...document.querySelectorAll('.picture')], images=[document.getElementById('leftScene'),document.getElementById('rightScene')];
+  const clock=document.getElementById('clock'), timerFill=document.getElementById('timerFill'), foundCount=document.getElementById('foundCount'), mistakeCount=document.getElementById('mistakeCount'), feedback=document.getElementById('feedback'), overlay=document.getElementById('overlay'), dialogTitle=document.getElementById('dialogTitle'), dialogText=document.getElementById('dialogText'), dialogStart=document.getElementById('dialogStart'), startBtn=document.getElementById('startBtn'), retryBtn=document.getElementById('retryBtn'), stageTitle=document.getElementById('stageTitle'), stageSub=document.getElementById('stageSub'), stageList=document.getElementById('stageList');
+  let stageIndex=0, found=new Set(), mistakes=0, seconds=total, timer=null, state='ready';
+  const stageName=()=>stages[stageIndex].title;
+  function selectStage(index){stageIndex=index;const s=stages[index];stageTitle.textContent=s.title;stageSub.textContent=s.sub;if(s.sprite){images.forEach((img,side)=>{img.src='himi-stages.webp';img.classList.add('sprite');img.style.left=`-${(s.sprite[1]*2+side)*100}%`;img.style.top=`-${s.sprite[0]*100}%`})}else{images.forEach(img=>{img.classList.remove('sprite');img.removeAttribute('style')});images[0].src=s.left;images[1].src=s.right}images[0].alt=s.title+'（左の絵）';images[1].alt=s.title+'（右の絵）';[...stageList.children].forEach((b,i)=>{b.classList.toggle('selected',i===index);b.setAttribute('aria-current',i===index?'step':'false')});renderSpots();}
+  function buildStageButtons(){stages.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='stage-chip';b.textContent=`${i+1}`;b.setAttribute('aria-label',`${i+1}ステージ ${s.title}`);b.addEventListener('click',()=>{if(state==='playing')return;selectStage(i);dialogTitle.textContent=s.title;dialogText.textContent='2枚の絵から、ちがいを6こ見つけよう。';dialogStart.textContent='このステージであそぶ';overlay.hidden=false;});stageList.append(b)});}
+  function renderSpots(){const spots=stages[stageIndex].spots;pictures.forEach(picture=>{picture.querySelectorAll('.hotspot,.board-found').forEach(el=>el.remove());spots.forEach((point,index)=>{const button=document.createElement('button');button.type='button';button.className='hotspot'+(found.has(index)?' found':'');button.style.left=point[0]+'%';button.style.top=point[1]+'%';button.setAttribute('aria-label',found.has(index)?`見つけたちがい ${index+1}`:'この場所をチェック');button.addEventListener('click',event=>{event.stopPropagation();if(state!=='playing'||found.has(index))return;markFound(index)});picture.append(button)});});}
+  function showStatus(){foundCount.textContent=String(found.size);mistakeCount.textContent=String(mistakes);document.querySelectorAll('.life').forEach((life,i)=>life.classList.toggle('lost',i<mistakes));}
+  function setState(next){state=next;pictures.forEach(p=>{p.classList.toggle('playing',next==='playing');p.classList.toggle('locked',next!=='playing')});startBtn.disabled=next==='playing';}
+  function paintTimer(){const m=Math.floor(seconds/60),s=String(seconds%60).padStart(2,'0');clock.textContent=`${m}:${s}`;timerFill.style.width=Math.max(0,seconds/total*100)+'%';const urgent=seconds<=20;clock.classList.toggle('urgent',urgent);timerFill.classList.toggle('urgent',urgent)}
+  function stopTimer(){if(timer){clearInterval(timer);timer=null}}
+  function finish(won,reason){stopTimer();setState(won?'won':'over');if(won){feedback.textContent=stageIndex===stages.length-1?'10ステージすべてクリア！おめでとう！':'6この違いを見つけたよ！';feedback.className='feedback good';dialogTitle.textContent=stageIndex===stages.length-1?'全ステージクリア！':'ステージクリア！';dialogText.textContent=stageIndex===stages.length-1?'氷見のまちをすみずみまで探検したね！':'次の氷見の風景にも挑戦しよう。';dialogStart.textContent=stageIndex===stages.length-1?'もう一度あそぶ':'つぎのステージへ';}else{feedback.textContent=reason;feedback.className='feedback bad';dialogTitle.textContent='ゲームオーバー';dialogText.textContent=reason+' もう一度、このステージに挑戦する？';dialogStart.textContent='もう一度チャレンジ'}overlay.hidden=false;}
+  function markFound(index){if(found.has(index))return;found.add(index);showStatus();renderSpots();feedback.textContent='見つけた！その調子で、ほかのちがいも探そう。';feedback.className='feedback good';if(found.size===stages[stageIndex].spots.length)finish(true,'')}
+  function miss(){if(state!=='playing')return;mistakes++;showStatus();if(mistakes>=3){finish(false,'まちがいが3回になったよ。');return}feedback.textContent=`おしい！あと${3-mistakes}回まちがえるとゲームオーバー。`;feedback.className='feedback bad'}
+  pictures.forEach(p=>p.addEventListener('click',e=>{if(state==='playing'&&!e.target.closest('.hotspot'))miss()}));
+  function start(){stopTimer();found=new Set();mistakes=0;seconds=total;showStatus();paintTimer();renderSpots();feedback.textContent='ちがいを見つけたら、その場所をタップ！';feedback.className='feedback';overlay.hidden=true;setState('playing');timer=setInterval(()=>{seconds--;paintTimer();if(seconds<=0)finish(false,'時間切れ！')},1000)}
+  dialogStart.addEventListener('click',()=>{if(state==='won'&&stageIndex<stages.length-1){selectStage(stageIndex+1)}start()});startBtn.addEventListener('click',()=>{dialogTitle.textContent=stageName();dialogText.textContent='2枚の絵を見くらべて、ちがいを6こ見つけよう。';dialogStart.textContent='たんけんスタート';overlay.hidden=false});retryBtn.addEventListener('click',()=>{stopTimer();setState('ready');dialogTitle.textContent=stageName();dialogText.textContent='2枚の絵から、ちがいを6こ見つけよう。';dialogStart.textContent='たんけんスタート';overlay.hidden=false});
+  buildStageButtons();selectStage(0);showStatus();paintTimer();setState('ready');
 })();
 </script>
 </body>
