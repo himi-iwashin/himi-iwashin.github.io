@@ -15,7 +15,7 @@
 .hud{display:flex;gap:9px;margin:12px 0}.pill{flex:1;min-width:0;background:#fff;border:1px solid #d6ebf1;border-radius:15px;padding:9px 12px;box-shadow:0 3px 10px #1b68820c}.pill small{display:block;color:var(--muted);font-size:11px;font-weight:800}.pill strong{display:block;color:var(--navy);font-size:17px;line-height:1.25;margin-top:2px}
 .tabs{display:flex;gap:8px;padding:4px 0 12px}.tab{flex:1;border:1px solid #c9e2ed;background:#fff;border-radius:14px;padding:10px 7px;font-weight:850;color:#4b7189;box-shadow:0 3px 0 #c9e2ed}.tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:white;box-shadow:0 3px 0 #082b47}
 .panel{background:#fff;border:1px solid #d5e9ef;border-radius:22px;padding:16px;box-shadow:var(--shadow);margin-bottom:13px}.panel h2{font-size:18px;margin:0 0 12px;color:var(--navy)}.sub{margin:-6px 0 12px;color:var(--muted);font-size:13px;line-height:1.5}
-.locations,.bait-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.choice{border:2px solid #d8ebf1;background:#f8fcfd;border-radius:15px;padding:10px 8px;text-align:left;min-height:74px;position:relative}.choice strong{display:block;font-size:14px}.choice small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.choice.active{border-color:var(--blue);background:#e9f8ff;box-shadow:inset 0 0 0 1px var(--blue)}.choice.locked{opacity:.55;cursor:not-allowed}.choice .emoji{font-size:19px;margin-right:3px}
+.locations,.bait-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.locations{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}.choice{border:2px solid #d8ebf1;background:#f8fcfd;border-radius:15px;padding:10px 8px;text-align:left;min-height:74px;position:relative}.choice strong{display:block;font-size:14px}.choice small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.choice.active{border-color:var(--blue);background:#e9f8ff;box-shadow:inset 0 0 0 1px var(--blue)}.choice.locked{opacity:.55;cursor:not-allowed}.choice .emoji{font-size:19px;margin-right:3px}
 .scene{position:relative;overflow:hidden;height:230px;border-radius:19px;margin:12px 0 10px;background:linear-gradient(#a4e4f4 0 45%,#55c4d0 46%,#1688b4 100%);border:1px solid #bee9f0}.scene:before{content:"";position:absolute;left:-7%;right:-7%;height:70px;top:54px;background:linear-gradient(180deg,#ffffff00,#fff7 48%,#ffffff00 51%);transform:rotate(-5deg)}.mountain{position:absolute;bottom:145px;width:0;height:0;border-left:65px solid transparent;border-right:65px solid transparent;border-bottom:80px solid #77bdba;opacity:.82}.m1{left:12%}.m2{left:35%;border-left-width:90px;border-right-width:90px;border-bottom-width:104px;border-bottom-color:#4eaaa9}.m3{right:4%;border-bottom-color:#83c8b1}.sun{position:absolute;right:13%;top:18px;width:34px;height:34px;border-radius:50%;background:#ffe485;box-shadow:0 0 25px #fff2a988}.island{position:absolute;bottom:63px;left:0;right:0;height:75px;background:linear-gradient(180deg,#18a7b8,#08789f);clip-path:polygon(0 13%,14% 34%,27% 26%,43% 43%,58% 23%,72% 40%,88% 21%,100% 31%,100% 100%,0 100%);opacity:.75}.waterline{position:absolute;left:0;right:0;bottom:0;height:58px;background:repeating-linear-gradient(180deg,#0c85ae 0 3px,#1b9ab8 4px 7px);opacity:.85}.boat{position:absolute;bottom:49px;left:14%;font-size:34px;filter:drop-shadow(0 3px 2px #004c6940)}.float{position:absolute;left:52%;top:117px;font-size:27px;transition:transform .25s;filter:drop-shadow(0 2px 1px #083b5740)}.float.bite{animation:bob .35s infinite alternate}@keyframes bob{to{transform:translateY(14px) rotate(10deg)}}.scene-label{position:absolute;left:12px;top:10px;padding:5px 9px;border-radius:999px;background:#ffffffd9;color:var(--navy);font-size:12px;font-weight:900}.scene-message{position:absolute;left:12px;right:12px;bottom:10px;text-align:center;color:white;font-weight:900;font-size:14px;text-shadow:0 2px 3px #064863;min-height:22px}
 .castrow{display:flex;gap:9px;align-items:center}.cast{border:0;border-radius:16px;background:linear-gradient(180deg,#ff9b68,#f47558);color:white;font-weight:950;padding:14px 18px;min-height:52px;box-shadow:0 4px 0 #c85242;flex:1}.cast:active{transform:translateY(3px);box-shadow:0 1px 0 #c85242}.cast:disabled{filter:grayscale(.3);opacity:.65;cursor:wait}.status{flex:1.4;font-size:13px;font-weight:800;color:var(--muted);line-height:1.4}.tip{margin:10px 0 0;padding:9px 11px;background:#f2faf6;border-radius:12px;font-size:12px;color:#39745f;line-height:1.5}
 .mission{display:flex;align-items:center;gap:10px}.mission-icon{font-size:24px}.mission-copy{flex:1}.mission-copy strong{display:block;font-size:14px}.mission-copy small{display:block;color:var(--muted);margin-top:2px}.progress{height:8px;border-radius:9px;background:#e3eff2;overflow:hidden;margin-top:7px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#47c59b,#1b91c5);border-radius:9px;transition:width .3s}.reward{font-size:12px;font-weight:900;color:#a16d0c;white-space:nowrap}
@@ -26,6 +26,8 @@ footer{padding:4px 5px 8px;text-align:center;color:#628298;font-size:11px;line-h
 /* Playable Himi harbor field: the generated art is a real scene, with Iwashin and game objects layered above it. */
 .game-scene{position:relative;isolation:isolate;overflow:hidden;height:320px;border-radius:20px;margin:10px 0 12px;border:1px solid #a8d3de;background:#73c8dd url('himi-port-field.webp') center center/cover no-repeat;box-shadow:inset 0 -32px 45px #083f4a22}
 .game-scene:after{content:"";position:absolute;z-index:0;inset:72% 0 0;background:linear-gradient(180deg,transparent,#0b47554a);pointer-events:none}
+.game-scene.river,.game-scene.junicho{background-image:url('himi-wetland-field.webp')}
+.season-banner{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 13px;border:1px solid #c8e5ed;border-radius:15px;background:#fff;box-shadow:0 3px 10px #1b68820c}.season-icon{font-size:24px}.season-copy{min-width:0;flex:1}.season-copy strong{display:block;color:var(--navy);font-size:14px}.season-copy small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.season-progress{font-size:12px;font-weight:900;color:#3d7d73;white-space:nowrap}.field-notice{padding:9px 11px;margin:8px 0 0;background:#fff7de;border:1px solid #f2d78b;color:#66521d;border-radius:12px;font-size:12px;line-height:1.5}.protected-card{margin-top:12px;padding:13px;border:1px solid #d4e8d9;background:#f4fbf5;border-radius:15px}.protected-card strong{display:block;color:#286a4d;margin-bottom:4px}.protected-card p{margin:0;color:#496a5b;font-size:13px;line-height:1.55}
 .field-tag{position:absolute;z-index:4;left:11px;top:10px;padding:7px 10px;border-radius:11px;background:#fffefaed;color:#123c63;font-size:13px;font-weight:900;box-shadow:0 2px 8px #092d4322}
 .player{position:absolute;z-index:3;width:76px;height:86px;object-fit:contain;left:var(--px,18%);top:var(--py,62%);transform-origin:center;filter:drop-shadow(0 5px 3px #06384d68);transition:left .18s ease-out,top .18s ease-out,transform .16s}
 .player.face-left{transform:scaleX(-1)}.player.walking{animation:step .18s infinite alternate}@keyframes step{to{translate:0 -3px}}
@@ -57,6 +59,7 @@ footer{padding:4px 5px 8px;text-align:center;color:#628298;font-size:11px;line-h
     <div class="pill"><small>図鑑</small><strong id="bookCount">0 / 6</strong></div>
     <div class="pill"><small>うろこポイント</small><strong id="points">0</strong></div>
   </section>
+  <div id="seasonBanner" class="season-banner" aria-live="polite"></div>
   <nav class="tabs" role="tablist" aria-label="ゲームメニュー">
     <button class="tab" role="tab" aria-selected="true" data-tab="fish">🎣 つり</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="book">📖 図かん</button>
@@ -64,29 +67,84 @@ footer{padding:4px 5px 8px;text-align:center;color:#628298;font-size:11px;line-h
     <button class="tab" role="tab" aria-selected="false" data-tab="products">🍱 かこう</button>
   </nav>
   <main id="view"></main>
-  <footer>あそんだ記録はこの端末に保存されます。魚の出現や釣り方はゲーム用の演出です。</footer>
+  <footer>あそんだ記録はこの端末に保存されます。魚の出現や釣り方はゲーム用の演出です。十二町潟水郷公園内で釣りはできません。</footer>
 </div>
 <div id="modalRoot"></div>
 <script>
 (()=>{
  'use strict';
- const fishData=[
-  {id:'iwashi',name:'イワシ',emoji:'🐟',fact:'イワシは群れで泳ぐ魚。海の中で大きな群れをつくることがあるよ。',habitat:'港・海辺',bait:'えび',difficulty:1},
-  {id:'aji',name:'アジ',emoji:'🐠',fact:'アジのなかまは、体の横に「ぜいご」とよばれるかたいウロコがあるよ。',habitat:'港・沖合',bait:'えび',difficulty:2},
-  {id:'kisu',name:'キス',emoji:'🐟',fact:'キスは砂地の海底近くで見られる魚。天ぷらでも親しまれているよ。',habitat:'港・海辺',bait:'むし',difficulty:2},
-  {id:'karei',name:'カレイ',emoji:'🐡',fact:'カレイは海底でくらす魚。砂にかくれて、じっとしていることもあるよ。',habitat:'海辺・沖合',bait:'むし',difficulty:3},
-  {id:'buri',name:'ブリ',emoji:'🐟',fact:'ブリは成長すると呼び名が変わる「出世魚」。氷見の冬の味覚として知られているよ。',habitat:'沖合',bait:'こざかな',difficulty:4},
-  {id:'aoriika',name:'アオリイカ',emoji:'🦑',fact:'アオリイカは、えものをつかまえる長い腕をもつイカ。体の色を変えることもあるよ。',habitat:'海辺・沖合',bait:'こざかな',difficulty:3}
+ const seasons=[
+  {id:'spring',name:'春',months:'3〜5月',icon:'🌸',color:'#e9a9c0',card:'春の氷見はイワシの季節。サワラやホタルイカにも出会えるよ。'},
+  {id:'summer',name:'夏',months:'6〜8月',icon:'☀️',color:'#f0bd4d',card:'夏の海にはマグロやアジ、トビウオがやってくるよ。'},
+  {id:'autumn',name:'秋',months:'9〜11月',icon:'🍁',color:'#e99252',card:'魚の種類が豊かな秋。カマスやフクラギ、アオリイカをさがそう。'},
+  {id:'winter',name:'冬',months:'12〜2月',icon:'❄️',color:'#8cb8d6',card:'冬はひみ寒ぶりの季節。タラやイカもねらってみよう。'}
  ];
- const spots=[{id:'port',name:'港',emoji:'⚓',desc:'魚が集まる港のそば',unlock:0},{id:'coast',name:'海辺',emoji:'🏖️',desc:'砂地の魚をねらおう',unlock:3},{id:'offshore',name:'沖合',emoji:'⛵',desc:'大物に出会えるかも',unlock:5}];
- const baits=[{id:'えび',name:'えび',emoji:'🦐',desc:'いろんな魚に人気'},{id:'むし',name:'ごかい',emoji:'🪱',desc:'海底の魚をねらう'},{id:'こざかな',name:'こざかな',emoji:'🐟',desc:'大物・イカにおすすめ'}];
+ const sea=['port','coast','beach','offshore'],shore=['port','coast','beach'],coast=['coast','beach'],bay=['port','coast','offshore'],fresh=['river','junicho'];
+ const fishData=[
+  {id:'iwashi',name:'マイワシ',emoji:'🐟',fact:'マイワシは群れで泳ぎ、氷見では春を告げる魚として知られているよ。干物にもぴったり。',spots:shore,seasons:['spring','autumn'],bait:'えび',difficulty:1},
+  {id:'aji',name:'マアジ',emoji:'🐠',fact:'アジのなかまは、体の横に「ぜいご」とよばれるかたいウロコがあるよ。氷見では夏にも水揚げされるよ。',spots:sea,seasons:['summer','autumn'],bait:'えび',difficulty:2},
+  {id:'kisu',name:'キス',emoji:'🐟',fact:'キスは砂地の海底近くにいる魚。砂浜からねらえることもあり、天ぷらでも人気だよ。',spots:coast,seasons:['spring','summer'],bait:'むし',difficulty:2},
+  {id:'karei',name:'ヒラメ',emoji:'🐡',fact:'ヒラメは海底にすむ魚。両目が体の左側に集まっているのが特徴だよ。',spots:coast,seasons:['spring','winter'],bait:'むし',difficulty:3},
+  {id:'buri',name:'ひみ寒ぶり',emoji:'🐟',fact:'ブリは成長で呼び名が変わる出世魚。氷見では冬の脂がのったブリが有名だよ。',spots:['offshore','port'],seasons:['winter'],bait:'こざかな',difficulty:5},
+  {id:'aoriika',name:'アオリイカ',emoji:'🦑',fact:'アオリイカは長い腕でえものをつかまえるよ。体の色をすばやく変えることもできるんだ。',spots:['coast','offshore'],seasons:['autumn'],bait:'こざかな',difficulty:3},
+  {id:'katakuchi',name:'カタクチイワシ',emoji:'🐟',fact:'カタクチイワシは煮干しの材料としても親しまれる小さなイワシ。氷見鰯の一つだよ。',spots:shore,seasons:['spring','autumn'],bait:'えび',difficulty:1},
+  {id:'urume',name:'ウルメイワシ',emoji:'🐟',fact:'目に脂の膜があってうるんで見えることから、この名前がついたといわれるよ。',spots:shore,seasons:['spring'],bait:'えび',difficulty:1},
+  {id:'saba',name:'サバ',emoji:'🐟',fact:'サバは背中のしま模様が目印。氷見では春や冬にも水揚げされるよ。',spots:bay,seasons:['spring','winter'],bait:'えび',difficulty:2},
+  {id:'kurodai',name:'クロダイ',emoji:'🐠',fact:'クロダイは沿岸にすむ魚。黒っぽい体と力強い引きが特徴だよ。',spots:shore,seasons:['spring','autumn'],bait:'むし',difficulty:3},
+  {id:'hotaruika',name:'ホタルイカ',emoji:'🦑',fact:'ホタルイカは青白く光る小さなイカ。春の富山湾を代表する海の幸だよ。',spots:['port','coast'],seasons:['spring'],bait:'こざかな',difficulty:2},
+  {id:'sawara',name:'サワラ',emoji:'🐟',fact:'サワラは細長い体で泳ぐ回遊魚。漢字では魚へんに春と書くよ。',spots:sea,seasons:['spring'],bait:'こざかな',difficulty:3},
+  {id:'madako',name:'マダコ',emoji:'🐙',fact:'タコの腕には吸盤が並んでいて、岩のすき間にかくれるのが得意だよ。',spots:coast,seasons:['spring','summer'],bait:'こざかな',difficulty:3},
+  {id:'sayori',name:'サヨリ',emoji:'🐟',fact:'サヨリは細長いくちばしのような口が特徴。水面近くを泳ぐ魚だよ。',spots:coast,seasons:['spring'],bait:'えび',difficulty:2},
+  {id:'maguro',name:'クロマグロ',emoji:'🐟',fact:'氷見沖では夏にマグロの季節を迎えるよ。大きくて力の強い回遊魚だよ。',spots:['offshore'],seasons:['summer'],bait:'こざかな',difficulty:5},
+  {id:'tobiuo',name:'トビウオ',emoji:'🐟',fact:'胸びれを広げて海面の上を滑空する魚。氷見では夏の魚として紹介されているよ。',spots:['coast','offshore'],seasons:['summer'],bait:'えび',difficulty:2},
+  {id:'tachiuo',name:'タチウオ',emoji:'🐟',fact:'銀色に光る細長い魚。立ち泳ぎのような姿勢をとることから名がついたといわれるよ。',spots:['port','offshore'],seasons:['summer','autumn'],bait:'こざかな',difficulty:3},
+  {id:'gazami',name:'ガザミ',emoji:'🦀',fact:'ガザミはワタリガニのなかま。後ろ脚が平たく、泳ぐのが得意だよ。',spots:['port','coast'],seasons:['summer','autumn'],bait:'えび',difficulty:3},
+  {id:'madai',name:'マダイ',emoji:'🐠',fact:'赤い体がきれいな魚。お祝いの魚としても親しまれているよ。',spots:['coast','offshore'],seasons:['summer'],bait:'えび',difficulty:3},
+  {id:'kamasu',name:'カマス',emoji:'🐟',fact:'カマスは秋の訪れとともに氷見にやってくる魚。塩焼きや一夜干しもおいしいよ。',spots:shore,seasons:['autumn'],bait:'こざかな',difficulty:3},
+  {id:'fukuragi',name:'フクラギ',emoji:'🐟',fact:'フクラギはブリの若魚。成長するとガンド、ブリへと呼び名が変わるよ。',spots:['port','offshore'],seasons:['autumn'],bait:'こざかな',difficulty:3},
+  {id:'soda',name:'ソウダガツオ',emoji:'🐟',fact:'カツオのなかまの回遊魚。秋の氷見で出会える魚の一つだよ。',spots:['offshore'],seasons:['autumn'],bait:'こざかな',difficulty:4},
+  {id:'shii',name:'シイラ',emoji:'🐠',fact:'大きな背びれと鮮やかな色が特徴。氷見では秋に水揚げされる魚の一つだよ。',spots:['offshore'],seasons:['autumn'],bait:'こざかな',difficulty:4},
+  {id:'hiramasa',name:'ヒラマサ',emoji:'🐟',fact:'ブリに似た姿の回遊魚。胸びれの形などに見分けるポイントがあるよ。',spots:['offshore'],seasons:['autumn'],bait:'こざかな',difficulty:4},
+  {id:'mejina',name:'メジナ',emoji:'🐠',fact:'磯の近くにすむ魚。岩場の海藻などを食べてくらしているよ。',spots:['coast','beach'],seasons:['autumn','winter'],bait:'むし',difficulty:3},
+  {id:'kihada',name:'キハダ',emoji:'🐟',fact:'キハダはマグロのなかま。黄色い背びれや尾びれが名前の由来だよ。',spots:['offshore'],seasons:['summer','autumn'],bait:'こざかな',difficulty:5},
+  {id:'kurumaebi',name:'クルマエビ',emoji:'🦐',fact:'体のしま模様が車輪のように見えるエビ。氷見では秋の魚介として紹介されているよ。',spots:['port','coast'],seasons:['autumn'],bait:'えび',difficulty:3},
+  {id:'kijihata',name:'キジハタ',emoji:'🐠',fact:'赤や橙色の斑点がある根魚。岩のすき間にかくれてえものを待つよ。',spots:['coast','offshore'],seasons:['summer','autumn'],bait:'むし',difficulty:4},
+  {id:'surume',name:'スルメイカ',emoji:'🦑',fact:'冬の日本海でとれるイカ。足が10本あり、泳ぐときは水をふき出すよ。',spots:['port','offshore'],seasons:['winter'],bait:'こざかな',difficulty:3},
+  {id:'madara',name:'マダラ',emoji:'🐟',fact:'冷たい海にすむ魚。白身で、冬の鍋料理にもよく使われるよ。',spots:['offshore'],seasons:['winter'],bait:'こざかな',difficulty:4},
+  {id:'mejimaguro',name:'メジマグロ',emoji:'🐟',fact:'小型のマグロの呼び名。氷見では11〜12月ごろに水揚げされることがあるよ。',spots:['offshore'],seasons:['winter'],bait:'こざかな',difficulty:4},
+  {id:'yariika',name:'ヤリイカ',emoji:'🦑',fact:'先のとがった細長い姿が名前の由来。冬の氷見で出会えるイカだよ。',spots:['port','offshore'],seasons:['winter'],bait:'こざかな',difficulty:3},
+  {id:'umazura',name:'ウマヅラハギ',emoji:'🐡',fact:'おちょぼ口と長いおでこが特徴。かたい皮をむいて食べる魚だよ。',spots:['port','offshore'],seasons:['winter'],bait:'むし',difficulty:3},
+  {id:'ankou',name:'アンコウ',emoji:'🐡',fact:'大きな口でえものを待つ深海魚。骨以外も料理に使われるよ。',spots:['offshore'],seasons:['winter'],bait:'こざかな',difficulty:5},
+  {id:'mebaru',name:'メバル',emoji:'🐠',fact:'目が大きいことから名がついたといわれる魚。岩場の近くで見つかるよ。',spots:['port','coast'],seasons:['winter','spring'],bait:'むし',difficulty:2},
+  {id:'funa',name:'フナ',emoji:'🐟',fact:'川や池にすむ淡水魚。十二町潟周辺の川や水路でも身近な魚だよ。',spots:fresh,seasons:['all'],bait:'むし',difficulty:1},
+  {id:'ugui',name:'ウグイ',emoji:'🐟',fact:'川や湖にすむ魚。氷見の川に生息する水生生物として紹介されているよ。',spots:['river'],seasons:['spring','summer','autumn'],bait:'むし',difficulty:2},
+  {id:'moroko',name:'タモロコ',emoji:'🐟',fact:'小さな淡水魚で、群れで泳ぐよ。氷見の川の生きものの一つだよ。',spots:fresh,seasons:['spring','summer'],bait:'むし',difficulty:1},
+  {id:'gori',name:'ゴリ（ハゼのなかま）',emoji:'🐟',fact:'川底にいる小さな魚の呼び名。氷見の十二町潟周辺でも親しまれてきたよ。',spots:fresh,seasons:['all'],bait:'むし',difficulty:1},
+  {id:'koik',name:'コイ',emoji:'🐟',fact:'川や池で見られる大きな淡水魚。口のそばにひげがあるよ。',spots:fresh,seasons:['all'],bait:'むし',difficulty:3},
+  {id:'mokuzu',name:'モクズガニ',emoji:'🦀',fact:'はさみにふさふさした毛があるカニ。川と海を行き来してくらすよ。',spots:['river','junicho'],seasons:['summer','autumn'],bait:'えび',difficulty:3},
+  {id:'sujiebi',name:'スジエビ',emoji:'🦐',fact:'透明な体にしま模様がある小さなエビ。淡水や汽水の水辺で見られるよ。',spots:fresh,seasons:['spring','summer','autumn'],bait:'えび',difficulty:1},
+  {id:'zarigani',name:'ザリガニ',emoji:'🦞',fact:'大きなはさみが目印。昔の十二町潟でザリガニを釣った思い出をゲームにしたよ。',spots:['junicho'],seasons:['summer','autumn'],bait:'むし',difficulty:1}
+ ];
+ const spots=[
+  {id:'port',name:'漁港',emoji:'⚓',desc:'魚が集まる港のそば',unlock:0},
+  {id:'coast',name:'海辺',emoji:'🌊',desc:'岸から海の魚をねらおう',unlock:0},
+  {id:'beach',name:'浜辺',emoji:'🏖️',desc:'砂地にいるキスやヒラメ',unlock:3},
+  {id:'river',name:'川のそば',emoji:'🏞️',desc:'氷見の川の淡水魚',unlock:2},
+  {id:'junicho',name:'十二町潟の思い出',emoji:'🪷',desc:'昔の水郷をイメージした釣り場',unlock:3},
+  {id:'offshore',name:'沖合',emoji:'⛵',desc:'大物や回遊魚をねらおう',unlock:5}
+ ];
+ const baits=[{id:'えび',name:'えび',emoji:'🦐',desc:'いろんな魚に人気'},{id:'むし',name:'ごかい',emoji:'🪱',desc:'海底や川の魚をねらう'},{id:'こざかな',name:'こざかな',emoji:'🐟',desc:'大物・イカにおすすめ'}];
  const key='iwashinFishing_v1';
- const blank=()=>({total:0,points:0,catches:{},records:[],best:0,rawFish:[],products:[]});
+ const monthNow=new Date().getMonth()+1;
+ const calendarSeason=monthNow>=3&&monthNow<=5?0:monthNow>=6&&monthNow<=8?1:monthNow>=9&&monthNow<=11?2:3;
+ const blank=()=>({total:0,points:0,catches:{},records:[],best:0,rawFish:[],products:[],seasonIndex:calendarSeason,seasonCatches:0});
  const methods=[{id:'maruboshi',name:'丸干し',icon:'☀️',desc:'魚の形をそのまま生かして、干物にしよう。'},{id:'shio',name:'塩干し',icon:'🧂',desc:'塩で味つけして、すっきりした干物に。'},{id:'mirin',name:'みりん干し',icon:'🍯',desc:'みりんだれをぬって、ごまをふろう。'}];
  let state=load(),tab='fish',spot='port',bait='えび',phase='idle',biteTimer=null,biteFish=null,sceneText='矢印でイワシんを動かして、釣り場へ行こう！',playerPos={x:18,y:57,dir:'right'};
  const view=document.getElementById('view'), modalRoot=document.getElementById('modalRoot');
- function load(){try{const raw=JSON.parse(localStorage.getItem(key)||'null');if(!raw||typeof raw!=='object')return blank();return{...blank(),...raw,catches:raw.catches||{},records:Array.isArray(raw.records)?raw.records:[],rawFish:Array.isArray(raw.rawFish)?raw.rawFish:[],products:Array.isArray(raw.products)?raw.products:[]}}catch(_){return blank()}}
+ function load(){try{const raw=JSON.parse(localStorage.getItem(key)||'null');if(!raw||typeof raw!=='object')return blank();return{...blank(),...raw,catches:raw.catches||{},records:Array.isArray(raw.records)?raw.records:[],rawFish:Array.isArray(raw.rawFish)?raw.rawFish:[],products:Array.isArray(raw.products)?raw.products:[],seasonIndex:Number.isInteger(raw.seasonIndex)?((raw.seasonIndex%4)+4)%4:calendarSeason,seasonCatches:Number.isFinite(raw.seasonCatches)?Math.max(0,raw.seasonCatches):0}}catch(_){return blank()}}
  function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(_){}}
+ function season(){return seasons[state.seasonIndex]||seasons[calendarSeason]}
+ function seasonProgress(){return Math.max(0,5-(state.seasonCatches||0))}
  function seenCount(){return fishData.filter(f=>(state.catches[f.id]||0)>0).length}
  function updateHud(){document.getElementById('totalCatch').textContent=`${state.total}匹`;document.getElementById('bookCount').textContent=`${seenCount()} / ${fishData.length}`;document.getElementById('points').textContent=state.points}
  function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -94,14 +152,15 @@ footer{padding:4px 5px 8px;text-align:center;color:#628298;font-size:11px;line-h
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));
   if(tab==='fish')renderFishing();else if(tab==='book')renderBook();else if(tab==='products')renderProducts();else renderLog();
   updateHud();
+  const current=season();document.getElementById('seasonBanner').innerHTML=`<span class="season-icon">${current.icon}</span><span class="season-copy"><strong>氷見の季節：${current.name}（${current.months}）</strong><small>${current.card}</small></span><span class="season-progress">あと${seasonProgress()}匹で季節が進むよ</span>`;
  }
  function renderFishing(){
   const loc=spots.find(s=>s.id===spot)||spots[0],caught3=seenCount()>=3,caught5=seenCount()>=5;
   const progress=Math.min(state.total,3),done=state.total>=3;
   view.innerHTML=`
-   <section class="panel"><h2>① つり場をえらぼう</h2><p class="sub">魚が集まる場所を選んでね。魚を集めると、新しい場所が開くよ。</p><div class="locations">${spots.map(s=>{const locked=(s.id==='coast'&&!caught3)||(s.id==='offshore'&&!caught5);return `<button class="choice ${spot===s.id?'active':''} ${locked?'locked':''}" data-spot="${s.id}" ${locked?'disabled':''}><strong><span class="emoji">${s.emoji}</span>${s.name}${locked?' 🔒':''}</strong><small>${locked?`図かん ${s.unlock}種類で開く`:s.desc}</small></button>`}).join('')}</div></section>
-   <section class="panel"><h2>② イワシんを動かそう</h2><p class="sub">矢印ボタンかキーボードで動かせるよ。海のそばで釣りをしよう！</p>
-    <div id="fishingScene" class="game-scene ${phase==='waiting'||phase==='bite'?'casting':''} ${spot}" aria-label="斜め上から見た氷見の港の釣り場">
+   <section class="panel"><h2>① つり場をえらぼう</h2><p class="sub">場所で出会える魚が変わるよ。魚を集めると新しい場所が開くよ。</p><div class="locations">${spots.map(s=>{const locked=(s.id==='beach'&&seenCount()<3)||(s.id==='river'&&state.total<2)||(s.id==='junicho'&&state.total<3)||(s.id==='offshore'&&!caught5);return `<button class="choice ${spot===s.id?'active':''} ${locked?'locked':''}" data-spot="${s.id}" ${locked?'disabled':''}><strong><span class="emoji">${s.emoji}</span>${s.name}${locked?' 🔒':''}</strong><small>${locked?`${s.unlock===2?'魚を2匹':s.unlock===3?'魚を3匹':'図かん5種類'}で開く`:s.desc}</small></button>`}).join('')}</div>${spot==='junicho'?'<div class="field-notice">🪷 十二町潟をイメージした「昔の思い出」釣り場だよ。これはゲームの中だけの再現。現在の十二町潟水郷公園内では釣りはできないので、現地では生きものを観察しよう。</div>':''}</section>
+   <section class="panel"><h2>② イワシんを動かそう</h2><p class="sub">矢印ボタンかキーボードで動かして、${loc.name}で釣りをしよう！</p>
+    <div id="fishingScene" class="game-scene ${phase==='waiting'||phase==='bite'?'casting':''} ${spot}" aria-label="斜め上から見た氷見の${loc.name}の釣り場">
       <span class="field-tag">${loc.emoji} 氷見の${loc.name}</span>
       <svg class="cast-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="castPath" d="M25 72 Q48 45 69 42"/></svg>
       <img class="player ${playerPos.dir==='left'?'face-left':''} ${phase==='moving'?'walking':''}" id="player" src="iwashin-player.webp" alt="釣り場を歩くイワシん" style="--px:${playerPos.x}%;--py:${playerPos.y}%">
@@ -121,19 +180,19 @@ footer{padding:4px 5px 8px;text-align:center;color:#628298;font-size:11px;line-h
   updateCastLine();
  }
  function renderBook(){
-  view.innerHTML=`<section class="panel"><h2>おさかな図かん</h2><p class="sub">つった魚が図かんにふえていくよ。まだ出会っていない魚は、つり場やエサを変えてみよう！</p><div class="fish-grid">${fishData.map(f=>{let n=state.catches[f.id]||0;return `<article class="fish-card ${n?'':'unknown'}"><span class="fish-icon">${n?f.emoji:'❔'}</span><div><h3>${n?f.name:'？？？'}</h3><p>${n?esc(f.fact):'まだ出会っていない魚'}</p><span class="count">${n?`つった数：${n}匹`:f.habitat+'で会えるかも'}</span></div></article>`}).join('')}</div></section><section class="panel"><h2>氷見の海をもっと知ろう</h2><p class="sub">氷見の魚や海の話を、ゲームの中で少しずつ集めていこう。魚の豆知識は図かんの魚カードをタップすると、くわしく読めるよ。</p></section>`;
+  view.innerHTML=`<section class="panel"><h2>おさかな図かん</h2><p class="sub">つった魚が図かんにふえていくよ。まだ出会っていない魚は、つり場やエサを変えてみよう！</p><div class="fish-grid">${fishData.map(f=>{let n=state.catches[f.id]||0;return `<article class="fish-card ${n?'':'unknown'}"><span class="fish-icon">${n?f.emoji:'❔'}</span><div><h3>${n?f.name:'？？？'}</h3><p>${n?esc(f.fact):'まだ出会っていない魚'}</p><span class="count">${n?`つった数：${n}匹`:f.seasons.includes('all')?'一年中':f.seasons.map(id=>seasons.find(x=>x.id===id)?.name).join('・')+'の季節'}｜${f.spots.map(id=>spots.find(x=>x.id===id)?.name).filter(Boolean).join('・')}</span></div></article>`}).join('')}</div></section><section class="panel"><h2>${season().icon} ${season().name}の氷見の海</h2><p class="sub">${season().card} 季節は魚を5匹つるごとに進み、季節に合った魚が釣れやすくなるよ。</p><div class="protected-card"><strong>🌱 見守りたい魚：イタセンパラ</strong><p>十二町潟周辺の川に生息する、とても貴重な淡水魚。天然記念物などに指定されているため、このゲームでも釣らずに観察する魚として紹介しているよ。</p></div><p class="sub" style="margin-top:12px">十二町潟の思い出釣り場は昔の風景をイメージしたゲーム上の再現です。現在の十二町潟水郷公園内は釣り禁止です。</p></section>`;
   view.querySelectorAll('.fish-card').forEach((el,i)=>el.addEventListener('click',()=>{const f=fishData[i];if(state.catches[f.id])openModal(f,true)}));
  }
  function renderLog(){
   const rows=state.records.slice(0,20);
-  view.innerHTML=`<section class="panel"><h2>つり手ちょう</h2><p class="sub">これまでの釣果を見返そう。記録はこの端末に保存されるよ。</p>${rows.length?`<div class="record-list">${rows.map(r=>{const f=fishData.find(x=>x.id===r.id)||fishData[0];return `<div class="record-row"><span class="fish-icon">${f.emoji}</span><span>${f.name}<small>${esc(r.spot)}でつったよ</small></span><strong>${r.size}cm</strong></div>`}).join('')}</div>`:'<div class="empty">まだ魚をつっていないよ。<br>「つり」から最初の1匹をつってみよう！'}</section>
+  view.innerHTML=`<section class="panel"><h2>つり手ちょう</h2><p class="sub">これまでの釣果を見返そう。記録はこの端末に保存されるよ。</p>${rows.length?`<div class="record-list">${rows.map(r=>{const f=fishData.find(x=>x.id===r.id)||fishData[0];return `<div class="record-row"><span class="fish-icon">${f.emoji}</span><span>${f.name}<small>${esc(r.spot)}でつったよ${r.season?'・'+(seasons.find(s=>s.id===r.season)?.name||'')+'の季節':''}</small></span><strong>${r.size}cm</strong></div>`}).join('')}</div>`:'<div class="empty">まだ魚をつっていないよ。<br>「つり」から最初の1匹をつってみよう！'}</section>
   <section class="panel"><h2>記録</h2><div class="record-list"><div class="record-row">🏆 <span>いちばん大きい魚</span><strong>${state.best?`${state.best}cm`:'—'}</strong></div><div class="record-row">🐟 <span>つった魚の数</span><strong>${state.total}匹</strong></div><div class="record-row">📖 <span>図かんの魚</span><strong>${seenCount()} / ${fishData.length}種類</strong></div></div><button id="resetBtn" style="margin-top:13px;border:1px solid #d8e7ed;background:white;color:#7890a0;padding:9px 12px;border-radius:11px;font-weight:750">記録をリセット</button></section>`;
   document.getElementById('resetBtn').addEventListener('click',()=>{if(confirm('釣りの記録を消しますか？この操作は元に戻せません。')){state=blank();save();tab='fish';render()}});
  }
  function renderProducts(){
   const pending=state.rawFish||[],products=state.products||[];
   view.innerHTML=`<section class="panel"><h2>つった魚を加工しよう</h2><p class="sub">魚を丸干し・塩干し・みりん干しにして、加工品コレクションに集めよう。</p>${pending.length?pending.map(p=>{const f=fishData.find(x=>x.id===p.id)||fishData[0];return `<div class="product-card"><span class="product-icon">${f.emoji}</span><div style="flex:1"><strong>${f.name}　${p.size}cm</strong><small>まだ加工していない魚</small></div><button class="cast" style="flex:0 0 auto;padding:10px 12px;min-height:42px" data-process-raw="${esc(p.uid)}">加工する</button></div>`}).join(''):'<div class="empty">つった魚はここで加工できるよ。<br>釣り上げたら、好きな作り方を選んでね。</div>'}</section>
-   <section class="panel"><h2>加工品コレクション</h2><div class="product-badges">${methods.map(m=>`<span>${m.icon} ${m.name}：${products.filter(p=>p.method===m.id).length}こ</span>`).join('')}</div>${products.length?products.slice(0,30).map(p=>{const f=fishData.find(x=>x.id===p.id)||fishData[0],m=methods.find(x=>x.id===p.method)||methods[0];return `<div class="product-card"><span class="product-icon">${m.icon}</span><div><strong>${f.name}の${m.name}</strong><small>${p.size}cm・${new Date(p.date).toLocaleDateString('ja-JP')}につくったよ</small></div></div>`}).join(''):'<div class="empty">できあがった干物は、ここに並ぶよ。</div>'}</section>
+   <section class="panel"><h2>加工品コレクション</h2><div class="product-badges">${methods.map(m=>`<span>${m.icon} ${m.name}：${products.filter(p=>p.method===m.id).length}こ</span>`).join('')}</div>${products.length?products.slice(0,30).map(p=>{const f=fishData.find(x=>x.id===p.id)||fishData[0],m=methods.find(x=>x.id===p.method)||methods[0];return `<div class="product-card"><span class="product-icon">${m.icon}</span><div><strong>${f.name}の${m.name}</strong><small>${p.size}cm・${seasons.find(s=>s.id===p.season)?.name||''}の季節・${new Date(p.date).toLocaleDateString('ja-JP')}につくったよ</small></div></div>`}).join(''):'<div class="empty">できあがった干物は、ここに並ぶよ。</div>'}</section>
    <section class="panel"><h2>三つの作り方</h2><p class="sub">丸干しは魚の形を生かす干物、塩干しは塩で味をつける干物、みりん干しはたれの甘みとごまの風味を楽しむ干物として、ゲームの中で作り分けるよ。</p></section>`;
   view.querySelectorAll('[data-process-raw]').forEach(b=>b.addEventListener('click',()=>{const p=pending.find(x=>x.uid===b.dataset.processRaw);if(p)openProcessModal(p)}));
  }
@@ -155,14 +214,14 @@ footer{padding:4px 5px 8px;text-align:center;color:#628298;font-size:11px;line-h
  }
  function openProcessModal(p){
   const f=fishData.find(x=>x.id===p.id)||fishData[0];
-  modalRoot.innerHTML=`<div class="modal-backdrop" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="processTitle"><div class="bigfish">${f.emoji}</div><h2 id="processTitle">${f.name}がつれた！</h2><p>${p.size}cmの魚だよ。どんな干物にする？</p><div class="fact"><strong>🐟 ${f.name}の豆ちしき</strong><br>${esc(f.fact)}</div><div class="process-options">${methods.map(m=>`<button class="process-choice" data-process="${m.id}"><span class="method-icon">${m.icon}</span><span><strong>${m.name}</strong><small>${m.desc}</small></span><span class="go">つくる</span></button>`).join('')}</div><button id="processLater" style="background:#eef7fa;color:#315c76">あとで加工する</button></section></div>`;
+  modalRoot.innerHTML=`<div class="modal-backdrop" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="processTitle"><div class="bigfish">${f.emoji}</div><h2 id="processTitle">${f.name}がつれた！</h2><p>${p.size}cmの魚だよ。どんな干物にする？</p>${p.seasonChanged?`<div class="field-notice">${seasons.find(s=>s.id===p.season)?.icon||'🌊'} 季節が${p.nextSeason}に変わったよ！ 出会える魚も入れかわるよ。</div>`:''}<div class="fact"><strong>🐟 ${f.name}の豆ちしき</strong><br>${esc(f.fact)}</div><div class="process-options">${methods.map(m=>`<button class="process-choice" data-process="${m.id}"><span class="method-icon">${m.icon}</span><span><strong>${m.name}</strong><small>${m.desc}</small></span><span class="go">つくる</span></button>`).join('')}</div><button id="processLater" style="background:#eef7fa;color:#315c76">あとで加工する</button></section></div>`;
   modalRoot.querySelectorAll('[data-process]').forEach(b=>b.addEventListener('click',()=>processFish(p.uid,b.dataset.process)));
   document.getElementById('processLater').addEventListener('click',()=>{modalRoot.innerHTML='';sceneText=`${f.name}を加工待ちにしたよ。「かこう」からいつでも作れるよ。`;render()});
  }
  function processFish(uid,methodId){
   const index=state.rawFish.findIndex(p=>p.uid===uid),method=methods.find(m=>m.id===methodId);if(index<0||!method)return;
   const p=state.rawFish.splice(index,1)[0],f=fishData.find(x=>x.id===p.id)||fishData[0];
-  state.products.unshift({id:p.id,size:p.size,method:method.id,date:new Date().toISOString()});state.points+=3;save();tab='products';sceneText=`${f.name}の${method.name}ができたよ！`;render();openProcessedModal(f,method,p.size);
+  state.products.unshift({id:p.id,size:p.size,method:method.id,season:p.season||season().id,date:new Date().toISOString()});state.points+=3;save();tab='products';sceneText=`${f.name}の${method.name}ができたよ！`;render();openProcessedModal(f,method,p.size);
  }
  function openProcessedModal(f,method,size){
   modalRoot.innerHTML=`<div class="modal-backdrop" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="finishedTitle"><div class="bigfish">${method.icon}</div><h2 id="finishedTitle">${f.name}の${method.name}完成！</h2><p>${size}cmの魚を加工品コレクションに加えたよ。</p><div class="fact"><strong>${method.icon} ${method.name}</strong><br>${method.id==='maruboshi'?'魚の形をそのまま生かして干物にしたよ。':method.id==='shio'?'塩で味をつけた干物ができたよ。':'みりんだれをぬって、ごまをふったよ。'}<br>うろこポイント ＋3</div><button id="productsDone">加工品をみる</button><button id="returnFishing" style="margin-left:6px;background:#eff7fa;color:#315c76">つり場へ</button></section></div>`;
@@ -170,15 +229,16 @@ footer{padding:4px 5px 8px;text-align:center;color:#628298;font-size:11px;line-h
   document.getElementById('returnFishing').addEventListener('click',()=>{modalRoot.innerHTML='';tab='fish';render()});
  }
  function pool(){
-  let candidates=fishData.filter(f=>f.habitat.split('・').includes(spots.find(s=>s.id===spot).name));
-  let matching=candidates.filter(f=>f.bait===bait);
+  let candidates=fishData.filter(f=>f.spots.includes(spot)&&(f.seasons.includes('all')||f.seasons.includes(season().id)));
+  if(!candidates.length)candidates=fishData.filter(f=>f.spots.includes(spot)&&f.seasons.includes('all'));
+  const matching=candidates.filter(f=>f.bait===bait);
   if(matching.length&&Math.random()<.68)candidates=matching;
-  if(!candidates.length)candidates=fishData.slice(0,2);
+  if(!candidates.length)candidates=fishData.filter(f=>f.spots.includes('port')&&(f.seasons.includes('all')||f.seasons.includes(season().id)));
   return candidates[Math.floor(Math.random()*candidates.length)];
  }
  function cast(){if(phase!=='idle')return;phase='waiting';sceneText='イワシんが釣りざおを投げたよ。ウキを見てね！';render();let delay=1400+Math.random()*1500;biteTimer=setTimeout(()=>{if(phase!=='waiting')return;biteFish=pool();phase='bite';sceneText='ウキがしずんだ！ いまだ！';render();biteTimer=setTimeout(()=>miss(),1800)},delay)}
  function miss(){if(phase!=='bite')return;clearTimeout(biteTimer);phase='idle';sceneText='あっ、魚ににげられた！ もう一度やってみよう。';render()}
- function hooked(){if(phase==='bite'){clearTimeout(biteTimer);phase='idle';let f=biteFish;let size=Math.round(12+Math.random()*14+f.difficulty*3),uid=`${Date.now()}-${Math.random().toString(36).slice(2,7)}`;state.total++;state.catches[f.id]=(state.catches[f.id]||0)+1;state.points+=5;if(state.total===3){state.points+=10}state.best=Math.max(state.best,size);const spotName=spots.find(s=>s.id===spot).name;state.records.unshift({id:f.id,size,spot:spotName});state.records=state.records.slice(0,50);state.rawFish.unshift({uid,id:f.id,size,spot:spotName,date:new Date().toISOString()});save();sceneText=`${f.name}がつれた！ ${size}cm！`;render();openProcessModal({uid,id:f.id,size,spot:spotName})}}
+ function hooked(){if(phase==='bite'){clearTimeout(biteTimer);phase='idle';let f=biteFish;let size=Math.round(12+Math.random()*14+f.difficulty*3),uid=`${Date.now()}-${Math.random().toString(36).slice(2,7)}`;state.total++;state.catches[f.id]=(state.catches[f.id]||0)+1;state.points+=5;if(state.total===3){state.points+=10}state.best=Math.max(state.best,size);const spotName=spots.find(s=>s.id===spot).name,caughtSeason=season();state.records.unshift({id:f.id,size,spot:spotName,season:caughtSeason.id});state.records=state.records.slice(0,60);state.rawFish.unshift({uid,id:f.id,size,spot:spotName,season:caughtSeason.id,date:new Date().toISOString()});state.seasonCatches=(state.seasonCatches||0)+1;let seasonChanged=false;if(state.seasonCatches>=5){state.seasonIndex=(state.seasonIndex+1)%seasons.length;state.seasonCatches=0;seasonChanged=true}const nextSeason=season();save();sceneText=seasonChanged?`${f.name}がつれた！ 季節が${nextSeason.name}に変わったよ！`:`${f.name}がつれた！ ${size}cm！`;render();openProcessModal({uid,id:f.id,size,spot:spotName,season:caughtSeason.id,seasonChanged,nextSeason:nextSeason.name})}}
  function openModal(f,known,size){modalRoot.innerHTML=`<div class="modal-backdrop" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="caughtTitle"><div class="bigfish" aria-hidden="true">${f.emoji}</div><h2 id="caughtTitle">${known?'おさかなメモ':'つれたよ！ '+f.name+'！'}</h2>${size?`<p>大きさ <strong>${size}cm</strong>　｜　うろこポイント ＋5</p>`:''}<div class="fact"><strong>🐟 ${f.name}の豆ちしき</strong><br>${esc(f.fact)}</div><p>つった数：${state.catches[f.id]||0}匹</p><button id="closeModal">つりにもどる</button></section></div>`;document.getElementById('closeModal').addEventListener('click',()=>{modalRoot.innerHTML=''});modalRoot.querySelector('.modal-backdrop').addEventListener('click',e=>{if(e.target.classList.contains('modal-backdrop'))modalRoot.innerHTML=''})}
  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;render()}));
  // Delegated catch action so a re-render after the bite does not lose the tap handler.
