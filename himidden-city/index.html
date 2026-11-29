@@ -1,45 +1,149 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#dff5f4"><title>イワシん！氷見のまちのアイテム探し</title><style>
-:root{--ink:#183b4b;--teal:#167b91;--line:#cce5e7}*{box-sizing:border-box}body{margin:0;background:linear-gradient(#e7f7f8,#f8fcf8 60%,#fff8e9);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}.wrap{width:min(1000px,calc(100% - 20px));margin:auto}.top{height:58px;display:flex;align-items:center;justify-content:space-between;font-weight:900}.home{background:#fff;border:1px solid var(--line);border-radius:30px;padding:9px 14px;text-decoration:none;color:inherit;font-size:13px}.hero{text-align:center;padding:10px 0 16px}.tag{background:#def3ef;color:#18778c;border-radius:22px;padding:7px 12px;font-size:12px;font-weight:900}.hero h1{font-size:clamp(24px,5vw,39px);line-height:1.25;margin:12px 0 6px}.hero p{margin:0;color:#5c777d;font-size:14px;line-height:1.65}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:13px;box-shadow:0 12px 32px #194f601c}.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tab{border:1px solid #c8e2e5;background:#fff;border-radius:20px;padding:9px 11px;font-size:12px;font-weight:900;color:#46636b}.tab.active{background:var(--teal);border-color:var(--teal);color:white}.tab:disabled{opacity:.4}.count{background:#eaf7f7;border-radius:20px;padding:9px 11px;color:#237086;font-size:13px;font-weight:900}.hud{display:flex;align-items:center;gap:8px}.timebox,.lives{height:38px;display:flex;align-items:center;gap:6px;background:#f2f8f5;border:1px solid #dcebe5;border-radius:22px;padding:5px 10px;font-size:13px;font-weight:900;color:#365d65}.timebox b{font-variant-numeric:tabular-nums;color:#14778a;min-width:38px}.life{width:26px;height:26px;border-radius:50%;object-fit:cover;object-position:center 12%;border:2px solid #fff;box-shadow:0 1px 4px #173b4b50}.life.lost{filter:grayscale(1);opacity:.25}.lives{gap:3px}.life-label{font-size:11px;margin-right:2px;color:#55727a}@media(max-width:430px){.hud{gap:4px}.timebox,.lives{padding:4px 7px;font-size:11px;height:34px}.life{width:22px;height:22px}.life-label{display:none}}.frame{position:relative;border:1px solid #bad8db;border-radius:14px;overflow:hidden;background:#afd9dd}.scene{display:block;width:100%;height:auto;aspect-ratio:960/600;touch-action:manipulation}.scene text{font-family:"Yu Gothic",Meiryo,sans-serif}.target{fill:#fff0;stroke:#fff0;stroke-width:4;cursor:pointer}.target:hover{fill:#ffffff40;stroke:#fff5a8}.target.done{stroke:#74db9b;fill:#fff1}.target.hint{stroke:#fff5a0;fill:#ffe67b70;stroke-width:8;animation:pulse .8s infinite alternate}@keyframes pulse{to{stroke-width:12}}.label{position:absolute;left:9px;top:9px;background:#fffffff0;border:1px solid #d4e9e9;border-radius:20px;padding:6px 10px;font-size:12px;font-weight:900}.listhead{display:flex;justify-content:space-between;align-items:center;margin:12px 0 8px}.listhead h2{font-size:16px;margin:0}.listhead span{font-size:12px;color:#71868b}.items{display:flex;gap:7px;flex-wrap:wrap}.item{border:1px solid #d4e5e5;background:#f5faf8;border-radius:11px;padding:8px 10px;font-size:13px;font-weight:900;color:#345762}.item:before{content:"○ ";color:#65a7aa}.item.done{background:#e7f7e8;color:#32724b;text-decoration:line-through}.item.done:before{content:"✓ ";color:#25854c}.actions{display:flex;gap:8px;margin-top:11px}.action{border:0;border-radius:12px;padding:11px 14px;font-weight:900}.hintbtn{background:#ffe39b;color:#6d4d18}.reset{background:#edf4f4;color:#4e6d75}.msg{min-height:22px;margin:8px 1px 0;color:#54737b;font-size:13px;font-weight:700}.story{margin-top:10px;padding:11px 13px;border-left:5px solid #eeae4e;border-radius:12px;background:#fffaf0;font-size:13px;line-height:1.65;color:#5e7174}.story b{display:block;color:#183b4b;font-size:14px}footer{text-align:center;padding:18px 0 24px;color:#6b858b;font-size:12px}dialog{border:0;padding:0;border-radius:20px;width:min(450px,calc(100% - 26px));box-shadow:0 25px 80px #102d3b55;color:var(--ink)}dialog::backdrop{background:#143c4bb0;backdrop-filter:blur(3px)}.modal{padding:22px;text-align:center;background:linear-gradient(160deg,#fff,#effaf6)}.big{font-size:40px}.modal p{line-height:1.7;color:#526d73}.fact{background:white;border:1px solid #d6e9e4;border-radius:12px;text-align:left;padding:11px;font-size:13px;line-height:1.7}.next,.close{border-radius:12px;padding:11px 15px;font-weight:900;margin:5px}.next{background:var(--teal);border:0;color:white}.close{background:white;border:1px solid #c6dddd;color:var(--ink)}@media(max-width:620px){.wrap{width:calc(100% - 14px)}.top{height:52px}.hero{padding:9px 0 14px}.hero p{font-size:13px}.panel{padding:9px;border-radius:16px}.tab{padding:8px 9px;font-size:11px}.count{padding:8px 10px;font-size:12px}.scene{min-height:205px}.item{padding:8px;font-size:12px}.actions{display:grid;grid-template-columns:1fr 1fr}.action{padding:12px 4px;font-size:13px}}
-</style></head><body><div class="wrap"><header class="top"><a href="https://himi-iwashin.github.io/" style="text-decoration:none;color:inherit">🐟 イワシんゲームパーク</a><a class="home" href="https://himi-iwashin.github.io/">← メインへ</a></header><section class="hero"><span class="tag">氷見のまちを たんけんしよう</span><h1>イワシん！氷見のまちの<br>アイテム探し</h1><p>絵の中にかくれたものを見つけよう。制限時間は2分、イワシんのライフは3つ！<br>まちがい3回でゲームオーバー。ヒントも使って港・市場・工場をめぐろう。</p></section><main class="panel"><div class="bar"><nav class="tabs" id="tabs" aria-label="たんけんする場所"></nav><div class="count" id="count">みつけた 0 / 6</div><div class="hud"><div class="timebox" aria-label="のこり時間">⏱ <b id="timer">02:00</b></div><div class="lives" id="lives" aria-label="イワシんのライフ 3"><span class="life-label">ライフ</span><img class="life" alt="イワシんのこりライフ"><img class="life" alt="イワシんのこりライフ"><img class="life" alt="イワシんのこりライフ"></div></div></div><div class="frame"><div class="label" id="label"></div><svg class="scene" id="scene" viewBox="0 0 960 600" role="img"></svg></div><div class="listhead"><h2>さがすもの</h2><span>見つけたら絵をタップ</span></div><div class="items" id="items"></div><div class="actions"><button class="action hintbtn" id="hint">🔎 ヒントを見る</button><button class="action reset" id="reset">↻ この場所をやりなおす</button></div><div class="msg" id="msg" aria-live="polite">絵の中をよく見て、見つけたものをタップしよう！</div><div class="story"><b id="storyTitle">イワシんからのメッセージ</b><span id="storyText"></span></div></main><footer>中村海産　｜　イワシんといっしょに、氷見の海とまちをたんけんしよう！</footer></div><dialog id="dialog"><div class="modal"><div class="big" id="icon">🎉</div><h2 id="modalTitle">ぜんぶ見つけた！</h2><p id="modalStory"></p><div class="fact" id="fact"></div><button class="next" id="next">つぎの場所へ →</button><button class="close" id="close">この場所をもう一度見る</button></div></dialog>
-<script>(function(){
-const mascot="https://raw.githubusercontent.com/himi-iwashin/iwashin-casino/main/iwashin.webp";
-const places=[
-{name:"氷見の港",lead:"朝の港で、イワシんがたんけんノートを落としちゃった！まずは支度道具を探そう。",story:"港で見つけた魚の札には「市場へ」と書いてあったよ。イワシんといっしょに氷見の魚市場へ！",fact:"氷見の港には、定置網などでとれた魚が集まります。ブリやイワシなど、季節ごとにいろいろな魚に出会えます。",things:[["青い浮き玉","buoy",190,427],["長ぐつ","boots",375,500],["赤いバケツ","bucket",760,474],["市場行きの魚札","tag",586,296],["網のおもり","weight",865,399],["カモメの羽","feather",472,218]]},
-{name:"氷見の市場",lead:"市場に着いたよ。魚箱の中に、ノートのページがまぎれているみたい。",story:"魚箱のすきまからノートのページを発見！最後のページには「工場へ」と書かれていたよ。",fact:"魚市場では、魚の種類や大きさを見分けて行き先ごとに分けます。氷見では漁師さんや仲買人さんが魚をつないでいます。",things:[["ブリの札","tag",762,314],["青い魚箱","box",196,454],["温度計","thermo",445,279],["魚の手袋","glove",389,403],["せりの番号札","ticket",625,503],["赤い長ぐつ","boots",850,522]]},
-{name:"みりん干し工場",lead:"中村海産の工場に着いたよ。ノートを完成させるため、みりん干し作りの道具を探そう。",story:"道具がそろって、たんけんノートが完成！イワシんは、魚をおいしく届ける工場の仕事を知ることができたよ。",fact:"みりん干しは、魚を調味液に漬け、ごまをつけて乾燥させて作ります。魚の種類や大きさに合わせて職人さんが手をかけています。",things:[["ごまの小びん","sesame",239,330],["みりんのびん","bottle",641,473],["乾燥トレー","tray",404,275],["うちわ","fan",800,300],["青いタオル","towel",159,533],["ししゃもの商品袋","pack",716,380]]}
-];
-const art={
-buoy:'<circle r="24" fill="#4aa6bd" stroke="#f4f4dc" stroke-width="8"/><path d="M-20-11h40M-20 11h40" stroke="white" stroke-width="4"/><path d="M-7-24v48" stroke="#d96550" stroke-width="7"/>',
-boots:'<path d="M-27-28h20v30l18 10v17h-42v-12l8-9zM8-28h20v30l18 10v17H4v-12l8-9z" fill="#ef7554" stroke="#a44b3d" stroke-width="3"/>',
-bucket:'<path d="M-25-15h50l-7 44h-36z" fill="#e96d54" stroke="#a84c43" stroke-width="3"/><path d="M-20-16q20-29 40 0" fill="none" stroke="#9d5546" stroke-width="4"/>',
-tag:'<path d="M-31-19h50l13 19-13 19h-50z" fill="#ffe29a" stroke="#a4793e" stroke-width="3"/><circle cx="17" r="4" fill="#c68a49"/><text x="-17" y="4" font-size="13" fill="#76543b">魚</text>',ticket:'<path d="M-31-19h50l13 19-13 19h-50z" fill="#fff0bc" stroke="#a4793e" stroke-width="3"/><text x="-20" y="5" font-size="13" fill="#76543b">12</text>',
-weight:'<path d="M-17-22h34l13 12v33h-60v-33z" fill="#4a6570" stroke="#263f49" stroke-width="4"/><path d="M-11-23q0-15 11-15t11 15" fill="none" stroke="#263f49" stroke-width="5"/>',
-feather:'<path d="M-23 28Q-21-23 24-28 21 9-23 28z" fill="#fff8df" stroke="#b6ab8d" stroke-width="3"/><path d="M-24 30Q-2 2 22-25M-12 14l-3-17M0 2l-2-17" fill="none" stroke="#b6ab8d" stroke-width="2"/>',
-box:'<path d="M-34-22h68v53h-68z" fill="#4f99a4" stroke="#365e67" stroke-width="4"/><path d="M-29-14h58v13h-58z" fill="#c7e1d7"/><path d="M-12-1h24v25h-24z" fill="#e1b96b"/><text x="-10" y="15" font-size="11" fill="#765333">氷見</text>',thermo:'<rect x="-13" y="-34" width="26" height="68" rx="13" fill="white" stroke="#637f83" stroke-width="4"/><path d="M0-14v35" stroke="#e66e5c" stroke-width="7"/><circle cy="23" r="9" fill="#e66e5c"/>',
-glove:'<path d="M-20 29q-11-7-13-24l-3-22q0-9 7-8 6 0 7 8l3 13v-28q0-9 7-9t7 9v23-31q0-9 7-9t7 9v31-25q0-8 7-8t7 9v35q0 27-25 27z" fill="#f0bb66" stroke="#a5753f" stroke-width="3"/>',
-sesame:'<rect x="-25" y="-31" width="50" height="62" rx="9" fill="#fff4cf" stroke="#99774c" stroke-width="4"/><path d="M-12-31v-12h24v12" fill="#d69c55"/><g fill="#5c4837"><ellipse cx="-10" cy="-9" rx="3" ry="7"/><ellipse cx="5" cy="-11" rx="3" ry="7"/><ellipse cx="12" cy="7" rx="3" ry="7"/></g>',
-bottle:'<path d="M-9-32h18v14l11 13v35h-40v-35l11-13z" fill="#7fc3a8" stroke="#426f64" stroke-width="4"/><rect x="-13" y="1" width="26" height="14" rx="3" fill="#fff2c9"/>',
-tray:'<path d="M-38-19h76l-7 45h-62z" fill="#9aaeb0" stroke="#576f74" stroke-width="4"/><path d="M-28-8h56M-25 2h50M-23 12h46" stroke="#e9eee1" stroke-width="4"/>',fan:'<path d="M-25 26l-12-42 37 20 5-43 19 36 21-31-2 45 28-3-31 29z" fill="#ffe39c" stroke="#9b754c" stroke-width="3"/><path d="M0 27v24" stroke="#805f42" stroke-width="5"/>',towel:'<path d="M-32-27h64v55h-64z" fill="#5aa6b5" stroke="#3a7886" stroke-width="4"/><path d="M-24-18h48M-24-7h48M-24 4h48" stroke="#d5f1e8" stroke-width="4"/>',pack:'<path d="M-26-33h52l10 14-7 57h-58l-7-57z" fill="#f3dfae" stroke="#80694b" stroke-width="4"/><path d="M-24-13h48v29h-48z" fill="#dc7755"/><text x="-19" y="4" font-size="11" fill="white" font-weight="900">ししゃも</text>'};
-const details=[
-'<path d="M280 325h220l-32 42H312z" fill="#71594b" stroke="#ebeee0" stroke-width="5"/><path d="M333 319h106v-48H333z" fill="#f5f1dd"/><path d="M345 270l40-39 41 39" fill="#e8a267"/><path d="M382 230v-38" stroke="#665c4b" stroke-width="5"/><path d="M228 357q48-25 96 0M477 372q40-22 80 0" fill="none" stroke="#f7de9a" stroke-width="5"/><path d="M344 478h122v53H344zM350 484h110v40H350z" fill="#708b7b" stroke="#425e57" stroke-width="4"/><path d="M365 501q18-20 36 0t36 0" fill="none" stroke="#ebd496" stroke-width="5"/><path d="M26 412v-80m0 24h48m-48 0 26 26" stroke="#6a5742" stroke-width="8"/><path d="M35 333h44" stroke="#e2cf9a" stroke-width="5"/><circle cx="72" cy="314" r="13" fill="#ec9f61" stroke="#fff4d1" stroke-width="4"/><path d="M525 467q45-37 87 0M517 475q54-45 100 0" fill="none" stroke="#f0dfb5" stroke-width="4"/><path d="M905 360v107m-19-105h38" stroke="#655743" stroke-width="9"/><path d="M0 546h960" stroke="#8e7357" stroke-width="7"/><g fill="#477c87"><path d="M82 218q16-20 32 0-16 16-32 0z"/><path d="M142 188q12-15 24 0-12 13-24 0z"/><path d="M780 239q14-18 28 0-14 14-28 0z"/></g><path d="M714 354h68v18h-68zM731 372v25m35-25v25" fill="none" stroke="#6c5944" stroke-width="5"/>',
-'<path d="M76 190h808" stroke="#a16850" stroke-width="7"/><path d="M120 192v30m175-30v30m175-30v30m175-30v30m175-30v30" stroke="#a16850" stroke-width="5"/><path d="M115 220h165v11H115zm178 0h165v11H293zm178 0h165v11H471zm178 0h165v11H649z" fill="#809b91"/><circle cx="175" cy="250" r="18" fill="#f7d67e"/><circle cx="470" cy="250" r="18" fill="#f7d67e"/><circle cx="765" cy="250" r="18" fill="#f7d67e"/><path d="M175 268v35m295-35v35m295-35v35" stroke="#6a7770" stroke-width="4"/><path d="M322 302h145v28H322zM495 302h145v28H495z" fill="#596f70"/><path d="M332 307h125v17H332zm173 0h125v17H505z" fill="#e6d49e"/><path d="M112 300h139v25H112zM704 300h142v25H704z" fill="#c6795e"/><path d="M126 305h111v15H126zM718 305h113v15H718z" fill="#f4e7c2"/><path d="M45 520h102v54H45zm762 0h120v54H807z" fill="#67848a" stroke="#425f66" stroke-width="4"/><path d="M57 530h78v34H57zm763 0h94v34h-94z" fill="#a7c8ba"/><path d="M170 535q20-23 40 0t40 0M681 535q20-23 40 0t40 0" fill="none" stroke="#f0e1b4" stroke-width="6"/><text x="94" y="108" fill="#4f6567" font-size="15" font-weight="900">朝どれの魚がいっぱい！</text><path d="M876 225h36v72h-36z" fill="#f2d992" stroke="#8c6846" stroke-width="4"/><path d="M884 238h20M884 251h20M884 264h20" stroke="#8c6846" stroke-width="3"/>',
-'<path d="M46 361h116v15H46m742 0h125" stroke="#607c76" stroke-width="7"/><path d="M72 365v-79h70v79m680 0v-79h70v79" fill="none" stroke="#607c76" stroke-width="6"/><path d="M93 295h29v49H93zm680 0h29v49h-29z" fill="#e9f4e7"/><path d="M130 180h700v10H130m0 22h700" stroke="#9bb1a5" stroke-width="5"/><path d="M152 172v37m125-37v37m125-37v37m125-37v37m125-37v37m125-37v37" stroke="#9bb1a5" stroke-width="3"/><path d="M182 212q25-22 50 0t50 0M510 212q25-22 50 0t50 0M735 212q25-22 50 0" fill="none" stroke="#d5ac67" stroke-width="6"/><path d="M190 232v46m336-46v46m300-46v46" stroke="#778f84" stroke-width="5"/><path d="M58 440h115v76H58zm716 0h125v76H774z" fill="#6e8e85" stroke="#52746b" stroke-width="4"/><path d="M69 451h93v54H69zm716 0h102v54H785z" fill="#e2d3a9"/><path d="M73 464h84m635 0h96" stroke="#b17b52" stroke-width="5"/><path d="M251 396h112v15H251m375 0h126" stroke="#e9c579" stroke-width="5"/><path d="M870 108h38v90h-38z" fill="#f8edcf" stroke="#8eaa9f" stroke-width="4"/><path d="M878 123h22m-22 14h22m-22 14h22m-22 14h22" stroke="#77908a" stroke-width="3"/><text x="870" y="95" fill="#516d69" font-size="13" font-weight="900">衛生チェック</text><path d="M298 488h350" stroke="#e7b15f" stroke-width="7"/><circle cx="310" cy="488" r="12" fill="#627f77"/><circle cx="637" cy="488" r="12" fill="#627f77"/>'
-];
-const bg=[
-'<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#83cce0"/><stop offset="1" stop-color="#e9f4df"/></linearGradient></defs><rect width="960" height="600" fill="url(#sky)"/><circle cx="810" cy="88" r="42" fill="#ffe7a0"/><path d="M0 260L125 150l95 93 126-150 139 160 93-78 118 112 122-123 142 119v93H0z" fill="#80b2ad"/><rect y="293" width="960" height="220" fill="#318da0"/><path d="M0 350q90-14 180 0t180 0 180 0 180 0 180 0M20 417q90-12 180 0t180 0 180 0 180 0" fill="none" stroke="#c1edf0" stroke-width="4"/><path d="M560 226h342v91H560z" fill="#f3e2bd"/><path d="M544 226l188-86 193 86z" fill="#ce7961"/><rect y="466" width="960" height="134" fill="#c8a579"/><path d="M0 470h960v16H0z" fill="#8a705a"/><path d="M60 486h265v95H60zM530 489h220v82H530z" fill="#426f78"/>',
-'<rect width="960" height="600" fill="#b7d0c9"/><rect width="960" height="90" fill="#547780"/><path d="M58 0v600M902 0v600" stroke="#4d6970" stroke-width="24"/><rect y="95" width="960" height="360" fill="#e1eee6"/><path d="M72 116h816v24H72zM72 177h816v9H72z" fill="#809b99"/><path d="M92 141h180v36H92zm207 0h180v36H299zm207 0h180v36H506zm207 0h150v36H713z" fill="#d5e2d9"/><path d="M0 335h960v14H0zM0 410h960v14H0z" fill="#627d7d"/><rect y="455" width="960" height="145" fill="#b6a184"/><path d="M78 348h250v62H78zm276 0h250v62H354zm276 0h250v62H630z" fill="#698c91"/><path d="M90 425h240v73H90zm275 0h240v73H365zm275 0h240v73H640z" fill="#d8e6d9"/><text x="705" y="75" fill="white" font-size="21" font-weight="900">氷見 魚市場</text>',
-'<defs><linearGradient id="room" x2="0" y2="1"><stop stop-color="#dff2ed"/><stop offset="1" stop-color="#f5e9cc"/></linearGradient></defs><rect width="960" height="600" fill="url(#room)"/><rect width="960" height="83" fill="#547d82"/><path d="M56 84h848v234H56z" fill="#f2f6ea"/><path d="M85 106h175v150H85zm205 0h175v150H290zm205 0h175v150H495zm205 0h175v150H700z" fill="#acd4d1" stroke="#7ca9a8" stroke-width="9"/><path d="M170 106v150m205-150v150m205-150v150m205-150v150" stroke="white" stroke-width="7"/><rect y="318" width="960" height="282" fill="#c8d5c9"/><path d="M0 338h960v18H0zM68 397h810v27H68z" fill="#839d93"/><rect x="112" y="452" width="697" height="43" fill="#9eb6a9"/><path d="M135 460h130v28H135zm150 0h130v28H285zm150 0h130v28H435zm150 0h130v28H585z" fill="#f0e1bd"/><path d="M62 292h835v19H62z" fill="#d29b57"/><path d="M78 266h801v25H78z" fill="#f6d58f"/><text x="350" y="285" fill="#775c3b" font-size="18" font-weight="900">みりん干しづくり</text>'
-];
-let unlocked=Math.min(2,Number(localStorage.getItem("himiHiddenCityUnlocked")||0)),current=unlocked,found=new Set(),hintIndex=-1,complete=false,gameOver=false,seconds=120,lives=3,timerId=null;
-const scene=document.getElementById("scene"),items=document.getElementById("items");
-function clockText(){return String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")}function startTimer(){clearInterval(timerId);document.getElementById("timer").textContent=clockText();timerId=setInterval(()=>{if(complete)return;seconds--;document.getElementById("timer").textContent=clockText();if(seconds<=0)endGame("時間切れ！イワシんともう一度たんけんしよう。");},1000)}function endGame(reason){if(complete)return;complete=true;gameOver=true;clearInterval(timerId);document.getElementById("icon").textContent="😢";document.getElementById("modalTitle").textContent="ゲームオーバー";document.getElementById("modalStory").textContent=reason;document.getElementById("fact").innerHTML="<b>もう一度挑戦できるよ</b><br>「もう一度挑戦」でこの場所を最初からやり直そう。";document.getElementById("next").textContent="もう一度挑戦";document.getElementById("close").textContent="場所をえらぶ";document.getElementById("dialog").showModal();say(reason)}
-function draw(){let p=places[current];scene.innerHTML=bg[current]+details[current]+'<text x="42" y="48" font-size="22" font-weight="900" fill="#174b5a">'+p.name+'</text><text x="45" y="74" font-size="13" fill="#426a70">イワシんと、なくしたノートを探そう！</text><image href="'+mascot+'" x="34" y="360" width="130" height="155" preserveAspectRatio="xMidYMid meet"/>'+p.things.map((t,i)=>'<g transform="translate('+t[2]+' '+t[3]+')">'+art[t[1]]+'<circle class="target" data-i="'+i+'" r="39" role="button" tabindex="0" aria-label="'+t[0]+'を見つけた"/></g>').join("");scene.setAttribute("aria-label",p.name+"にかくれたアイテムを探す絵");document.getElementById("label").textContent="第"+(current+1)+"話・"+p.name;document.getElementById("storyTitle").textContent="イワシんからのメッセージ";document.getElementById("storyText").textContent=p.lead;items.innerHTML=p.things.map((t,i)=>'<button class="item" data-list="'+i+'">'+t[0]+'</button>').join("");document.getElementById("tabs").innerHTML=places.map((x,i)=>'<button class="tab '+(i===current?"active":"")+'" data-stage="'+i+'" '+(i>unlocked?"disabled":"")+'>'+(i+1)+". "+x.name+'</button>').join("");found=new Set();hintIndex=-1;complete=false;gameOver=false;seconds=120;lives=3;document.getElementById("close").textContent="この場所をもう一度見る";document.getElementById("next").textContent=current<2?"つぎの場所へ →":"もう一度たんけんする";update();startTimer()}
-function update(){document.getElementById("count").textContent="みつけた "+found.size+" / 6";document.getElementById("lives").setAttribute("aria-label","イワシんのライフ "+lives);document.querySelectorAll(".life").forEach((x,i)=>{x.src=mascot;x.classList.toggle("lost",i>=lives)});document.querySelectorAll(".item").forEach(b=>b.classList.toggle("done",found.has(Number(b.dataset.list))));document.querySelectorAll(".target").forEach(t=>{t.classList.toggle("done",found.has(Number(t.dataset.i)));t.classList.toggle("hint",Number(t.dataset.i)===hintIndex&&!found.has(Number(t.dataset.i)))})}
-function say(s){document.getElementById("msg").textContent=s}
-function mistake(){if(complete)return;lives--;update();if(lives<=0){endGame("3回まちがえちゃった！");return}say("あっ、ちがった！ イワシんのライフが "+lives+" つになったよ。")}
-function clear(){if(complete)return;complete=true;gameOver=false;clearInterval(timerId);unlocked=Math.max(unlocked,Math.min(2,current+1));localStorage.setItem("himiHiddenCityUnlocked",String(unlocked));document.getElementById("icon").textContent=current===2?"🏅":"🎉";document.getElementById("modalTitle").textContent=current===2?"たんけんノート完成！":"ぜんぶ見つけた！";document.getElementById("modalStory").textContent=places[current].story;document.getElementById("fact").innerHTML="<b>氷見のまちメモ</b><br>"+places[current].fact;document.getElementById("next").textContent=current<2?"つぎの場所へ →":"もう一度たんけんする";document.getElementById("dialog").showModal();say("やったね！ぜんぶ見つかったよ！")}
-function find(i){if(complete||found.has(i))return;found.add(i);hintIndex=-1;update();say(places[current].things[i][0]+"を見つけた！");if(found.size===6)clear()}
-scene.addEventListener("click",e=>{let t=e.target.closest(".target");if(t){let i=Number(t.dataset.i);if(!found.has(i))find(i);return}mistake()});scene.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("target")){e.preventDefault();find(Number(e.target.dataset.i))}});
-items.addEventListener("click",e=>{let b=e.target.closest("[data-list]");if(!b)return;let i=Number(b.dataset.list);if(found.has(i)){say("そこはもう見つけたよ！");return}hintIndex=i;update();say("光っている場所を探してみよう！")});document.getElementById("tabs").addEventListener("click",e=>{let b=e.target.closest("[data-stage]");if(!b||b.disabled)return;current=Number(b.dataset.stage);draw()});document.getElementById("hint").addEventListener("click",()=>{let i=places[current].things.findIndex((_,n)=>!found.has(n));if(i>=0){hintIndex=i;update();say("光っている場所に、さがすものがあるよ！")}});document.getElementById("reset").addEventListener("click",()=>{draw();say("この場所をさいしょから探そう！")});document.getElementById("close").addEventListener("click",()=>{document.getElementById("dialog").close();if(gameOver){say("場所をえらぶか、やりなおしボタンで再開できるよ！")}else draw()});document.getElementById("next").addEventListener("click",()=>{document.getElementById("dialog").close();if(gameOver){draw();say("もう一度たんけんしよう！");return}current=current<2?current+1:0;draw();say(current===0?"もう一度、氷見のまちをたんけんしよう！":"つぎの場所に着いたよ！")});draw();
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07324b">
+<title>イワシん！氷見のまちの間違い探し</title>
+<style>
+:root{color-scheme:light;--navy:#07324b;--deep:#05283d;--sea:#0b7790;--foam:#f3fbfa;--gold:#ffcf62;--ink:#18384a;--muted:#688191;--line:#d5e8e8;--coral:#fa806a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#d4f5ef 0,#f5fbf8 48%,#eaf5f5 100%);color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+a{color:inherit}.topbar{background:linear-gradient(110deg,var(--deep),#07516d);color:#fff;padding:12px max(16px,calc((100vw - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 5px 18px #06354b26}.brand{font-weight:900;letter-spacing:.04em}.back{background:#ffffff18;border:1px solid #ffffff59;color:#fff;border-radius:999px;text-decoration:none;padding:9px 15px;font-weight:800;white-space:nowrap}.back:hover{background:#ffffff2b}
+main{width:min(1180px,100%);margin:0 auto;padding:22px 18px 38px}.intro{text-align:center;margin:3px auto 20px}.eyebrow{display:inline-flex;gap:7px;align-items:center;background:#fff;border:1px solid #d6e9e7;border-radius:999px;padding:6px 13px;color:#087082;font-weight:850;font-size:.83rem}.intro h1{font-size:clamp(1.65rem,4vw,2.45rem);line-height:1.2;margin:12px 0 7px;color:var(--navy);letter-spacing:.025em}.intro p{margin:0;color:#567080;font-weight:650}
+.game{background:#fff;border:1px solid #d8e8e7;border-radius:22px;overflow:hidden;box-shadow:0 18px 50px #0b3d5014}.scene-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px;background:linear-gradient(100deg,#effaf6,#f5fbfd);border-bottom:1px solid var(--line)}.scene-title{font-weight:900;color:var(--navy);font-size:1.08rem}.scene-sub{font-size:.83rem;color:var(--muted);margin-top:2px}.found-pill{border-radius:999px;background:#fff;border:1px solid #d5e8e8;padding:8px 14px;font-weight:900;white-space:nowrap;color:var(--sea)}
+.hud{display:grid;grid-template-columns:minmax(160px,1fr) minmax(180px,1.25fr) auto;align-items:center;gap:16px;padding:12px 20px;border-bottom:1px solid #e6eeee}.timerbox{display:flex;align-items:center;gap:10px}.clock{font-variant-numeric:tabular-nums;font-weight:950;font-size:1.25rem;color:var(--navy);min-width:54px}.clock.urgent{color:#c54236;animation:pulse .65s infinite alternate}.timer-track{height:9px;flex:1;background:#e5f0f0;border-radius:20px;overflow:hidden}.timer-fill{height:100%;width:100%;background:linear-gradient(90deg,#21a789,#8fcf6b);border-radius:20px;transition:width .3s linear}.timer-fill.urgent{background:linear-gradient(90deg,#f0a14c,#e85352)}.lives{display:flex;align-items:center;gap:7px}.lives-label{font-size:.82rem;font-weight:850;color:#647d8b;margin-right:2px}.life{width:37px;height:37px;border-radius:50%;background:#d9f0f2;border:2px solid #afd9de;display:grid;place-items:center;overflow:hidden;transition:.2s}.life img{width:31px;height:31px;object-fit:contain}.life.lost{filter:grayscale(1);opacity:.27;transform:scale(.88)}.mistake-count{font-size:.82rem;font-weight:850;color:#667e8c;white-space:nowrap}
+.instructions{padding:10px 18px 2px;text-align:center;color:#607c89;font-weight:700;font-size:.92rem}.boards{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 16px 10px}.board{min-width:0}.board-label{display:flex;align-items:center;justify-content:space-between;padding:0 3px 7px;font-size:.88rem;font-weight:900;color:#315569}.board-label span:last-child{font-size:.72rem;color:#8499a2;font-weight:750}.picture{position:relative;aspect-ratio:3/2;border-radius:13px;overflow:hidden;background:#d8e7e8;border:1px solid #d2e0e2;box-shadow:0 4px 12px #1a425010;touch-action:manipulation}.picture>img.scene{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}.picture.playing{cursor:crosshair}.picture.locked{cursor:default}.hotspot{position:absolute;z-index:2;width:clamp(42px,5.8vw,76px);height:clamp(42px,5.8vw,76px);transform:translate(-50%,-50%);border:0;border-radius:50%;background:transparent;padding:0;cursor:pointer;touch-action:manipulation}.hotspot:focus-visible{outline:3px solid #ffe06e}.hotspot.found{border:3px solid #fff;background:#14aa85aa;box-shadow:0 0 0 3px #09856b,0 0 18px #fff;animation:pop .26s ease-out}.picture:not(.playing) .hotspot{pointer-events:none}.board-found{position:absolute;inset:auto 8px 8px auto;color:white;background:#087d6acc;font-weight:900;border-radius:999px;padding:5px 9px;font-size:.75rem;z-index:3}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:9px 16px 17px}.btn{border:0;border-radius:999px;padding:11px 18px;background:#eaf4f4;color:#285064;font-weight:900;cursor:pointer;font-size:.92rem}.btn.primary{background:linear-gradient(100deg,#f6bd4d,#ffd979);color:#3e351a;box-shadow:0 4px 12px #e9ad4033}.btn:hover{filter:brightness(.97);transform:translateY(-1px)}.btn:disabled{opacity:.52;cursor:not-allowed;transform:none}.feedback{min-height:27px;text-align:center;padding:0 14px 13px;color:#4d7380;font-weight:800}.feedback.good{color:#087b66}.feedback.bad{color:#bd5145}.caption{margin:14px 5px 0;text-align:center;color:#607b88;font-size:.86rem;line-height:1.65}.caption strong{color:#0c667c}
+.overlay{position:fixed;inset:0;z-index:10;background:#06283bd9;backdrop-filter:blur(5px);display:grid;place-items:center;padding:18px}.overlay[hidden]{display:none}.dialog{width:min(440px,100%);background:#fff;border:1px solid #d8e9e7;border-radius:24px;padding:28px 24px 24px;text-align:center;box-shadow:0 25px 80px #001e2c55}.dialog-mascot{width:82px;height:82px;object-fit:contain;margin:-5px auto 8px;display:block}.dialog h2{color:var(--navy);font-size:1.55rem;margin:4px 0 9px}.dialog p{color:#587382;line-height:1.65;margin:0 0 18px;font-weight:650}.rules{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0 20px}.rule{background:#f0f8f7;border:1px solid #dcebea;border-radius:12px;padding:10px 7px;font-weight:900;color:#246074;font-size:.88rem}.dialog .btn{min-width:175px}.small-note{font-size:.77rem!important;color:#82949b!important;margin-top:13px!important}
+@keyframes pulse{to{opacity:.55}}@keyframes pop{50%{transform:translate(-50%,-50%) scale(1.22)}}
+@media(max-width:700px){main{padding:16px 11px 30px}.topbar{padding:10px 12px}.brand{font-size:.9rem}.back{font-size:.82rem;padding:8px 12px}.intro{margin-bottom:14px}.intro p{font-size:.9rem}.game{border-radius:17px}.scene-head{padding:12px 13px}.scene-sub{font-size:.74rem}.found-pill{padding:7px 10px;font-size:.86rem}.hud{grid-template-columns:1fr auto;gap:9px 12px;padding:10px 13px}.timerbox{grid-column:1/2}.lives{grid-column:2/3;grid-row:1/2}.mistake-count{grid-column:1/-1;justify-self:center}.life{width:32px;height:32px}.life img{width:27px;height:27px}.boards{grid-template-columns:1fr;gap:9px;padding:11px 10px 7px}.board-label{padding-bottom:5px}.picture{border-radius:10px}.hotspot{width:clamp(42px,11vw,62px);height:clamp(42px,11vw,62px)}.instructions{font-size:.84rem;padding:9px 10px 1px}.controls{padding:7px 10px 14px}.caption{font-size:.82rem}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="brand">🐟 イワシんゲームパーク</div><a class="back" href="https://himi-iwashin.github.io/iwashin-main/">← メインへ</a></header>
+<main>
+  <section class="intro"><span class="eyebrow">氷見のまちを じっくり見くらべよう</span><h1>イワシん！間違い探し</h1><p>2枚の絵を見くらべて、ちがいを6こ見つけよう！</p></section>
+  <section class="game" aria-label="間違い探しゲーム">
+    <div class="scene-head"><div><div class="scene-title">第1話　みりん干し工場の朝</div><div class="scene-sub">氷見の海をながめながら、工房の中を見くらべよう</div></div><div class="found-pill">見つけた <span id="foundCount">0</span> / 6</div></div>
+    <div class="hud"><div class="timerbox"><span aria-hidden="true">⏱</span><span class="clock" id="clock">2:00</span><div class="timer-track"><div class="timer-fill" id="timerFill"></div></div></div><div class="lives" aria-label="イワシんのライフ"><span class="lives-label">ライフ</span><span class="life" data-life="0"><img src="https://raw.githubusercontent.com/himi-iwashin/iwashin-casino/main/iwashin.webp" alt="イワシんのライフ1"></span><span class="life" data-life="1"><img src="https://raw.githubusercontent.com/himi-iwashin/iwashin-casino/main/iwashin.webp" alt="イワシんのライフ2"></span><span class="life" data-life="2"><img src="https://raw.githubusercontent.com/himi-iwashin/iwashin-casino/main/iwashin.webp" alt="イワシんのライフ3"></span></div><div class="mistake-count">まちがい <span id="mistakeCount">0</span> / 3</div></div>
+    <div class="instructions">どちらの絵をタップしてもOK。ちがいを見つけた場所を押してね。</div>
+    <div class="boards">
+      <div class="board"><div class="board-label"><span>左の絵</span><span>よく見てね</span></div><div class="picture" data-side="left"><img class="scene" src="factory-original.webp" alt="氷見の海を望むみりん干し工場の絵"></div></div>
+      <div class="board"><div class="board-label"><span>右の絵</span><span>どこがちがう？</span></div><div class="picture" data-side="right"><img class="scene" src="factory-differences.webp" alt="ちがいが隠れたみりん干し工場の絵"></div></div>
+    </div>
+    <div class="feedback" id="feedback" aria-live="polite">スタートを押すと時間が動きます。</div>
+    <div class="controls"><button class="btn primary" id="startBtn">ゲームスタート</button><button class="btn" id="retryBtn">↻ はじめから</button></div>
+  </section>
+  <p class="caption"><strong>氷見の工房をのぞいてみよう。</strong> 干し網や道具、魚のトレーの中に、まちがいがかくれているよ。</p>
+</main>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog"><img class="dialog-mascot" src="https://raw.githubusercontent.com/himi-iwashin/iwashin-casino/main/iwashin.webp" alt="イワシん"><h2 id="dialogTitle">工場のちがいを見つけよう！</h2><p id="dialogText">2枚の絵を見くらべて、ちがうところをタップ。イワシんといっしょに、工房の中をたんけんしよう。</p><div class="rules"><div class="rule">⏱ 制限時間 2分</div><div class="rule">🐟 ライフは3つ</div></div><button class="btn primary" id="dialogStart">たんけんスタート</button><p class="small-note">3回まちがえるか、時間がなくなるとゲームオーバー</p></div></div>
+<script>
+(() => {
+  const total = 120;
+  const spots = [
+    {x:9.5,y:63.2},   // 長ぐつの色
+    {x:33.3,y:28.5},  // ホースの色
+    {x:35.8,y:17.0},  // つり網の色
+    {x:32.8,y:80.0},  // カニの色
+    {x:72.2,y:59.0},  // 温度計の色
+    {x:86.8,y:84.7}   // 写真の中の船
+  ];
+  const pictures = [...document.querySelectorAll('.picture')];
+  const clock = document.getElementById('clock');
+  const timerFill = document.getElementById('timerFill');
+  const foundCount = document.getElementById('foundCount');
+  const mistakeCount = document.getElementById('mistakeCount');
+  const feedback = document.getElementById('feedback');
+  const overlay = document.getElementById('overlay');
+  const dialogTitle = document.getElementById('dialogTitle');
+  const dialogText = document.getElementById('dialogText');
+  const dialogStart = document.getElementById('dialogStart');
+  const startBtn = document.getElementById('startBtn');
+  const retryBtn = document.getElementById('retryBtn');
+  let found = new Set();
+  let mistakes = 0;
+  let seconds = total;
+  let timer = null;
+  let state = 'ready';
+
+  function renderSpots(){
+    pictures.forEach((picture, side) => {
+      picture.querySelectorAll('.hotspot,.board-found').forEach(el => el.remove());
+      spots.forEach((spot, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'hotspot' + (found.has(index) ? ' found' : '');
+        button.style.left = spot.x + '%';
+        button.style.top = spot.y + '%';
+        button.setAttribute('aria-label', found.has(index) ? `見つけたちがい ${index+1}` : 'この場所をチェック');
+        button.addEventListener('click', event => {
+          event.stopPropagation();
+          if(state !== 'playing' || found.has(index)) return;
+          markFound(index);
+        });
+        picture.append(button);
+      });
+      if(found.size) {
+        const tag = document.createElement('span'); tag.className='board-found'; tag.textContent=`${found.size}こ発見`; picture.append(tag);
+      }
+    });
+  }
+  function showStatus(){
+    foundCount.textContent = found.size;
+    mistakeCount.textContent = mistakes;
+    document.querySelectorAll('.life').forEach((life,i)=>life.classList.toggle('lost',i < mistakes));
+  }
+  function setState(next){
+    state = next;
+    pictures.forEach(p=>p.classList.toggle('playing',next==='playing'));
+    pictures.forEach(p=>p.classList.toggle('locked',next!=='playing'));
+    startBtn.disabled = next==='playing';
+  }
+  function paintTimer(){
+    const m = Math.floor(seconds/60), s = String(seconds%60).padStart(2,'0');
+    clock.textContent = `${m}:${s}`;
+    const pct = Math.max(0,seconds/total*100);
+    timerFill.style.width = pct + '%';
+    const urgent = seconds <= 20;
+    clock.classList.toggle('urgent',urgent); timerFill.classList.toggle('urgent',urgent);
+  }
+  function stopTimer(){ if(timer){clearInterval(timer);timer=null;} }
+  function finish(won,reason){
+    stopTimer(); setState(won?'won':'over');
+    if(won){
+      feedback.textContent='ぜんぶ発見！イワシんと工場のたんけん大成功！'; feedback.className='feedback good';
+      dialogTitle.textContent='全問正解！'; dialogText.textContent='6このちがいを見つけたよ。氷見の工房をすみずみまで見てくれてありがとう！';
+    } else {
+      feedback.textContent=reason; feedback.className='feedback bad';
+      dialogTitle.textContent='ゲームオーバー'; dialogText.textContent=reason+' もう一度、イワシんと挑戦する？';
+    }
+    dialogStart.textContent=won?'もう一度あそぶ':'もう一度チャレンジ'; overlay.hidden=false;
+  }
+  function markFound(index){
+    found.add(index); showStatus(); renderSpots();
+    feedback.textContent='見つけた！その調子で、ほかのちがいも探そう。'; feedback.className='feedback good';
+    if(found.size===spots.length) finish(true);
+  }
+  function miss(){
+    if(state!=='playing') return;
+    mistakes++; showStatus();
+    if(mistakes>=3){finish(false,'まちがいが3回になったよ。');return;}
+    feedback.textContent=`おしい！あと${3-mistakes}回まちがえるとゲームオーバー。`; feedback.className='feedback bad';
+  }
+  pictures.forEach(picture=>picture.addEventListener('click',event=>{
+    if(state==='playing' && !event.target.closest('.hotspot')) miss();
+  }));
+  function start(){
+    stopTimer(); found=new Set(); mistakes=0; seconds=total; showStatus(); paintTimer(); renderSpots();
+    feedback.textContent='ちがいを見つけたら、その場所をタップ！'; feedback.className='feedback';
+    overlay.hidden=true; setState('playing');
+    timer=setInterval(()=>{seconds--;paintTimer();if(seconds<=0)finish(false,'時間切れ！');},1000);
+  }
+  dialogStart.addEventListener('click',start);
+  startBtn.addEventListener('click',()=>{dialogTitle.textContent='工場のちがいを見つけよう！';dialogText.textContent='2枚の絵を見くらべて、ちがうところをタップ。';dialogStart.textContent='たんけんスタート';overlay.hidden=false;});
+  retryBtn.addEventListener('click',()=>{stopTimer();setState('ready');dialogTitle.textContent='工場のちがいを見つけよう！';dialogText.textContent='2枚の絵を見くらべて、ちがうところをタップ。イワシんといっしょに、工房の中をたんけんしよう。';dialogStart.textContent='たんけんスタート';overlay.hidden=false;});
+  renderSpots(); showStatus(); paintTimer(); setState('ready');
 })();
-</script></body></html>
+</script>
+</body>
+</html>
