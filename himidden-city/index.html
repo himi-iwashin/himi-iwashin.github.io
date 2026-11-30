@@ -385,3 +385,25 @@ const goal=['漁船・岸壁・港の目印','海岸遊歩道・海辺の眺め'
 <style id="hd-map-geographic-scale">.hd-map-body{align-items:start!important}.hd-map-canvas{height:min(70vh,660px)!important;min-height:440px!important;aspect-ratio:780/950!important}@media(max-width:720px){.hd-map-canvas{height:43svh!important;min-height:290px!important;max-height:410px!important;aspect-ratio:auto!important}}</style><script id="hd-map-geographic-scale-script">(()=>{const svg=document.querySelector('#himiMap svg.hd-himi-art-map');if(!svg)return;svg.setAttribute('viewBox','100 0 780 950');svg.setAttribute('preserveAspectRatio','xMidYMin meet');const n=svg.querySelector('g[transform="translate(932 73)"]');if(n)n.setAttribute('transform','translate(846 73)');const sea=[...svg.querySelectorAll('text')].find(x=>x.textContent==='富山湾');if(sea)sea.setAttribute('x','805');const credit=[...svg.querySelectorAll('text')].find(x=>x.textContent.includes('市域外形参考'));if(credit)credit.setAttribute('y','938')})();</script>
 
 <style id="hd-map-label-readability">.hd-himi-art-map .hd-label{font-size:23px!important}.hd-himi-art-map text[font-size="15"]{font-size:21px!important}.hd-himi-art-map .hd-pin circle{r:24px!important}.hd-himi-art-map .hd-pin text{font-size:24px!important}.hd-map-canvas{width:100%!important;max-width:none!important}</style>
+
+<!-- Map label cleanup: remove Aiyama Garden and place Junicho Lagoon in the south-central wetlands. -->
+<script>
+(() => {
+  const fixHimiMap = () => {
+    const svg = document.querySelector('.hd-map svg') || document.querySelector('svg');
+    if (!svg) return;
+    for (const label of svg.querySelectorAll('text')) {
+      if (label.textContent.trim() === 'あいやまガーデン') label.remove();
+      if (label.textContent.trim() === '十二町潟') {
+        label.setAttribute('x', '548');
+        label.setAttribute('y', '628');
+        label.setAttribute('text-anchor', 'middle');
+      }
+    }
+    const lagoonPin = svg.querySelector('.hd-pin[data-place="4"]');
+    if (lagoonPin) lagoonPin.setAttribute('transform', 'translate(558 596)');
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fixHimiMap, { once: true });
+  else fixHimiMap();
+})();
+</script>
