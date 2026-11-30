@@ -161,3 +161,7 @@ launch.addEventListener('click',e=>{if(!screen.classList.contains('open')&&launc
 screen.querySelector('.hd-map-start').addEventListener('click',()=>{const selected=places[picked];stageButtons[selected.stage]?.click();screen.classList.remove('open');launch.dataset.mapReady='1';const original=window.setInterval;const speed={easy:667,normal:1000,hard:1600,super:2667}[level];window.setInterval=function(fn,delay,...args){if(delay===1000){window.setInterval=original;return original(fn,speed,...args)}return original(fn,delay,...args)};launch.click();launch.dataset.mapReady='';const note=document.querySelector('.dialog .small-note');if(note)note.textContent='難易度：'+levels.find(x=>x.id===level).name+'　・　制限時間 '+Math.floor(120*1000/speed)+'秒　・　ライフ3つ';});
 })();
 </script>
+
+<script>(()=>{const m=document.querySelector('.hd-map-screen'),menu=document.querySelector('.hd-select');if(!m||!menu)return;m.querySelector('.hd-map-start').addEventListener('click',()=>{const stage=(menu.querySelectorAll('.hd-stage')[window.__hdPickedStage||0]);if(stage)stage.click()},true);})();</script>
+
+<script>(()=>{const m=document.querySelector('.hd-map-screen'),menu=document.querySelector('.hd-select');if(!m||!menu)return;const stageByPlace=[3,5,9,7,8,4,6,0,2,1];m.querySelector('.hd-map-start').addEventListener('click',()=>{const active=[...m.querySelectorAll('.hd-place')].findIndex(b=>b.classList.contains('active'));window.__hdPickedStage=stageByPlace[Math.max(0,active)];menu.querySelectorAll('.hd-stage')[window.__hdPickedStage]?.click()},true)})();</script>
