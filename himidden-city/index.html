@@ -133,3 +133,4 @@ const modes=[...menu.querySelectorAll('.hd-mode')],stageWrap=menu.querySelector(
 menu.querySelector('.hd-launch').addEventListener('click',async()=>{chooseStage(selectedStage);chooseMode(selectedMode);try{if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen()}catch(e){}try{if(screen.orientation?.lock)await screen.orientation.lock('landscape')}catch(e){}menu.remove();document.body.classList.remove('hd-menu');document.body.classList.add('hd-live');const stageBtn=oldStages[selectedStage];if(stageBtn){stageBtn.click();document.getElementById('overlay').hidden=true}document.getElementById('startBtn').click();document.querySelector('.dialog .small-note').textContent='ちがいを全部見つけるとクリア。3回のミスでゲームオーバー。';});
 })();
 </script>
+IWASHIN'S HIDEN CITY
