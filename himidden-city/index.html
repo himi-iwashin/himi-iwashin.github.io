@@ -444,3 +444,6 @@ function startGame(){const p=regions[activeRegion].spots[activeSpot],chips=docum
 detailBack.addEventListener('click',showOverview);mapReturn.addEventListener('click',showOverview);showOverview();
 })();
 </script>
+
+<!-- Keep map navigation available after a game round. -->
+<script id="hd-map-return-v2">(()=>{const map=document.getElementById('hd-map-only-view'),screen=document.querySelector('.hd-map-screen');if(!map||!screen)return;document.addEventListener('click',e=>{const b=e.target.closest('#hd-map-return');if(!b)return;document.getElementById('retryBtn')?.click();document.getElementById('chooseStageBtn')?.click();document.body.classList.remove('hd-live');document.body.classList.add('hd-map-only-v2');screen.style.display='block';map.style.display='block';b.hidden=true;});})();</script>
