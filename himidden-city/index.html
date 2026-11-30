@@ -217,3 +217,28 @@ body.hd-live{overflow:hidden!important;background:#061724!important}body.hd-live
 <style>body.hd-live .picture img.scene.sprite{width:400%!important;height:500%!important;max-width:none!important;max-height:none!important;object-fit:fill!important}</style><script>(()=>{const keep=()=>document.querySelectorAll('.picture img.scene.sprite').forEach(i=>{const l=i.style.getPropertyValue('left'),t=i.style.getPropertyValue('top');if(l)i.style.setProperty('left',l,'important');if(t)i.style.setProperty('top',t,'important')});const b=document.querySelector('.boards');if(b)new MutationObserver(keep).observe(b,{subtree:true,attributes:true,attributeFilter:['style']});keep()})();</script>
 
 <style>#overlay #chooseStageBtn,#overlay .dialog>#hdResultHome{display:none!important}</style><script>(()=>document.querySelectorAll('#giveUpBtn').forEach((b,i)=>{if(i)b.remove()}))();</script>
+
+
+<!-- Mobile landscape start and fitted game board -->
+<style id="hd-landscape-fit-fix">
+html,body.hd-live{height:100%;min-height:0}
+body.hd-live main,body.hd-live .game{height:var(--hd-vh,100dvh)!important;max-height:var(--hd-vh,100dvh)!important}
+body.hd-live .boards{inset:58px 8px calc(8px + env(safe-area-inset-bottom))!important;align-items:center!important;overflow:hidden!important}
+body.hd-live .boards.search-mode{grid-template-columns:1fr!important}
+body.hd-live .board{align-items:center!important;justify-content:center!important}
+body.hd-live .picture{flex:0 0 auto!important;width:100%!important;height:auto!important;max-height:calc(var(--hd-vh,100dvh) - 66px)!important;aspect-ratio:var(--hd-ratio,15 / 8)!important}
+@media(orientation:portrait){body.hd-live .boards{visibility:hidden!important}}
+.hd-rotate-gate{position:fixed;inset:0;z-index:300;display:grid;place-items:center;box-sizing:border-box;padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));background:#061724;color:#f6e3ab;text-align:center;font:800 1.1rem/1.7 system-ui,-apple-system,sans-serif}
+.hd-rotate-gate[hidden]{display:none}.hd-rotate-gate strong{display:block;font-size:1.35rem;color:#ffe099}.hd-rotate-gate p{max-width:28rem;color:#e2dfd3}.hd-rotate-icon{display:block;font-size:3.6rem;margin-bottom:12px}
+</style>
+<script>
+(()=>{
+ const portrait=matchMedia('(orientation: portrait)');let gate=null;
+ function setViewport(){const h=window.visualViewport?.height||window.innerHeight;document.documentElement.style.setProperty('--hd-vh',Math.round(h)+'px');document.querySelectorAll('.picture').forEach(box=>{const img=box.querySelector('img.scene');if(img)box.style.setProperty('--hd-ratio',img.classList.contains('sprite')?'15 / 8':'3 / 2')})}
+ function showGate(label){if(!gate){gate=document.createElement('div');gate.className='hd-rotate-gate';gate.setAttribute('role','status');gate.setAttribute('aria-live','polite');document.body.append(gate)}gate.innerHTML='<div><span class="hd-rotate-icon">📱 ↻</span><strong>横向きで遊んでね</strong><p>このゲームは横画面に合わせて表示します。<br>端末を横向きにしたあと、もう一度「'+label+'」を押してください。</p></div>';gate.hidden=false}
+ function requestLandscape(){try{const p=document.documentElement.requestFullscreen?.();p?.catch(()=>{})}catch(e){}try{const p=screen.orientation?.lock?.('landscape');p?.catch(()=>{})}catch(e){}}
+ document.addEventListener('click',event=>{const target=event.target.closest?.('.hd-launch,.hd-map-start,#dialogStart');if(!target)return;requestLandscape();if(portrait.matches){event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();const label=target.matches('.hd-launch')?'探検をはじめる':target.matches('.hd-map-start')?'この場所を探検':'たんけんスタート';showGate(label)}},true);
+ function orientationChanged(){setViewport();if(portrait.matches&&document.body.classList.contains('hd-live'))showGate('たんけんスタート');else if(!portrait.matches&&gate)gate.hidden=true}
+ setViewport();new MutationObserver(setViewport).observe(document.querySelector('.boards'),{subtree:true,attributes:true,attributeFilter:['src','class']});window.addEventListener('resize',orientationChanged,{passive:true});window.addEventListener('orientationchange',orientationChanged,{passive:true});window.visualViewport?.addEventListener('resize',orientationChanged,{passive:true});screen.orientation?.addEventListener?.('change',orientationChanged);
+})();
+</script>
