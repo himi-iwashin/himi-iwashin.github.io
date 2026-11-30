@@ -557,3 +557,6 @@ body.hd-map-only-v2>.hd-map-screen.open{position:static!important;inset:auto!imp
 <script id="hd-map-landscape-ratio-scroll">(()=>{const view=document.getElementById('hd-map-only-view'),frame=view?.querySelector('.map-frame'),card=view?.querySelector('.spot-card');if(!frame)return;const sync=()=>{const svg=frame.querySelector('svg'),vb=svg?.viewBox?.baseVal;if(vb?.width&&vb?.height)frame.style.aspectRatio=vb.width+' / '+vb.height};new MutationObserver(sync).observe(frame,{childList:true,subtree:true,attributes:true,attributeFilter:['viewBox']});sync();if(card)new MutationObserver(()=>{if(!card.hidden)setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'center'}),100)}).observe(card,{attributes:true,attributeFilter:['hidden']});})();</script>
 
 <style id="hd-landscape-hidden-overlay-fix">body.hd-live .overlay[hidden]{display:none!important}</style>
+
+  
+<style id="hd-live-map-layer-fix">body.hd-live .hd-map-screen,body.hd-live #hd-map-only-view{display:none!important;visibility:hidden!important;pointer-events:none!important}</style>
