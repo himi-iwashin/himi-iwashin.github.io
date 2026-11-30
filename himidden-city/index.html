@@ -165,3 +165,33 @@ screen.querySelector('.hd-map-start').addEventListener('click',()=>{const select
 <script>(()=>{const m=document.querySelector('.hd-map-screen'),menu=document.querySelector('.hd-select');if(!m||!menu)return;m.querySelector('.hd-map-start').addEventListener('click',()=>{const stage=(menu.querySelectorAll('.hd-stage')[window.__hdPickedStage||0]);if(stage)stage.click()},true);})();</script>
 
 <script>(()=>{const m=document.querySelector('.hd-map-screen'),menu=document.querySelector('.hd-select');if(!m||!menu)return;const stageByPlace=[3,5,9,7,8,4,6,0,2,1];m.querySelector('.hd-map-start').addEventListener('click',()=>{const active=[...m.querySelectorAll('.hd-place')].findIndex(b=>b.classList.contains('active'));window.__hdPickedStage=stageByPlace[Math.max(0,active)];menu.querySelectorAll('.hd-stage')[window.__hdPickedStage]?.click()},true)})();</script>
+
+<!-- final gameplay QA fixes -->
+<style>
+body.hd-live .topbar,body.hd-live .intro,body.hd-live .caption{display:none!important}
+body.hd-live .game{position:fixed;inset:0;width:100vw;height:100dvh;max-height:100dvh;display:flex;flex-direction:column;border:0;border-radius:0;overflow:hidden;z-index:1}
+body.hd-live .scene-head{flex:0 0 auto;padding:7px 14px}
+body.hd-live .hud{flex:0 0 auto;padding:6px 12px;gap:8px}
+body.hd-live .instructions{flex:0 0 auto;padding:5px 10px;font-size:.78rem}
+body.hd-live .stage-list{flex:0 0 auto;padding:3px 12px 6px;gap:5px}
+body.hd-live .stage-chip{min-width:30px;height:30px;font-size:.8rem}
+body.hd-live .mode-panel{flex:0 0 auto;margin:0!important;padding:2px 8px!important;gap:5px!important}
+body.hd-live .mode-btn{padding:5px 9px!important;font-size:.78rem!important}
+body.hd-live .boards{flex:1 1 auto;min-height:0;grid-template-columns:1fr 1fr!important;gap:10px;padding:4px 10px!important;align-items:stretch}
+body.hd-live .board{display:flex;flex-direction:column;min-height:0}
+body.hd-live .board-label{flex:0 0 auto;padding:0 3px 4px;font-size:.78rem}
+body.hd-live .picture{flex:1 1 auto;min-height:0;height:auto!important;max-height:none!important;aspect-ratio:auto!important}
+body.hd-live .hotspot{width:26px;height:26px}
+@media(max-width:700px){body.hd-live .hotspot{width:28px;height:28px}body.hd-live .scene-head{padding:6px 10px}body.hd-live .scene-sub{font-size:.7rem}body.hd-live .life{width:29px;height:29px}body.hd-live .life img{width:24px;height:24px}}
+</style>
+<script>
+(()=>{
+ const map=document.querySelector('.hd-map-screen');
+ const places=document.querySelectorAll('.hd-place');
+ const levels=document.querySelectorAll('.hd-diff');
+ const stageMap=[3,5,9,7,8,4,6,0,2,1];
+ const launchMap=()=>{if(!map)return;const pi=[...places].findIndex(x=>x.classList.contains('active'));const li=[...levels].findIndex(x=>x.classList.contains('active'));const stageIndex=stageMap[Math.max(0,pi)]??0;const stage=document.querySelectorAll('.stage-chip')[stageIndex];if(stage)stage.click();map.classList.remove('open');document.body.classList.remove('hd-menu');document.body.classList.add('hd-live','game-mode-immersive');const durations=[180,120,75,45];const seconds=durations[Math.max(0,li)]||120;const nativeSetInterval=window.setInterval;window.setInterval=function(fn,delay,...args){if(delay===1000){window.setInterval=nativeSetInterval;return nativeSetInterval(fn,Math.max(1,Math.round(120000/seconds)),...args)}return nativeSetInterval(fn,delay,...args)};const start=document.getElementById('dialogStart');if(start)start.click();const rules=document.querySelector('.rules');if(rules)rules.innerHTML='<div class="rule">⏱ '+seconds+'秒</div><div class="rule">🐟 ライフ3つ</div>';};
+ const startButton=map?.querySelector('.hd-map-start');if(startButton)startButton.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();launchMap()},true);
+ const choose=document.getElementById('chooseStageBtn');if(choose){choose.textContent='氷見の探検マップ';choose.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();document.getElementById('overlay').hidden=true;map?.classList.add('open');document.body.classList.add('hd-menu');if(window.L&&document.getElementById('himiMap')?._leaflet_id){setTimeout(()=>window.dispatchEvent(new Event('resize')),50)}} ,true)}
+})();
+</script>
