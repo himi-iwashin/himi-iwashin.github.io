@@ -120,3 +120,5 @@ const note=document.getElementById('rotateNote');
 document.getElementById('launchGame').addEventListener('click',async()=>{document.body.classList.add('game-mode-immersive');try{if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen()}catch(e){}try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape')}catch(e){}landing.classList.add('fade-out');setTimeout(()=>{landing.remove();note.classList.toggle('show',matchMedia('(max-width: 700px) and (orientation: portrait)').matches);document.getElementById('startBtn').click()},240)});
 })();
 </script>
+
+<script>(()=>{const p=document.querySelector('.mode-panel'),n=document.querySelector('.mistake-count');if(!p||!n)return;const u=()=>{const m=p.querySelector('.mode-btn.active')?.dataset.mode;n.firstChild.textContent=m==='diff'?'まちがい ':'ミス '};p.addEventListener('click',()=>setTimeout(u,0));u()})();</script>
