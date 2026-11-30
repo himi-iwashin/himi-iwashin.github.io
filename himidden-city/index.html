@@ -560,3 +560,6 @@ body.hd-map-only-v2>.hd-map-screen.open{position:static!important;inset:auto!imp
 
   
 <style id="hd-live-map-layer-fix">body.hd-live .hd-map-screen,body.hd-live #hd-map-only-view{display:none!important;visibility:hidden!important;pointer-events:none!important}</style>
+
+
+<script id="hd-harbor-hotspot-alignment">(()=>{const targets=[[18,10],[35,90],[77,60]];const align=()=>{if(!document.querySelector("#stageTitle")?.textContent.includes("第4話"))return;document.querySelectorAll(".picture").forEach(p=>p.querySelectorAll(".hotspot").forEach((b,i)=>{if(targets[i]){b.style.left=targets[i][0]+"%";b.style.top=targets[i][1]+"%"}}))};const watch=new MutationObserver(align);watch.observe(document.body,{childList:true,subtree:true,characterData:true});align()})();</script>
