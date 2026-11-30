@@ -317,3 +317,12 @@ body.hd-live .picture{flex:0 0 auto!important;width:100%!important;height:auto!i
  sync();
 })();
 </script>
+
+<style id="hd-himi-map-fit-polish">
+.hd-home-map{opacity:.7!important}
+.hd-selectbox{background:linear-gradient(135deg,#061923c4,#102d3bce)!important}
+.hd-select:before{background:linear-gradient(90deg,#061923dc 0%,#071b288f 45%,#071b2847 100%)!important}
+</style>
+<script>
+(()=>{document.querySelectorAll('.hd-himi-art-map').forEach(svg=>{svg.setAttribute('preserveAspectRatio','none');const moves={'氷見市街地':[458,231],'氷見漁港':[645,402],'柳田布尾山古墳':[295,455],'海浜植物園':[700,475],'島尾海岸':[620,560]};svg.querySelectorAll('text').forEach(t=>{const p=moves[t.textContent.trim()];if(p){t.setAttribute('x',p[0]);t.setAttribute('y',p[1])}})})})();
+</script>
