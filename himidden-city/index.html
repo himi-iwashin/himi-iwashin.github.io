@@ -581,11 +581,11 @@ body.hd-live .feedback{order:5!important}body.hd-live .controls{order:6!importan
 (()=>{
 const pictures=[...document.querySelectorAll('.picture')],panel=document.querySelector('.mode-panel'),targetCard=document.getElementById('targetCard'),overlay=document.getElementById('overlay'),startButton=document.getElementById('dialogStart');
 if(!pictures.length||!panel||!targetCard||!startButton)return;
-const diffPoints=[[[9.5,66.5],[33.3,23.1],[35.8,8.8],[32.8,87.5],[72.2,61.3],[86.8,93.4]],[[16,30],[37,34],[8,68],[58,72],[43,85],[72,82]],[[10,18],[31,18],[84,85],[43,65]],[[18,11],[23,84],[71,72]],[[15,70],[68,73],[88,86]],[[53,17],[76,35],[50,60],[17,62],[80,78]],[[88,91],[57,40],[25,65]],[[27,48],[18,77],[44,78]],[[37,16],[71,91],[93,43],[9,70],[34,70]],[[15,78],[78,66],[90,18],[22,28]]];
+const diffPoints=[[[9.5,66.5],[33.3,23.1],[35.8,8.8],[32.8,87.5],[72.2,61.3],[86.8,93.4]],[[15,34],[39,39],[73,40],[8,68],[59,72],[47,88]],[[10,18],[31,18],[84,85],[43,65]],[[18,11],[23,84],[71,72]],[[15,70],[68,73],[88,86]],[[53,17],[76,35],[50,60],[17,62],[80,78]],[[88,91],[57,40],[25,65]],[[27,48],[18,77],[44,78]],[[37,16],[71,91],[93,43],[9,70],[34,70]],[[15,78],[78,66],[90,18],[22,28]]];
 const diffAliases={};
 const hunt=[
 [{name:"緑のホース",point:[35,31]},{name:"網の大玉",point:[36,16]},{name:"赤い長ぐつ",point:[9,61]}],
-[{name:"緑の浮き",point:[18,29]},{name:"赤い目印",point:[37,34]},{name:"魚のトレー",point:[59,70]}],
+[{name:"緑の浮き",point:[18,29]},{name:"赤い目印",point:[73,40]},{name:"魚のトレー",point:[59,70]}],
 [{name:"赤いちょうちん",point:[17,18]},{name:"白い魚かご",point:[84,85]},{name:"干し魚の棚",point:[43,65]}],
 [{name:"赤い旗",point:[18,11]},{name:"かもめ",point:[23,84]},{name:"小さな船",point:[71,72]}],
 [{name:"緑のかご",point:[15,70]},{name:"赤い網玉",point:[68,73]},{name:"黄色い網",point:[88,86]}],
