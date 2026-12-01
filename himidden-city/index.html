@@ -620,3 +620,12 @@ document.addEventListener('click',e=>{if(e.target.closest('.stage-chip')){stage=
 const board=document.querySelector('.boards');if(board&&board.nextElementSibling!==targetCard)board.after(targetCard);relabel();removeLegacyHits();
 })();
 </script>
+
+<style id="hd-hunt-layout-v3">
+body.hd-live .boards.search-mode{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto!important;flex:0 0 auto!important;min-height:0!important;align-content:center!important;justify-items:center!important;overflow:visible!important}
+body.hd-live .boards.search-mode>.board:nth-child(2){display:none!important}
+body.hd-live .boards.search-mode>.board:first-child{display:flex!important;align-items:center!important;width:100%!important;height:auto!important;min-height:0!important}
+body.hd-live .boards.search-mode>.board:first-child>.picture{width:min(100%,97.5dvh)!important;height:auto!important;max-height:none!important;aspect-ratio:15/8!important;flex:none!important}
+body.hd-live .boards.search-mode>.board:first-child>.picture>img.scene{width:100%!important;height:100%!important;object-fit:contain!important}
+body.hd-live #targetCard{order:4!important;flex:0 0 auto!important;display:block!important;max-height:24dvh!important;overflow:auto!important}
+</style>
