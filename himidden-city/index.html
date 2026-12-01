@@ -565,3 +565,58 @@ body.hd-map-only-v2>.hd-map-screen.open{position:static!important;inset:auto!imp
 <script id="hd-harbor-hotspot-alignment">(()=>{const targets=[[18,10],[35,90],[77,60]];const align=()=>{if(!document.querySelector("#stageTitle")?.textContent.includes("第4話"))return;document.querySelectorAll(".picture").forEach(p=>p.querySelectorAll(".hotspot").forEach((b,i)=>{if(targets[i]){b.style.left=targets[i][0]+"%";b.style.top=targets[i][1]+"%"}}))};const watch=new MutationObserver(align);watch.observe(document.body,{childList:true,subtree:true,characterData:true});align()})();</script>
 
 <script id="hd-harbor-hotspot-alignment-v2">(()=>{const targets=[[18,10],[34,90],[81,60]];const apply=()=>{if(!document.querySelector("#stageTitle")?.textContent.includes("第4話"))return;document.querySelectorAll(".picture").forEach(p=>p.querySelectorAll(".hotspot").forEach((b,i)=>{if(targets[i]){b.style.left=targets[i][0]+"%";b.style.top=targets[i][1]+"%";b.style.setProperty("width","clamp(64px,14vw,88px)","important");b.style.setProperty("height","clamp(58px,16vh,76px)","important")}}))};new MutationObserver(apply).observe(document.body,{childList:true,subtree:true,characterData:true});apply()})();</script>
+
+<!-- Unified gameplay repair: wide recognition zones, one-image item search, and repeat-safe scoring. -->
+<style id="hd-unified-gameplay-v2">
+body.hd-live .picture .hotspot{width:clamp(64px,10vw,108px)!important;height:clamp(58px,12vh,84px)!important}
+body.hd-live .boards.search-mode{grid-template-columns:minmax(0,1fr)!important}
+body.hd-live .boards.search-mode .board{width:100%!important}
+#targetCard{box-sizing:border-box;width:min(900px,calc(100% - 24px));margin:8px auto;padding:10px 14px;border:1px solid #d3b663;border-radius:14px;background:linear-gradient(135deg,#163947,#092633);color:#ffedb7;text-align:center;font-weight:850}
+#targetCard[hidden]{display:none!important}#targetCard .hunt-title{display:block;margin-bottom:7px;color:#f7d98c;font-size:.95rem}#targetCard .hunt-list{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}#targetCard .hunt-list li{padding:5px 10px;border:1px solid #b99b55;border-radius:999px;background:#0a2936;color:#fff0bf;font-size:.85rem}
+body.hd-live #targetCard{order:4!important;flex:0 0 auto!important;width:min(900px,calc(100% - 20px))!important;max-height:22dvh!important;overflow:auto!important;margin:2px auto 3px!important;padding:7px 10px!important}
+body.hd-live .feedback{order:5!important}body.hd-live .controls{order:6!important}
+.hd-custom-found{position:absolute;z-index:8;left:var(--found-x);top:var(--found-y);width:clamp(34px,6vw,54px);height:clamp(34px,6vw,54px);transform:translate(-50%,-50%);display:grid;place-items:center;border:3px solid #8cf1b3;border-radius:50%;background:#08795e88;color:#fff;font:900 19px/1 system-ui,sans-serif;text-shadow:0 1px 3px #04382f;box-shadow:0 0 0 3px #fff3,0 2px 9px #001b2780;pointer-events:none}
+</style>
+<script id="hd-unified-gameplay-v2-script">
+(()=>{
+const pictures=[...document.querySelectorAll('.picture')],panel=document.querySelector('.mode-panel'),targetCard=document.getElementById('targetCard'),overlay=document.getElementById('overlay'),startButton=document.getElementById('dialogStart');
+if(!pictures.length||!panel||!targetCard||!startButton)return;
+const diffPoints=[[[9.5,66.5],[33.3,23.1],[35.8,8.8],[32.8,87.5],[72.2,61.3],[86.8,93.4]],[[15,34],[39,39],[80,31],[8,80],[59,72],[47,88]],[[9,22],[30,27],[85,46],[83,82]],[[18,10],[34,90],[81,60]],[[9,57],[65,76],[94,79]],[[59,12],[78,23],[62,54],[34,68],[24,57]],[[62,77],[72,52],[20,29]],[[20,35],[10,81],[91,43]],[[39,77],[16,76],[50,13],[92,43],[88,91]],[[36,20],[13,80],[89,63]]];
+const diffAliases={1:{2:[[73,40]],3:[[8,68]]},9:{0:[[85,18]]}};
+const hunt=[
+[{name:'あかい長ぐつ',point:[9.5,66.5]},{name:'小さな漁船',point:[33.3,87.5]},{name:'黄色いブラシ',point:[76,79]}],
+[{name:'大きな青い浮き',point:[15,34]},{name:'港の灯台',point:[80,31]},{name:'魚のトレー',point:[59,72]}],
+[{name:'つり下がったランプ',point:[9,22]},{name:'青い網玉',point:[30,27]},{name:'干し網の魚',point:[85,46]}],
+[{name:'港の赤い目印',point:[18,10]},{name:'小さな船',point:[34,90]},{name:'岸壁の道具',point:[81,60]}],
+[{name:'青いかご',point:[9,57]},{name:'大きな浮き',point:[65,76]},{name:'ロープの束',point:[94,79]}],
+[{name:'赤いちょうちん',point:[59,12]},{name:'黄色い市場かご',point:[78,23]},{name:'魚の箱',point:[62,54]}],
+[{name:'レモン',point:[62,77]},{name:'魚の盛りかご',point:[72,52]},{name:'海の看板',point:[20,29]}],
+[{name:'青いのれん',point:[20,35]},{name:'お店の前のかご',point:[10,81]},{name:'赤い看板',point:[91,43]}],
+[{name:'海辺のねこ',point:[39,77]},{name:'小道のかご',point:[16,76]},{name:'お店の明かり',point:[50,13]}],
+[{name:'駅前のバス',point:[36,67]},{name:'駅の案内板',point:[13,80]},{name:'海辺の浮き',point:[53,85]}]
+];
+let active=false,mode='diff',stage=0,misses=0,seconds=120,found=new Set(),timerId=0,endState='';
+const modeNow=()=>panel.querySelector('.mode-btn.active')?.dataset.mode||'diff';
+const stageNow=()=>Math.max(0,[...document.querySelectorAll('.stage-chip')].findIndex(x=>x.classList.contains('selected')));
+const isHunt=()=>mode==='dark'||mode==='dodge';
+const list=()=>hunt[stage]||hunt[0],points=()=>diffPoints[stage]||diffPoints[0];
+const labels=['🐟 間違い探し','🌙 暗闇アイテム探し','🧺 アイテム探し'];
+function relabel(){panel.querySelectorAll('.mode-btn,[data-mode].title-mode,[data-mode].hd-mode-row,[data-mode].choice-row button').forEach(b=>{const v=b.dataset.mode==='diff'?labels[0]:b.dataset.mode==='dark'?labels[1]:b.dataset.mode==='dodge'?labels[2]:null;if(v&&b.textContent!==v)b.textContent=v});document.querySelectorAll('.hd-mode-row [data-mode],.choice-row.mode [data-mode],.title-mode[data-mode]').forEach(b=>{const v=b.dataset.mode==='diff'?labels[0]:b.dataset.mode==='dark'?labels[1]:labels[2];if(b.textContent!==v)b.textContent=v})}
+function removeLegacyHits(){pictures.forEach(p=>p.querySelectorAll('.hotspot,.distraction').forEach(x=>x.remove()))}
+function counts(){const c=document.getElementById('foundCount'),t=document.getElementById('spotTotal'),m=document.getElementById('mistakeCount');if(c)c.textContent=String(found.size);if(t)t.textContent=String(isHunt()?list().length:points().length);if(m)m.textContent=String(misses);document.querySelectorAll('.life').forEach((x,i)=>x.classList.toggle('lost',i<misses))}
+function paint(){const clock=document.getElementById('clock'),fill=document.getElementById('timerFill');if(clock)clock.textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');if(fill)fill.style.width=Math.max(0,seconds/120*100)+'%'}
+function renderList(){targetCard.replaceChildren();if(!isHunt()||!active){targetCard.hidden=true;targetCard.style.display='none';return}targetCard.hidden=false;targetCard.style.display='block';const h=document.createElement('strong');h.className='hunt-title';h.textContent='見つけてね';targetCard.append(h);const ul=document.createElement('ul');ul.className='hunt-list';list().forEach((it,i)=>{if(found.has(i))return;const li=document.createElement('li');li.textContent=it.name;ul.append(li)});if(!ul.children.length){const li=document.createElement('li');li.textContent='全部見つけました！';ul.append(li)}targetCard.append(ul)}
+function markers(){pictures.forEach(p=>p.querySelectorAll('.hd-custom-found').forEach(x=>x.remove()));const visible=isHunt()?[pictures[0]]:pictures;found.forEach(i=>{const pts=isHunt()?[list()[i]?.point]:[points()[i],points()[i]];visible.forEach((p,j)=>{const q=pts[j];if(!q)return;const mark=document.createElement('span');mark.className='hd-custom-found';mark.textContent='✓';mark.style.setProperty('--found-x',q[0]+'%');mark.style.setProperty('--found-y',q[1]+'%');p.append(mark)})})}
+function status(text,good){const f=document.getElementById('feedback');if(f){f.textContent=text;f.className='feedback '+(good?'good':'bad')}}
+function stop(){if(timerId){clearInterval(timerId);timerId=0}active=false}
+function finish(won,reason){stop();endState=won?'won':'over';const title=document.getElementById('dialogTitle'),body=document.getElementById('dialogText');if(title)title.textContent=won?'ステージクリア！':'ゲームオーバー';if(body)body.textContent=won?(isHunt()?'リストのアイテムを全部見つけました！':'すべての違いを見つけました！'):reason;if(startButton)startButton.textContent=won&&stage<9?'つぎのステージへ':'もう一度チャレンジ';if(overlay)overlay.hidden=false}
+function begin(){stop();stage=stageNow();mode=modeNow();misses=0;seconds=120;found=new Set();endState='';active=true;removeLegacyHits();counts();paint();markers();renderList();if(overlay)overlay.hidden=true;status(isHunt()?'リストのアイテムを、順番は自由に探してね。':'違いのある場所を、左右どちらの絵でもタップしてね。',true);timerId=setInterval(()=>{seconds--;paint();if(seconds<=0)finish(false,'時間切れです。もう一度挑戦してください。')},1000)}
+function nextOrRetry(){if(endState==='won'&&stage<9){const b=document.querySelectorAll('.stage-chip')[stage+1];if(b)b.click()}begin()}
+function findHit(x,y,targets,aliases,rx,ry){for(let i=0;i<targets.length;i++){if(!found.has(i))continue;for(const q of [targets[i],...(aliases?.[i]||[])])if(Math.hypot((x-q[0])/rx,(y-q[1])/ry)<=1.15)return {repeat:true,index:i}}let best=null;for(let i=0;i<targets.length;i++){if(found.has(i))continue;for(const q of [targets[i],...(aliases?.[i]||[])]){const d=Math.hypot((x-q[0])/rx,(y-q[1])/ry);if(d<=1&&(!best||d<best.d))best={index:i,d}}}return best}
+document.addEventListener('click',e=>{const start=e.target.closest('#dialogStart');if(start){e.preventDefault();e.stopImmediatePropagation();if(endState)nextOrRetry();else begin();return}if(e.target.closest('#hd-map-return')){stop();targetCard.hidden=true;return}const p=e.target.closest('.picture');if(!p||!active)return;e.preventDefault();e.stopImmediatePropagation();const r=p.getBoundingClientRect();if(!r.width||!r.height)return;const x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;let hit;if(isHunt()){if(p!==pictures[0])return;hit=findHit(x,y,list().map(it=>it.point),null,10,15)}else hit=findHit(x,y,points(),diffAliases[stage]||{},10,15);if(hit?.repeat)return;if(hit){found.add(hit.index);counts();markers();renderList();status(isHunt()?'見つけた！リストから外しました。':'正解！その違いを見つけました。',true);if(found.size===(isHunt()?list().length:points().length))finish(true,'');return}misses++;counts();if(misses>=3)finish(false,'まちがいが3回になりました。');else status('そこにはありません。残りライフ '+(3-misses)+'。',false)},true);
+const observer=new MutationObserver(()=>{relabel();removeLegacyHits()});observer.observe(document.body,{childList:true,subtree:true});
+panel.addEventListener('click',()=>{mode=modeNow();relabel()},true);
+document.addEventListener('click',e=>{if(e.target.closest('.stage-chip')){stage=stageNow();found=new Set();counts();renderList()}},true);
+const board=document.querySelector('.boards');if(board&&board.nextElementSibling!==targetCard)board.after(targetCard);relabel();removeLegacyHits();
+})();
+</script>
