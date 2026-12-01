@@ -581,19 +581,19 @@ body.hd-live .feedback{order:5!important}body.hd-live .controls{order:6!importan
 (()=>{
 const pictures=[...document.querySelectorAll('.picture')],panel=document.querySelector('.mode-panel'),targetCard=document.getElementById('targetCard'),overlay=document.getElementById('overlay'),startButton=document.getElementById('dialogStart');
 if(!pictures.length||!panel||!targetCard||!startButton)return;
-const diffPoints=[[[12,88],[53,25],[74,7],[29,49],[36,88],[82,58]],[[18,29],[74,31],[7,67],[59,70],[43,85],[72,82]],[[17,18],[42,18],[84,85],[43,65]],[[54,11],[23,84],[71,72]],[[15,70],[68,73],[88,86]],[[53,17],[76,35],[50,60],[17,62],[80,78]],[[88,91],[57,40],[25,65]],[[27,48],[18,77],[44,78]],[[37,13],[58,91],[91,43],[12,72],[22,80]],[[15,78],[78,66],[90,18]]];
+const diffPoints=[[[9.5,66.5],[33.3,23.1],[35.8,8.8],[32.8,87.5],[72.2,61.3],[86.8,93.4]],[[16,30],[37,34],[8,68],[58,72],[43,85],[72,82]],[[10,18],[31,18],[84,85],[43,65]],[[18,11],[23,84],[71,72]],[[15,70],[68,73],[88,86]],[[53,17],[76,35],[50,60],[17,62],[80,78]],[[88,91],[57,40],[25,65]],[[27,48],[18,77],[44,78]],[[37,16],[71,91],[93,43],[9,70],[34,70]],[[15,78],[78,66],[90,18],[22,28]]];
 const diffAliases={};
 const hunt=[
-[{name:"緑のホース",point:[29,49]},{name:"網の大玉",point:[53,25]},{name:"赤い長ぐつ",point:[12,88]}],
-[{name:"緑の浮き",point:[18,29]},{name:"赤い目印",point:[74,31]},{name:"魚のトレー",point:[59,70]}],
+[{name:"緑のホース",point:[35,31]},{name:"網の大玉",point:[36,16]},{name:"赤い長ぐつ",point:[9,61]}],
+[{name:"緑の浮き",point:[18,29]},{name:"赤い目印",point:[37,34]},{name:"魚のトレー",point:[59,70]}],
 [{name:"赤いちょうちん",point:[17,18]},{name:"白い魚かご",point:[84,85]},{name:"干し魚の棚",point:[43,65]}],
-[{name:"赤い旗",point:[54,11]},{name:"かもめ",point:[23,84]},{name:"小さな船",point:[71,72]}],
+[{name:"赤い旗",point:[18,11]},{name:"かもめ",point:[23,84]},{name:"小さな船",point:[71,72]}],
 [{name:"緑のかご",point:[15,70]},{name:"赤い網玉",point:[68,73]},{name:"黄色い網",point:[88,86]}],
 [{name:"赤いちょうちん",point:[53,17]},{name:"魚の箱",point:[17,62]},{name:"カニの青いベルト",point:[50,60]}],
 [{name:"緑のレモン",point:[88,91]},{name:"たこの盛りかご",point:[57,40]},{name:"魚のトレー",point:[25,65]}],
 [{name:"青いのれん",point:[27,48]},{name:"花だん",point:[18,77]},{name:"赤いベンチ",point:[44,78]}],
-[{name:"緑の球",point:[37,13]},{name:"青いマット",point:[58,91]},{name:"ちゃ色のつぼ",point:[12,72]}],
-[{name:"花だん",point:[15,78]},{name:"バスの魚マーク",point:[78,66]},{name:"赤い旗",point:[90,18]}]
+[{name:"緑の球",point:[37,16]},{name:"青いマット",point:[71,91]},{name:"ちゃ色のつぼ",point:[9,70]}],
+[{name:"花だん",point:[15,78]},{name:"バスの魚マーク",point:[78,66]},{name:"赤い旗",point:[90,18]},{name:"駅舎の金色マーク",point:[22,28]}]
 ];
 let active=false,mode='diff',stage=0,misses=0,seconds=120,found=new Set(),timerId=0,endState='';
 const modeNow=()=>panel.querySelector('.mode-btn.active')?.dataset.mode||'diff';
