@@ -465,3 +465,22 @@
   .outing-app{position:fixed!important;inset:auto!important;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;width:min(480px,100vw)!important;height:min(100dvh,980px)!important;max-height:100dvh!important;transform:translate(-50%,-50%)!important;z-index:999!important}
   @media(max-width:380px){.nav-btn{font-size:9px;padding:3px 0}.nav-btn .nav-icon{font-size:15px}}
 </style>
+
+<style>
+  .nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  .nav-btn[data-place="town"],#goTown,.market-stand{display:none!important}
+</style>
+<script>
+(function(){
+  var game=document.getElementById('game');
+  if(!game)return;
+  function removeSimpleOuting(){
+    var oldNav=document.querySelector('.nav-btn[data-place="town"]');
+    if(oldNav)oldNav.remove();
+    var oldShortcut=document.getElementById('goTown');
+    if(oldShortcut)oldShortcut.remove();
+  }
+  new MutationObserver(removeSimpleOuting).observe(game,{childList:true,subtree:true});
+  removeSimpleOuting();
+})();
+</script>
