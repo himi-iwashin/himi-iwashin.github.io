@@ -292,3 +292,170 @@
   </script>
 </body>
 </html>
+
+<style>
+
+  .nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  .outing-trigger{border:0;background:transparent;border-radius:12px;min-height:48px;padding:4px 1px;color:#6e858b;font:900 10px inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;touch-action:manipulation}
+  .outing-trigger .nav-icon{font-size:18px;line-height:1}
+  .outing-trigger.active{background:#e4f1e9;color:#236c69}
+  .outing-app{position:absolute;inset:0;z-index:12;display:none;overflow:auto;overscroll-behavior:contain;background:#f5f2e7;padding:calc(10px + env(safe-area-inset-top)) 13px calc(12px + env(safe-area-inset-bottom));color:#244252}
+  .outing-app.open{display:block}
+  .om-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 1px 10px}
+  .om-title{font-size:19px;font-weight:1000;line-height:1.2}.om-title small{display:block;margin-top:3px;color:#70868a;font-size:10px;font-weight:800}
+  .om-close{border:0;border-radius:50%;width:38px;height:38px;background:#e6eee7;font-size:21px;font-weight:900;cursor:pointer;flex:0 0 auto}
+  .om-card{background:#fffdf6;border:1px solid #dfe7dc;border-radius:17px;padding:12px;margin:0 0 10px;box-shadow:0 4px 12px #183d4810}
+  .om-map{height:170px;position:relative;overflow:hidden;border-radius:17px;margin-bottom:10px;background:linear-gradient(90deg,#7ec8d0 0 27%,transparent 27%),linear-gradient(180deg,#b9dca7 0 100%);border:1px solid #b7d6c4}
+  .om-map:before{content:"";position:absolute;left:8%;top:10%;width:34%;height:80%;border-radius:50%;background:#74c5d0;transform:rotate(-14deg);box-shadow:0 0 0 8px #ffffff18}
+  .om-route{position:absolute;left:28%;top:49%;width:62%;height:2px;border-top:3px dashed #fffdf0;transform:rotate(-13deg);filter:drop-shadow(0 1px 1px #4d8060)}
+  .om-pin{position:absolute;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:13px;background:#fffdf4;min-width:45px;height:43px;padding:3px 6px;box-shadow:0 3px 7px #29444a35;font-size:20px;cursor:pointer}
+  .om-pin small{display:block;font-size:8px;font-weight:900;color:#48646b;white-space:nowrap}
+  .om-pin.locked{filter:grayscale(1);opacity:.72}
+  .om-spot{left:20%;top:28%}.om-port{left:43%;top:70%}.om-town{left:68%;top:31%}.om-wet{left:85%;top:70%}
+  .om-summary{display:flex;gap:7px;margin-bottom:10px}.om-stat{flex:1;text-align:center;background:#e9f3e9;border-radius:12px;padding:8px 4px;color:#54746c;font-size:9px;font-weight:900}.om-stat strong{display:block;color:#287b72;font-size:16px}
+  .om-section-title{font-size:13px;font-weight:1000;margin:10px 2px 7px}
+  .om-locations{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .om-location{border:1px solid #dbe6dc;background:#fff;border-radius:14px;padding:9px;text-align:left;min-height:70px;display:flex;gap:8px;align-items:center;cursor:pointer;color:#345963}
+  .om-location:disabled{opacity:.5;cursor:not-allowed}.om-loc-icon{font-size:25px}.om-location strong{display:block;font-size:11px}.om-location small{display:block;font-size:9px;color:#76898a;margin-top:2px;font-weight:800;line-height:1.3}
+  .om-upgrades{display:grid;grid-template-columns:1fr 1fr;gap:7px}.om-upgrade{border:1px solid #dfe7dc;border-radius:13px;background:#fff;padding:9px;text-align:left;color:#48666c;min-height:62px;font:800 10px inherit}.om-upgrade strong{display:block;font-size:11px}.om-upgrade small{color:#85918a}.om-upgrade:disabled{opacity:.55}.om-built{background:#e6f3e8;border-color:#93c7a2}
+  .om-book-list{display:grid;grid-template-columns:1fr 1fr;gap:6px}.om-fact{background:#fff;border:1px solid #e0e7dd;border-radius:11px;padding:8px;font-size:10px;color:#5e7374;line-height:1.35}.om-fact.new{background:#e8f4e9;border-color:#a8cfad}.om-fact strong{display:block;color:#345d61;font-size:10px;margin-bottom:2px}
+  .om-action{border:0;border-radius:12px;min-height:40px;padding:9px 13px;background:#25869a;color:#fff;font-weight:1000;font-size:12px;cursor:pointer}.om-secondary{background:#e8f0e9;color:#42636b;border:1px solid #d9e5dc}
+  .om-game{background:#fffdf6;border:1px solid #dfe7dc;border-radius:18px;padding:14px;margin-top:8px}.om-progress{display:flex;gap:5px;margin:8px 0 13px}.om-progress i{height:6px;flex:1;background:#e2e8dd;border-radius:99px}.om-progress i.done{background:#5cae8b}.om-question{font-size:15px;line-height:1.45;font-weight:1000;margin:8px 0 12px}.om-choices{display:grid;grid-template-columns:1fr;gap:7px}.om-choice{border:1px solid #d8e4dd;border-radius:12px;min-height:42px;background:#f7faf3;text-align:left;padding:9px 11px;color:#46656b;font-size:12px;font-weight:900;cursor:pointer}.om-choice:active{transform:translateY(1px)}.om-feedback{min-height:20px;margin:8px 2px;color:#55876a;font-size:11px;font-weight:900}.om-result{text-align:center;padding:12px 4px}.om-result .big{font-size:48px}.om-result h2{font-size:19px;margin:5px 0}.om-result p{font-size:11px;color:#6c8081;line-height:1.55;font-weight:800}.om-lock{padding:14px;text-align:center;color:#738388;font-size:11px;font-weight:900}
+  @media(max-width:380px){.om-location{padding:7px;gap:5px}.om-loc-icon{font-size:22px}.om-location strong{font-size:10px}.om-location small{font-size:8px}.om-pin{min-width:40px;height:39px}.om-title{font-size:17px}}
+  @media(max-height:560px){.outing-trigger{min-height:35px}.outing-trigger .nav-icon{font-size:15px}.om-map{height:120px}}
+
+
+  /* おでかけマップを工場・お部屋の手描き風トーンに統一 */
+  .om-head{align-items:center;margin:0 1px 12px}
+  .om-title{font-size:20px;letter-spacing:.015em;color:#244252}
+  .om-title small{font-size:11px;color:#71868a}
+  .om-close{width:42px;height:42px;background:#e7eee8;color:#315363;border:1px solid #dce6dc}
+  .om-card,.om-game{background:#fffdf6;border:1px solid #dfe7dc;border-radius:20px;box-shadow:0 5px 15px #183d4812}
+  .om-map{height:auto!important;aspect-ratio:2/1;min-height:170px;max-height:350px;position:relative;isolation:isolate;overflow:hidden;border-radius:26px;margin:0 0 12px;background:#c9dfd3;border:3px solid #b7d6c4;box-shadow:0 4px 0 #dce8d7,0 9px 18px #25443d22}
+  .om-map:before,.om-route{display:none!important}
+  .om-map-art{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
+  .om-map:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#f7f3df10 42%,#314d3b24 100%);pointer-events:none;z-index:1}
+  .om-map>.om-pin{z-index:3;min-width:68px;width:68px;height:65px;padding:4px 3px;border:3px solid #fff;border-radius:21px;background:#fffdf4f2;color:#355566;font-size:26px;line-height:1;box-shadow:0 4px 0 #bdd1c6,0 9px 15px #233d3c42;backdrop-filter:blur(2px)}
+  .om-pin small{margin-top:3px;font-size:9px;line-height:1.1;color:#395967;text-shadow:0 1px #fff;font-weight:1000}
+  .om-spot{left:15%!important;top:72%!important}
+  .om-port{left:39%!important;top:39%!important}
+  .om-town{left:72%!important;top:72%!important}
+  .om-wet{left:88%!important;top:27%!important}
+  .om-pin.locked{filter:grayscale(.6);opacity:.78}
+  .om-map>div[style*="left:47%"]{z-index:2;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 2px #183d4866)}
+  .om-summary{gap:8px;margin-bottom:12px}
+  .om-stat{background:#e8f2e8;border-radius:17px;padding:9px 5px;color:#54746c;box-shadow:inset 0 0 0 1px #ffffffaa}
+  .om-stat strong{font-size:18px;color:#397e74}
+  .om-section-title{font-size:14px;color:#29495a;margin:4px 2px 9px}
+  .om-location{min-height:76px;border:2px solid #dfe7dc;border-radius:17px;background:#fffefa;box-shadow:0 3px 0 #edf1e8;padding:9px 10px}
+  .om-location:disabled{opacity:.55}
+  .om-loc-icon{font-size:26px;filter:drop-shadow(0 2px 1px #233b3920)}
+  .om-location strong{font-size:12px;color:#345963}
+  .om-location small{font-size:10px;color:#75878a}
+  .om-upgrade{border:1px solid #dfe7dc;border-radius:15px;background:#fffefa;box-shadow:0 3px 0 #edf1e8;color:#48666c}
+  .om-upgrade:disabled{opacity:.54}
+  .om-upgrade.om-built{background:#e6f3e8;border-color:#9bc9a4}
+  .om-fact{border-color:#dfe7dc;border-radius:13px;background:#fffefa}
+  .om-fact.new{background:#e8f4e9;border-color:#a8cfad}
+  .om-action{border-radius:14px;background:#25869a;box-shadow:0 3px 0 #176579}
+  .om-secondary{background:#e8f0e9;color:#42636b;border:1px solid #d9e5dc;box-shadow:none}
+  @media(max-width:420px){.om-map{aspect-ratio:1.9/1;min-height:165px}.om-map>.om-pin{min-width:61px;width:61px;height:59px;border-radius:18px;font-size:23px}.om-pin small{font-size:8px}.om-spot{left:15%!important;top:72%!important}.om-port{left:39%!important;top:39%!important}.om-town{left:72%!important;top:72%!important}.om-wet{left:87%!important;top:27%!important}.om-title{font-size:18px}}
+  @media(max-height:560px){.om-map{height:auto!important;min-height:130px;max-height:220px;aspect-ratio:2/1}}
+
+</style>
+<script>
+
+(function(){
+  'use strict';
+  var nav=document.querySelector('.nav'), shell=document.getElementById('game');
+  if(!nav||!shell)return;
+  var trigger=document.createElement('button');
+  trigger.type='button';trigger.className='outing-trigger';trigger.setAttribute('aria-label','おでかけマップをひらく');
+  trigger.innerHTML='<span class="nav-icon">🗺️</span>おでかけ';nav.appendChild(trigger);
+  var app=document.createElement('section');app.className='outing-app';app.setAttribute('role','dialog');app.setAttribute('aria-modal','true');app.setAttribute('aria-label','氷見のおでかけマップ');shell.appendChild(app);
+  var STORE='iwashin-outing-map-v1';
+  var upgrades=[{id:'flowers',icon:'🌷',name:'浜辺の花だん',cost:12},{id:'bench',icon:'🪑',name:'海の見えるベンチ',cost:24},{id:'light',icon:'🏮',name:'港のあかり',cost:36},{id:'board',icon:'🪧',name:'氷見の案内板',cost:48}];
+  var facts=[
+    {id:'b1',title:'浜辺のごみ',text:'海岸で見つけたごみは、分別して持ち帰ろう。'},
+    {id:'b2',title:'海辺の生きもの',text:'生きものは観察したら、そっと元の場所へ。'},
+    {id:'b3',title:'浜辺の安全',text:'海では大人と一緒に、帽子をかぶって遊ぼう。'},
+    {id:'p1',title:'氷見のいわし',text:'氷見では、いわしなど海の魚が水揚げされるよ。'},
+    {id:'p2',title:'漁港のしごと',text:'漁港では、魚を大切に運ぶ人たちが働いているよ。'},
+    {id:'p3',title:'魚を食べる工夫',text:'魚は干物やみりん干しにすると、うまみがぎゅっとするよ。'},
+    {id:'t1',title:'氷見のお店',text:'商店街には、魚屋さんやお菓子屋さんがあるよ。'},
+    {id:'t2',title:'まち歩き',text:'お店の人にあいさつすると、まちのことを教えてもらえるよ。'},
+    {id:'t3',title:'氷見のおみやげ',text:'旅の思い出を、絵はがきにして伝えよう。'},
+    {id:'w1',title:'十二町潟の鳥',text:'水辺には、季節ごとにいろいろな鳥がやってくるよ。'},
+    {id:'w2',title:'湿地の植物',text:'湿地の植物は、水辺の生きもののすみかになるよ。'},
+    {id:'w3',title:'自然の見守り方',text:'野鳥や植物は、近づきすぎずに見守ろう。'}
+  ];
+  var outings=[
+    {id:'beach',name:'浜辺',icon:'🏖️',desc:'浜辺の発見とおそうじ',pin:'om-spot',minLevel:1,questions:[
+      {q:'砂浜に流れ着いたごみ。拾うのはどれ？',choices:['🐚 生きた貝','🧴 ペットボトル','🦀 カニ'],answer:1,fact:'b1'},
+      {q:'浜辺の生きものを見つけたよ。どうする？',choices:['そっと観察して戻す','家に持って帰る','追いかけてつかまえる'],answer:0,fact:'b2'},
+      {q:'海辺で安全に遊ぶ準備はどれ？',choices:['ひとりで遠くへ行く','帽子をかぶり大人と一緒','波の中を走る'],answer:1,fact:'b3'}]},
+    {id:'port',name:'漁港',icon:'⚓',desc:'魚と港のおしごと発見',pin:'om-port',minLevel:1,questions:[
+      {q:'氷見の海で親しまれている魚はどれ？',choices:['🐟 いわし','🐘 ぞう','🦒 きりん'],answer:0,fact:'p1'},
+      {q:'港で魚を運ぶとき、大切にするのは？',choices:['魚を投げる','魚をていねいに扱う','地面に置いたままにする'],answer:1,fact:'p2'},
+      {q:'魚のおいしさを長く楽しむ工夫はどれ？',choices:['みりん干しにする','砂にうめる','日なたに置く'],answer:0,fact:'p3'}]},
+    {id:'town',name:'商店街',icon:'🏮',desc:'おつかいでまちをめぐろう',pin:'om-town',minLevel:1,questions:[
+      {q:'お魚を買いたいとき、行くお店は？',choices:['📚 本屋さん','🐟 魚屋さん','🌷 お花屋さん'],answer:1,fact:'t1'},
+      {q:'まちのことを知りたいとき、まず何をする？',choices:['お店の人にあいさつ','走って通りすぎる','お店のものを触ってみる'],answer:0,fact:'t2'},
+      {q:'旅の思い出を遠くの人に伝えるものは？',choices:['📮 絵はがき','🥄 スプーン','🧦 くつ下'],answer:0,fact:'t3'}]},
+    {id:'wetland',name:'十二町潟',icon:'🪷',desc:'水辺の自然を観察しよう',pin:'om-wet',minLevel:4,questions:[
+      {q:'十二町潟の水辺で見つけたら、静かに見たいのは？',choices:['🐦 野鳥','🚗 車','📺 テレビ'],answer:0,fact:'w1'},
+      {q:'湿地の植物は、どこに生えているかな？',choices:['水辺やぬれた場所','道路のまんなか','建物の屋上だけ'],answer:0,fact:'w2'},
+      {q:'野鳥を見つけたときのよい行動は？',choices:['大声で追いかける','近づきすぎず見守る','巣にさわる'],answer:1,fact:'w3'}]}
+  ];
+  function blank(){return {day:'',trips:0,points:0,built:[],facts:{}}}
+  function load(){try{var d=JSON.parse(localStorage.getItem(STORE)||'null');if(d&&typeof d==='object')return Object.assign(blank(),d)}catch(e){}return blank()}
+  var data=load(), run=null, feedback='';
+  function today(){try{var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});return o.year+'-'+o.month+'-'+o.day}catch(e){var n=new Date();return n.getFullYear()+'-'+(n.getMonth()+1)+'-'+n.getDate()}}
+  function syncDay(){var d=today();if(data.day!==d){data.day=d;data.trips=0;save()}}
+  function save(){try{localStorage.setItem(STORE,JSON.stringify(data))}catch(e){}}
+  function level(){var n=document.getElementById('levelLabel'),m=n&&n.textContent.match(/LV\.?\s*(\d+)/i);return m?Number(m[1]):1}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function head(title,sub){return '<div class="om-head"><div class="om-title">'+title+'<small>'+sub+'</small></div><button type="button" class="om-close" data-action="close" aria-label="閉じる">×</button></div>'}
+  function open(){syncDay();trigger.classList.add('active');app.classList.add('open');renderMap()}
+  function close(){app.classList.remove('open');trigger.classList.remove('active');run=null}
+  function renderMap(){syncDay();run=null;var lv=level(),builtHtml=upgrades.map(function(u){var done=data.built.indexOf(u.id)>=0;return '<button class="om-upgrade '+(done?'om-built':'')+'" type="button" data-upgrade="'+u.id+'" '+(!done&&data.points<u.cost?'disabled':'')+'><strong>'+u.icon+' '+u.name+'</strong><small>'+(done?'町にできたよ':u.cost+' まちポイント')+'</small></button>'}).join('');
+    var locationHtml=outings.map(function(o){var locked=lv<o.minLevel,full=data.trips>=3;return '<button class="om-location" type="button" data-location="'+o.id+'" '+(locked||full?'disabled':'')+'><span class="om-loc-icon">'+o.icon+'</span><span><strong>'+o.name+(locked?' 🔒':'')+'</strong><small>'+(locked?'ゲームLV.4で開放':full?'今日はまた明日遊ぼう':o.desc)+'</small></span></button>'}).join('');
+    var pins=outings.map(function(o){var locked=lv<o.minLevel;return '<button type="button" class="om-pin '+o.pin+(locked?' locked':'')+'" data-location="'+o.id+'" '+(locked||data.trips>=3?'disabled':'')+' aria-label="'+o.name+(locked?'、ゲームLV.4で開放':'')+'">'+o.icon+'<small>'+o.name+'</small></button>'}).join('');
+    var made=data.built.map(function(id){var u=upgrades.find(function(x){return x.id===id});return u?u.icon:''}).join(' ');
+    app.innerHTML=head('氷見おでかけマップ','海辺の町をめぐって、毎日あたらしい発見をしよう')+
+      '<div class="om-map" aria-label="氷見のおでかけマップ"><div class="om-route"></div>'+pins+'<div style="position:absolute;left:47%;top:42%;font-size:25px" aria-hidden="true">'+(made||'🏡')+'</div></div>'+
+      '<div class="om-summary"><div class="om-stat"><strong>'+data.trips+'/3</strong>今日のおでかけ</div><div class="om-stat"><strong>'+data.points+'</strong>まちポイント</div><div class="om-stat"><strong>'+Object.keys(data.facts||{}).length+'/12</strong>発見ずかん</div></div>'+
+      '<div class="om-card"><div class="om-section-title">行き先をえらぼう</div><div class="om-locations">'+locationHtml+'</div></div>'+
+      '<div class="om-card"><div class="om-section-title">町をすこしずつにぎやかに</div><div class="om-upgrades">'+builtHtml+'</div><p style="font-size:9px;color:#81908b;font-weight:800;margin:8px 2px 0">おでかけで集めたポイントを使って、町に飾りをつくれるよ。</p></div>'+
+      '<div class="om-card"><div class="om-section-title">氷見の発見ずかん</div><div class="om-book-list">'+facts.map(function(f){var got=!!data.facts[f.id];return '<div class="om-fact '+(got?'new':'')+'"><strong>'+(got?'✨ ':'🔎 ')+f.title+'</strong>'+(got?f.text:'おでかけで発見しよう')+'</div>'}).join('')+'</div></div>';
+  }
+  function start(id){syncDay();var o=outings.find(function(x){return x.id===id});if(!o||level()<o.minLevel||data.trips>=3)return;run={outing:o,index:0,newFacts:0};feedback='';renderQuestion()}
+  function renderQuestion(){var o=run.outing,q=o.questions[run.index];app.innerHTML=head(o.icon+' '+o.name,'おでかけ '+(data.trips+1)+'回目 · 3つの発見をしよう')+
+      '<div class="om-game"><div class="om-progress">'+o.questions.map(function(_,i){return '<i class="'+(i<run.index?'done':'')+'"></i>'}).join('')+'</div><div class="om-question">'+q.q+'</div><div class="om-choices">'+q.choices.map(function(c,i){return '<button type="button" class="om-choice" data-answer="'+i+'">'+c+'</button>'}).join('')+'</div><div class="om-feedback" aria-live="polite">'+feedback+'</div><button type="button" class="om-action om-secondary" data-action="back">マップにもどる</button></div>'}
+  function answer(i){if(!run)return;var q=run.outing.questions[run.index];if(i!==q.answer){feedback='もう一度考えてみよう。あわてなくて大丈夫！';renderQuestion();return}if(!data.facts[q.fact]){data.facts[q.fact]=true;run.newFacts++}run.index++;feedback='せいかい！ 氷見のことをひとつ発見したよ。';if(run.index>=run.outing.questions.length){finish()}else renderQuestion()}
+  function finish(){syncDay();data.trips=Math.min(3,data.trips+1);var reward=10+run.newFacts*2;data.points+=reward;save();var name=run.outing.name,newCount=run.newFacts;run=null;app.innerHTML=head('おでかけクリア！','今日の氷見めぐりができたよ')+'<div class="om-game om-result"><div class="big">🎉🐟</div><h2>'+esc(name)+'で3つ発見！</h2><p>まちポイント <strong>+'+reward+'</strong><br>新しい発見 '+newCount+'こ<br>今日のおでかけ '+data.trips+'/3回</p><button type="button" class="om-action" data-action="map">マップへもどる</button></div>'}
+  function buy(id){var u=upgrades.find(function(x){return x.id===id});if(!u||data.built.indexOf(id)>=0||data.points<u.cost)return;data.points-=u.cost;data.built.push(id);save();renderMap()}
+  trigger.addEventListener('click',open);
+  app.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-location')){start(b.getAttribute('data-location'));return}if(b.hasAttribute('data-answer')){answer(Number(b.getAttribute('data-answer')));return}if(b.hasAttribute('data-upgrade')){buy(b.getAttribute('data-upgrade'));return}var a=b.getAttribute('data-action');if(a==='close')close();else if(a==='back'||a==='map')renderMap()});
+  app.addEventListener('click',function(e){if(e.target===app)close()});
+})();
+
+
+(function(){
+  var app=document.querySelector('.outing-app');
+  if(!app)return;
+  var artUrl='./exec-d0b2697c-7b89-4138-895e-f0ae25014e6d.png';
+  function decorateMap(){
+    var map=app.querySelector('.om-map');
+    if(!map||map.querySelector('.om-map-art'))return;
+    var art=document.createElement('img');
+    art.className='om-map-art';
+    art.alt='氷見の海岸、漁港、商店街、十二町潟の手描きイラスト';
+    art.src=artUrl;
+    map.insertBefore(art,map.firstChild);
+  }
+  new MutationObserver(decorateMap).observe(app,{childList:true});
+  decorateMap();
+})();
+
+</script>
