@@ -524,3 +524,52 @@ var scenes={
 
 })();
 </script>
+<style id="om-growth-style">
+.om-map .om-map-art{transition:filter .45s ease}
+.om-map[data-growth="0"] .om-map-art{filter:grayscale(.48) saturate(.62) brightness(.78)}
+.om-map[data-growth="1"] .om-map-art{filter:grayscale(.29) saturate(.78) brightness(.87)}
+.om-map[data-growth="2"] .om-map-art{filter:grayscale(.14) saturate(.94) brightness(.95)}
+.om-map[data-growth="3"] .om-map-art{filter:saturate(1.06) brightness(1.01)}
+.om-map[data-growth="4"] .om-map-art{filter:saturate(1.18) brightness(1.06)}
+.om-map[data-growth="0"]:after{background:linear-gradient(180deg,#34455022,#233b3c68)}
+.om-map[data-growth="1"]:after{background:linear-gradient(180deg,#3445500d,#233b3c38)}
+.om-growth-layer{position:absolute;inset:0;z-index:2;pointer-events:none}
+.om-growth-item{position:absolute;display:block;filter:drop-shadow(0 3px 2px #203d3a80);animation:om-grow-in .5s ease-out both}
+.om-growth-item svg{display:block;width:100%;height:100%;overflow:visible}
+.om-growth-flowers{left:26%;top:75%;width:20%;height:28%}
+.om-growth-bench{left:21%;top:58%;width:16%;height:26%}
+.om-growth-light{left:28%;top:19%;width:12%;height:40%}
+.om-growth-board{left:57%;top:53%;width:14%;height:39%}
+.om-growth-iwashin{position:absolute;left:50%;top:58%;width:clamp(27px,8%,39px);height:auto;max-height:27%;object-fit:contain;filter:drop-shadow(0 3px 2px #2344);animation:om-grow-in .5s ease-out both}
+.om-map>div[style*="left:47%"]{display:none!important}
+@keyframes om-grow-in{from{opacity:0;transform:translateY(10px) scale(.7)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.om-growth-item,.om-growth-iwashin{animation:none}}
+</style>
+<script>
+(function(){
+ var app=document.querySelector('.outing-app');
+  if(!app)return;
+   var names={flowers:'浜辺の花だん',bench:'海の見えるベンチ',light:'港のあかり',board:'氷見の案内板'};
+    var drawings={
+      flowers:'<svg viewBox="0 0 100 68" xmlns="http://www.w3.org/2000/svg"><path d="M5 56Q50 35 95 55L91 66H9Z" fill="#ad8c61" stroke="#594c3e" stroke-width="2"/><path d="M9 53Q50 31 91 53" fill="none" stroke="#eac79d" stroke-width="4"/><g stroke="#408b5b" stroke-width="3"><path d="M25 50V24M50 45V15M74 51V25"/><path d="M25 39l-9-8m9 6 10-9M50 34l-11-8m11 5 10-9M74 40l-9-8m9 6 10-9"/></g><g fill="#f67ca0" stroke="#fff1ca" stroke-width="2"><circle cx="25" cy="22" r="11"/><circle cx="50" cy="14" r="12"/><circle cx="74" cy="23" r="11"/></g><g fill="#ffdb4c"><circle cx="25" cy="22" r="4"/><circle cx="50" cy="14" r="4"/><circle cx="74" cy="23" r="4"/></g></svg>',
+        bench:'<svg viewBox="0 0 100 68" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="62" rx="43" ry="5" fill="#243e3655"/><g stroke="#5d3e2b" stroke-width="4" stroke-linejoin="round"><path d="M20 12h60v16H20zM17 32h66v12H17z" fill="#cb8851"/><path d="M25 44l-5 18m55-18 5 18M28 28v5m44-5v5" fill="none"/></g><path d="M23 18h54M22 38h56" stroke="#edc38a" stroke-width="3"/></svg>',
+          light:'<svg viewBox="0 0 74 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="37" cy="91" rx="24" ry="6" fill="#203c3555"/><circle cx="37" cy="29" r="26" fill="#ffd46f66"/><path d="M36 46v43M27 90h19" stroke="#755543" stroke-width="6" stroke-linecap="round"/><path d="M27 16h20l-4 28H31z" fill="#f8c256" stroke="#754e32" stroke-width="3"/><path d="M24 16l13-11 13 11z" fill="#bb5c3c" stroke="#754e32" stroke-width="3"/><path d="M32 22h10v15H32z" fill="#fff5ba"/></svg>',
+            board:'<svg viewBox="0 0 92 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="45" cy="94" rx="38" ry="5" fill="#203c3555"/><path d="M26 47v45M68 47v45" stroke="#654735" stroke-width="7"/><rect x="6" y="15" width="80" height="50" rx="7" fill="#a66e44" stroke="#593f31" stroke-width="4"/><rect x="12" y="21" width="68" height="38" rx="4" fill="#f5dfab"/><path d="M22 47l14-14 12 8 17-12" fill="none" stroke="#5a9a83" stroke-width="5"/><circle cx="32" cy="30" r="4" fill="#e9b95f"/><path d="M19 53h56" stroke="#bf8c5e" stroke-width="2"/></svg>'
+             };
+              function update(){
+                var map=app.querySelector('.om-map');if(!map)return;
+                  var saved={};try{saved=JSON.parse(localStorage.getItem('iwashin-outing-map-v1')||'{}')||{}}catch(e){}
+                    var ids=Object.keys(names),built=ids.filter(function(id){return Array.isArray(saved.built)&&saved.built.indexOf(id)>=0});
+                      map.setAttribute('data-growth',String(built.length));
+                        map.setAttribute('aria-label','氷見のおでかけマップ。'+(built.length?built.map(function(id){return names[id]}).join('、')+'ができた町':'イワシんがこれから元気にする町'));
+                          if(map.querySelector('.om-growth-layer'))return;
+                            var layer=document.createElement('div');layer.className='om-growth-layer';
+                              layer.innerHTML=built.map(function(id){return '<span class="om-growth-item om-growth-'+id+'" aria-hidden="true">'+drawings[id]+'</span>'}).join('');
+                                var mascot=document.getElementById('mascot');
+                                  if(mascot&&mascot.getAttribute('src')){var mini=document.createElement('img');mini.className='om-growth-iwashin';mini.src=mascot.getAttribute('src');mini.alt='';mini.setAttribute('aria-hidden','true');layer.appendChild(mini)}
+                                    map.appendChild(layer);
+                                     }
+                                      new MutationObserver(update).observe(app,{childList:true});
+                                       update();
+                                       })();
+                                       </script>
