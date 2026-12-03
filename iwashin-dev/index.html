@@ -573,3 +573,27 @@ var scenes={
                                        update();
                                        })();
                                        </script>
+<style id="om-townfolk-style">
+.om-townfolk{position:absolute;inset:0;z-index:2;pointer-events:none}
+.om-townfolk-person{position:absolute;display:block;width:clamp(20px,6%,29px);height:auto;filter:drop-shadow(0 2px 2px #263b3666);animation:om-walk 2.6s ease-in-out infinite alternate}
+.om-townfolk-person svg{display:block;width:100%;height:auto}
+@keyframes om-walk{to{transform:translate(3px,-2px)}}
+@media(prefers-reduced-motion:reduce){.om-townfolk-person{animation:none}}
+.om-growth-item{filter:drop-shadow(0 1px 2px #fff9) drop-shadow(0 3px 2px #203d3a80)}
+</style>
+<script>
+(function(){
+ var app=document.querySelector('.outing-app');if(!app)return;
+ var spots={flowers:[31,65,'#ec765d'],bench:[25,56,'#71a6a5'],light:[32,29,'#d58a4b'],board:[64,55,'#76a36b']};
+ function render(){
+  var map=app.querySelector('.om-map');if(!map||map.querySelector('.om-townfolk'))return;
+  var saved={};try{saved=JSON.parse(localStorage.getItem('iwashin-outing-map-v1')||'{}')||{}}catch(e){}
+  var folk=document.createElement('div');folk.className='om-townfolk';
+  folk.innerHTML=(Array.isArray(saved.built)?saved.built:[]).filter(function(id){return spots[id]}).map(function(id,i){
+   var p=spots[id];return '<span class="om-townfolk-person" style="left:'+p[0]+'%;top:'+p[1]+'%;--coat:'+p[2]+';animation-delay:'+(-i*.4)+'s" aria-hidden="true"><svg viewBox="0 0 36 55" xmlns="http://www.w3.org/2000/svg"><ellipse cx="18" cy="51" rx="13" ry="3" fill="#243f3a55"/><path d="M14 39l-4 12m12-12 4 12" stroke="#334852" stroke-width="4" stroke-linecap="round"/><path d="M11 26Q18 22 25 26l5 18H6z" fill="var(--coat)" stroke="#5b5145" stroke-width="2"/><path d="M9 30l-6 11m24-11 6 11" stroke="#e9bc91" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="17" r="9" fill="#e9bc91" stroke="#6a5147" stroke-width="2"/><path d="M8 16Q9 3 18 4q12 0 10 12-7-7-20 0" fill="#51473e"/></svg></span>';
+  }).join('');
+  map.appendChild(folk);
+ }
+ new MutationObserver(render).observe(app,{childList:true});render();
+})();
+</script>
