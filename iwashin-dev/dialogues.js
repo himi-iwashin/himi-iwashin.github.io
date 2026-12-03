@@ -29,7 +29,6 @@ window.IWASHIN_DIALOGUES={"yard":["おはよう！ 今日もいいものを作�
     if(!e.target.closest||!e.target.closest('#mascot')||!scene)return;
     var key=scene.dataset.place;if(!bank[key])return;
     if(key==='room'&&scene.dataset.sleeping==='true')return;
-    if((key==='break'||key==='room')&&++taps[key]%2===0)return;
     e.stopImmediatePropagation();e.preventDefault();
     if(e.type==='pointerup')pointerHandledAt=Date.now();
     speak(key,scene);
