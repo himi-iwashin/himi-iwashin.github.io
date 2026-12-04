@@ -774,3 +774,8 @@ render();
 <style id="hd-v16-darkness-v3">
 #hd-v16-root .v16-darkness{background:radial-gradient(circle 34px at var(--lx,50%) var(--ly,50%),rgba(255,247,215,.46) 0 9px,rgba(255,247,215,.21) 18px,transparent 34px),radial-gradient(circle 54px at var(--lx,50%) var(--ly,50%),transparent 0 31px,rgba(1,6,12,.995) 54px)}
 </style>
+
+
+<!-- 第1話：4つ目の違いを見つけやすくする -->
+<style id="hd-s01-bowl-fish-style">#hd-v16-root .v16-s01-bowl-fish{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}</style>
+<script id="hd-s01-bowl-fish-fix">(()=>{const root=document.getElementById('hd-v16-root');if(!root)return;const add=()=>{const title=root.querySelector('.v16-game-title strong');const shot=root.querySelector('.v16-shot[data-side="1"]');if(!title||!title.textContent.includes('第1話')||!shot||shot.querySelector('.v16-s01-bowl-fish'))return;const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 384 204');svg.setAttribute('aria-hidden','true');svg.classList.add('v16-s01-bowl-fish');svg.innerHTML="<g transform='translate(84.5 171.4)'><path d='M-8 0Q-4 -5 3 -2L8 -5L7 0L8 5L3 2Q-4 5 -8 0Z' fill='#f4c84a' stroke='#493b2a' stroke-width='1.8' stroke-linejoin='round'/><circle cx='-4.5' cy='-1' r='1' fill='#17364a'/><path d='M0 -2Q1 0 0 2' fill='none' stroke='#c77a35' stroke-width='1'/></g>";shot.append(svg)};new MutationObserver(add).observe(root,{childList:true,subtree:true});add()})();</script>
