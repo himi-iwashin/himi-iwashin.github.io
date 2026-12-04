@@ -85,3 +85,6 @@ window.IWASHIN_DIALOGUES={"yard":["おはよう！ 今日もいいものを作�
     clearTimeout(restTimer);restTimer=setTimeout(function(){delete scene.dataset.teaResting},3800);
   },true);
 })();
+
+
+(function(){var s=document.createElement("style");s.textContent="#scene[data-place=\"break\"][data-tea-resting=\"true\"] #mascot{position:absolute!important;left:12%!important;right:auto!important;bottom:38%!important;width:clamp(96px,22vw,150px)!important;height:46%!important;transform:translateX(-50%) scaleY(.78)!important;transform-origin:center bottom!important;transition:all .38s ease!important;z-index:5!important;object-fit:contain!important}#scene[data-place=\"break\"][data-tea-resting=\"true\"] #bubble,#scene[data-place=\"break\"][data-tea-resting=\"true\"] .iw-talk-bubble{position:absolute!important;top:auto!important;left:50%!important;right:auto!important;bottom:3%!important;width:min(86%,500px)!important;max-width:86%!important;box-sizing:border-box!important;transform:translateX(-50%)!important;z-index:8!important}";document.head.appendChild(s)})();
