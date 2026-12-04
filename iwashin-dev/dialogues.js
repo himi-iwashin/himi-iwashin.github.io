@@ -93,3 +93,6 @@ window.IWASHIN_DIALOGUES={"yard":["おはよう！ 今日もいいものを作�
 
 
 (function(){var s=document.createElement("style");s.textContent="#scene[data-place=\"break\"][data-tea-resting=\"true\"] #mascot{bottom:58%!important;transform:translateX(calc(-50% - min(40vw,180px) + 22px)) scaleY(.72)!important}";document.head.appendChild(s)})();
+
+
+(function(){var s=document.createElement("style");s.textContent="#scene[data-place=\"break\"][data-tea-resting=\"true\"] #mascot{bottom:78%!important;transform:translateX(calc(-50% - min(40vw,180px) + 40px)) scaleY(.68)!important}";document.head.appendChild(s)})();
