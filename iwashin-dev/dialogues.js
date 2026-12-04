@@ -67,3 +67,21 @@ window.IWASHIN_DIALOGUES={"yard":["おはよう！ 今日もいいものを作�
     }
   },true);
 })();
+
+
+(function(){
+  var scene=document.getElementById('scene');
+  if(!scene)return;
+  var restTimer;
+  var style=document.createElement('style');
+  style.textContent='.scene[data-place="break"][data-tea-resting="true"] .mascot{left:21%;bottom:43%;width:clamp(96px,22vw,154px);height:36%;transform:translateX(-50%) scaleY(.78) rotate(5deg);transform-origin:center bottom;transition:left .38s ease,bottom .38s ease,width .38s ease,height .38s ease,transform .38s ease;pointer-events:auto}.scene[data-place="break"][data-tea-resting="true"] .bubble,.scene[data-place="break"][data-tea-resting="true"] .iw-talk-bubble{top:auto;bottom:5%;left:50%;right:auto;transform:translateX(-50%);width:min(86%,500px);max-width:86%;z-index:4}.scene[data-place="break"][data-tea-resting="true"] .bubble::after{display:none}';
+  document.head.appendChild(style);
+  document.addEventListener('click',function(e){
+    var tea=e.target.closest&&e.target.closest('#teaButton');
+    if(!tea||tea.disabled||scene.dataset.place!=='break')return;
+    scene.dataset.teaResting='true';
+    var oldComment=scene.querySelector('.iw-talk-bubble');if(oldComment)oldComment.hidden=true;
+    var bubble=document.getElementById('bubble');if(bubble)bubble.hidden=true;
+    clearTimeout(restTimer);restTimer=setTimeout(function(){delete scene.dataset.teaResting},3800);
+  },true);
+})();
