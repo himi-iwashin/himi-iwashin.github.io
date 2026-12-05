@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280">
+  <defs>
+    <linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#ffd98a" stop-opacity=".22"/><stop offset=".32" stop-color="#fff2c5" stop-opacity=".08"/><stop offset=".72" stop-color="#fff7df" stop-opacity=".01"/><stop offset="1" stop-color="#ffb958" stop-opacity=".12"/></linearGradient>
+    <radialGradient id="sun" cx=".82" cy=".21" r=".34"><stop stop-color="#fff4be" stop-opacity=".33"/><stop offset="1" stop-color="#fff4be" stop-opacity="0"/></radialGradient>
+  </defs><rect width="720" height="1280" fill="url(#dawn)"/><rect width="720" height="1280" fill="url(#sun)"/>
+</svg>

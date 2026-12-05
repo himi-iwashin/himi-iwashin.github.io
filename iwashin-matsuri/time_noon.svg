@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280">
+  <defs><linearGradient id="noon" x2="0" y2="1"><stop stop-color="#bdeaff" stop-opacity=".09"/><stop offset=".42" stop-color="#fff8dc" stop-opacity=".03"/><stop offset="1" stop-color="#fff3d2" stop-opacity=".07"/></linearGradient></defs>
+  <rect width="720" height="1280" fill="url(#noon)"/>
+</svg>

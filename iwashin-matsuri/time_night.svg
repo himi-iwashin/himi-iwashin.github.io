@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280">
+  <defs>
+    <linearGradient id="night" x2="0" y2="1"><stop stop-color="#07133d" stop-opacity=".64"/><stop offset=".43" stop-color="#101b48" stop-opacity=".48"/><stop offset="1" stop-color="#10152f" stop-opacity=".55"/></linearGradient>
+    <radialGradient id="lantern" cx=".5" cy=".5" r=".5"><stop stop-color="#ffe27d" stop-opacity=".68"/><stop offset=".28" stop-color="#ffb84c" stop-opacity=".29"/><stop offset="1" stop-color="#ff9a32" stop-opacity="0"/></radialGradient>
+    <radialGradient id="stage" cx=".5" cy=".5" r=".55"><stop stop-color="#ffcf62" stop-opacity=".25"/><stop offset="1" stop-color="#ffb04b" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="720" height="1280" fill="url(#night)"/>
+  <ellipse cx="95" cy="320" rx="96" ry="160" fill="url(#lantern)"/><ellipse cx="625" cy="330" rx="100" ry="165" fill="url(#lantern)"/>
+  <ellipse cx="100" cy="610" rx="88" ry="150" fill="url(#lantern)"/><ellipse cx="620" cy="610" rx="90" ry="150" fill="url(#lantern)"/>
+  <ellipse cx="360" cy="960" rx="320" ry="260" fill="url(#stage)"/>
+</svg>
