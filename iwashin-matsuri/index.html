@@ -40,7 +40,7 @@
     .menu-hero { position: relative; flex: 1 1 22%; min-height: 132px; max-height: 205px; margin: 4px -4px 2px; }
     .menu-taikodai { position: absolute; right: 4%; top: 4%; height: 98%; max-width: 40%; object-fit: contain; filter: drop-shadow(0 7px 12px rgba(4,12,25,.36)); }
     .menu-shishi { position: absolute; right: 0; bottom: 0; width: 49%; max-height: 75%; object-fit: contain; object-position: bottom right; filter: drop-shadow(0 6px 10px rgba(4,12,25,.4)); }
-    .menu-fish { position: absolute; left: 0; bottom: 0; width: 32%; height: 100%; background-image: url('assets/iwashin_costumes.png'); background-size: 400% 100%; background-position: 0% center; background-repeat: no-repeat; filter: drop-shadow(0 7px 12px rgba(4,12,25,.42)); transition: background-position .22s ease; }
+    .menu-fish { position: absolute; left: 0; bottom: 0; width: 32%; height: 100%; background-image: url('iwashin_costumes.png'); background-size: 400% 100%; background-position: 0% center; background-repeat: no-repeat; filter: drop-shadow(0 7px 12px rgba(4,12,25,.42)); transition: background-position .22s ease; }
     .selector-block { flex: none; }
     .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 5px 0 8px; color: #fff4d8; font-size: 15px; font-weight: 800; }
     .section-heading small { color: #e5d8b9; font-size: 11px; font-weight: 500; }
@@ -111,7 +111,7 @@
     .instrument-button span { color: #fff2d0; font-size: 12px; font-weight: 900; pointer-events: none; }
     .instrument-button:active, .instrument-button.pressed { transform: scale(.94); background: rgba(242,195,103,.23); box-shadow: inset 0 0 0 2px rgba(255,225,156,.58); }
     .key-hint { position: absolute; z-index: 8; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 94px); left: 0; right: 0; color: rgba(255,246,222,.76); font-size: 10px; text-align: center; text-shadow: 0 1px 3px #08162a; }
-    .screen-shout { position: absolute; z-index: 6; inset: 0; pointer-events: none; background: center/42% no-repeat url('assets/fx_confetti.svg'); opacity: 0; }
+    .screen-shout { position: absolute; z-index: 6; inset: 0; pointer-events: none; background: center/42% no-repeat url('fx_confetti.svg'); opacity: 0; }
     .screen-shout.show { animation: confetti .75s ease-out; }
 
     /* Pause and results */
@@ -156,8 +156,8 @@
 <body>
   <main id="app" aria-label="イワシん祭りばやし">
     <div class="backdrop" aria-hidden="true">
-      <img id="sceneBackground" src="assets/bg_stage01_morning.png" alt="">
-      <img id="timeOverlay" src="assets/time_morning.svg" alt="">
+      <img id="sceneBackground" src="bg_stage01_morning.png" alt="">
+      <img id="timeOverlay" src="time_morning.svg" alt="">
       <div class="scene-shade"></div>
     </div>
 
@@ -171,8 +171,8 @@
       </header>
 
       <div class="menu-hero" aria-hidden="true">
-        <img class="menu-taikodai" src="assets/taikodai.png" alt="">
-        <img class="menu-shishi" src="assets/shishimai.png" alt="">
+        <img class="menu-taikodai" src="taikodai.png" alt="">
+        <img class="menu-shishi" src="shishimai.png" alt="">
         <div class="menu-fish" id="menuFish"></div>
       </div>
 
@@ -200,12 +200,12 @@
       <div class="energy"><span>にぎわい</span><div class="energy-track"><div class="energy-fill" id="energyFill"></div></div><span id="accuracyLabel">100%</span></div>
 
       <div class="performance" aria-hidden="true">
-        <img id="gameTaikodai" src="assets/taikodai.png" alt="">
-        <img id="gameShishi" src="assets/shishimai.png" alt="">
+        <img id="gameTaikodai" src="taikodai.png" alt="">
+        <img id="gameShishi" src="shishimai.png" alt="">
         <div class="actor-wrap">
           <div id="gameActor" role="img" aria-label="太鼓を叩くイワシん"></div>
           <div class="bubble-wrap" id="commentBubble" aria-live="polite">
-            <img src="assets/speech_bubble.png" alt="">
+            <img src="speech_bubble.png" alt="">
             <span class="bubble-text" id="commentText"></span>
           </div>
         </div>
@@ -214,18 +214,18 @@
 
       <section class="rhythm-panel" aria-label="太鼓・鉦・笛のリズムレーン">
         <div class="rhythm-heading"><span>音に合わせてタップ</span><span id="measureLabel">第1幕</span></div>
-        <div class="lane" data-lane="0"><span class="lane-label">太鼓</span><div class="lane-rail"></div><div class="hit-line"></div><img class="hit-burst" src="assets/fx_taiko.svg" alt=""></div>
-        <div class="lane" data-lane="1"><span class="lane-label">鉦</span><div class="lane-rail"></div><div class="hit-line"></div><img class="hit-burst" src="assets/fx_kane.svg" alt=""></div>
-        <div class="lane" data-lane="2"><span class="lane-label">笛</span><div class="lane-rail"></div><div class="hit-line"></div><img class="hit-burst" src="assets/fx_flute.svg" alt=""></div>
+        <div class="lane" data-lane="0"><span class="lane-label">太鼓</span><div class="lane-rail"></div><div class="hit-line"></div><img class="hit-burst" src="fx_taiko.svg" alt=""></div>
+        <div class="lane" data-lane="1"><span class="lane-label">鉦</span><div class="lane-rail"></div><div class="hit-line"></div><img class="hit-burst" src="fx_kane.svg" alt=""></div>
+        <div class="lane" data-lane="2"><span class="lane-label">笛</span><div class="lane-rail"></div><div class="hit-line"></div><img class="hit-burst" src="fx_flute.svg" alt=""></div>
         <div class="feedback" id="feedback" aria-live="polite"></div>
       </section>
       <div class="screen-shout" id="screenShout" aria-hidden="true"></div>
 
       <div class="key-hint">キーボード：A / S / D　・　画面のボタンも使えます</div>
       <div class="instrument-dock" aria-label="演奏ボタン">
-        <button class="instrument-button" data-lane="0" type="button" aria-label="太鼓を叩く（Aキー）"><img src="assets/icon_taiko.svg" alt=""><span>太鼓</span></button>
-        <button class="instrument-button" data-lane="1" type="button" aria-label="鉦を鳴らす（Sキー）"><img src="assets/icon_kane.svg" alt=""><span>鉦</span></button>
-        <button class="instrument-button" data-lane="2" type="button" aria-label="笛を吹く（Dキー）"><img src="assets/icon_fue.svg" alt=""><span>笛</span></button>
+        <button class="instrument-button" data-lane="0" type="button" aria-label="太鼓を叩く（Aキー）"><img src="icon_taiko.svg" alt=""><span>太鼓</span></button>
+        <button class="instrument-button" data-lane="1" type="button" aria-label="鉦を鳴らす（Sキー）"><img src="icon_kane.svg" alt=""><span>鉦</span></button>
+        <button class="instrument-button" data-lane="2" type="button" aria-label="笛を吹く（Dキー）"><img src="icon_fue.svg" alt=""><span>笛</span></button>
       </div>
     </section>
 
@@ -242,7 +242,7 @@
   <script>
   (() => {
     'use strict';
-    const ASSET = 'assets/';
+    const ASSET = '';
     const TIMES = [
       { key: 'morning', label: '朝', clock: '07:00' },
       { key: 'noon', label: '昼', clock: '12:00' },
