@@ -171,14 +171,14 @@
     #app.layout-landscape .lane-label { top:8px; }
     #app.layout-landscape .lane-rail { left:6% !important; right:20% !important; top:50%; bottom:auto; width:auto; height:3px; transform:translateY(-50%); }
     #app.layout-landscape .note { top:50% !important; left:6%; will-change:left; }
-    #app.layout-landscape .hit-line { left:auto !important; right:20% !important; top:12% !important; bottom:12% !important; width:3px !important; height:auto !important; }
+    #app.layout-landscape .hit-line { left:auto !important; right:20% !important; top:12% !important; bottom:12% !important; width:3px !important; height:auto !important; } #app.layout-landscape .lane[data-lane="1"] .hit-line { left:20% !important; right:auto !important; }
     #app.layout-landscape .hit-line::before { top:-2px; left:50%; right:auto; transform:translateX(-50%); }
     #app.layout-landscape .hit-line::after { top:auto; bottom:-2px; left:50%; right:auto; transform:translateX(-50%); }
-    #app.layout-landscape .hit-burst { top:50%; left:auto !important; right:20% !important; }
-    #app.layout-landscape .lane[data-lane="0"] .lane-rail,#app.layout-landscape .lane[data-lane="1"] .lane-rail { left:6% !important; }
-    #app.layout-landscape .lane[data-lane="0"] .note,#app.layout-landscape .lane[data-lane="1"] .note { left:6% !important; }
-    #app.layout-landscape .lane[data-lane="0"] .lane-label,#app.layout-landscape .lane[data-lane="1"] .lane-label { left:6% !important; }
-    #app.layout-landscape .lane[data-lane="0"] .hit-burst,#app.layout-landscape .lane[data-lane="1"] .hit-burst { left:auto !important; right:20% !important; }
+    #app.layout-landscape .hit-burst { top:50%; left:auto !important; right:20% !important; } #app.layout-landscape .lane[data-lane="1"] .hit-burst { left:20% !important; right:auto !important; }
+    #app.layout-landscape .lane[data-lane="0"] .lane-rail { left:6% !important; right:20% !important; } #app.layout-landscape .lane[data-lane="1"] .lane-rail { left:20% !important; right:6% !important; }
+    #app.layout-landscape .lane[data-lane="0"] .note { left:6% !important; } #app.layout-landscape .lane[data-lane="1"] .note { left:auto !important; right:6% !important; }
+    #app.layout-landscape .lane[data-lane="0"] .lane-label { left:6% !important; } #app.layout-landscape .lane[data-lane="1"] .lane-label { left:auto !important; right:6% !important; transform:translateX(50%); }
+    #app.layout-landscape .lane[data-lane="0"] .hit-burst { left:auto !important; right:20% !important; } #app.layout-landscape .lane[data-lane="1"] .hit-burst { left:20% !important; right:auto !important; }
     @media (orientation:portrait) { #app.layout-landscape { position:fixed; top:0; left:0; width:100dvh; height:100vw; max-width:none; transform-origin:top left; transform:translateX(100vw) rotate(90deg); } }
     @media (orientation:landscape) { #app.layout-landscape { position:fixed; inset:0; width:100vw; height:100dvh; transform:none; } }
     .hit-burst { top: 80%; left: 50% !important; }
@@ -262,7 +262,7 @@
         <p class="audio-status" id="audioStatus" aria-live="polite"></p>
       </section>
 
-      <p class="day-note">鉦・笛は歌の中で鳴るよ。左右の太鼓でリズムに合わせてね。</p>
+      
       <button class="primary-button" id="startButton" type="button">祭りをはじめる</button>
       <p class="footer-note">氷見をイメージした創作ゲームです。地区ごとの演目・装束を再現したものではありません。</p>
     </section>
@@ -308,7 +308,7 @@
     </div>
 
     <div id="manualModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="manualTitle" hidden>
-      <div class="modal-card manual-card"><h2 id="manualTitle">ゲームマニュアル</h2><p>流れてくる光の玉が太鼓の線に重なる瞬間、同じ側の太鼓を叩きます。</p><ul class="manual-list"><li><strong>左手・右手：</strong>それぞれ対応する画面下の太鼓をタップします。キーボードは A / D または ← / → です。</li><li><strong>タイミング：</strong>玉が光る線に重なるときに叩くと高得点。早すぎ・遅すぎるとミスになります。</li><li><strong>曲・難易度：</strong>始める前に曲と難易度を選べます。難易度が上がるとノーツが増え、判定も厳しくなります。</li><li><strong>画面の向き：</strong>トップ画面で縦画面（上下に流れる）・横画面（左右に流れる）を切り替えられます。</li></ul><div class="modal-buttons"><button class="primary-button" id="closeManualButton" type="button">ゲームにもどる</button></div></div>
+      <div class="modal-card manual-card"><h2 id="manualTitle">ゲームマニュアル</h2><p>流れてくる光の玉が太鼓の線に重なる瞬間、同じ側の太鼓を叩きます。</p><ul class="manual-list"><li><strong>左手・右手：</strong>それぞれ対応する画面下の太鼓をタップします。キーボードは A / D または ← / → です。</li><li><strong>タイミング：</strong>玉が光る線に重なるときに叩くと高得点。早すぎ・遅すぎるとミスになります。</li><li><strong>曲・難易度：</strong>始める前に曲と難易度を選べます。難易度が上がるとノーツが増え、判定も厳しくなります。</li><li><strong>画面の向き：</strong>トップ画面で縦画面（上下に流れる）・横画面（左右に流れる）を切り替えられます。</li><li><strong>演奏：</strong>鉦・笛の音は選んだ歌の中で鳴ります。左手・右手の太鼓をリズムに合わせて叩きます。</li></ul><div class="modal-buttons"><button class="primary-button" id="closeManualButton" type="button">ゲームにもどる</button></div></div>
     </div>
 
     <div id="resultModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden>
@@ -664,7 +664,7 @@
         note.el.style.display = 'grid';
         const progress = Math.max(0, Math.min(1, until / TRAVEL_SECONDS));
         if (selectedLayout === 'landscape') {
-          const x = NOTE_START_PERCENT + (100 - TARGET_PERCENT - NOTE_START_PERCENT) * (1 - progress);
+          const targetX = note.lane === 0 ? (100 - TARGET_PERCENT) : TARGET_PERCENT; const startX = note.lane === 0 ? NOTE_START_PERCENT : (100 - NOTE_START_PERCENT); const x = startX + (targetX - startX) * (1 - progress);
           note.el.style.setProperty('left', x + '%', 'important');
         } else {
           const y = NOTE_START_PERCENT + (100 - TARGET_PERCENT - NOTE_START_PERCENT) * (1 - progress);
