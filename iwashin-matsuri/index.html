@@ -37,6 +37,11 @@
     h1 { margin: 3px 0 4px; font-size: clamp(25px, 7vw, 34px); line-height: 1.12; letter-spacing: .025em; text-shadow: 0 2px 14px rgba(5,14,28,.48); }
     .menu-subtitle { margin: 0; color: #fff2d5; font-size: 14px; font-weight: 600; text-shadow: 0 1px 8px rgba(5,14,28,.65); }
     .sound-toggle, .pause-button { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 1px solid rgba(255,239,198,.68); border-radius: 50%; background: rgba(15,34,61,.74); color: #fff3ce; font-size: 19px; cursor: pointer; }
+    .menu-actions { display:flex; align-items:center; gap:8px; flex:none; }
+    .manual-button { min-height:40px; padding:0 12px; border:1px solid rgba(255,239,198,.68); border-radius:14px; background:rgba(15,34,61,.86); color:#fff3ce; font-size:12px; font-weight:800; cursor:pointer; }
+    .orientation-row { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+    .orientation-choice { min-height:36px; border:1px solid rgba(255,247,231,.38); border-radius:11px; background:rgba(13,30,53,.78); color:#f6ead0; font-size:12px; font-weight:800; cursor:pointer; }
+    .orientation-choice[aria-pressed="true"] { border-color:#ffe5a0; background:linear-gradient(180deg,#ffe6a0,#eeb44e); color:#29283a; }
     .menu-hero { position: relative; flex: 0 0 clamp(112px, 17dvh, 156px); min-height: 112px; max-height: 156px; margin: 4px -4px 2px; }
     .menu-taikodai { position: absolute; right: 4%; top: 4%; height: 98%; max-width: 40%; object-fit: contain; filter: drop-shadow(0 7px 12px rgba(4,12,25,.36)); }
     .menu-shishi { position: absolute; right: 0; bottom: 0; width: 49%; max-height: 75%; object-fit: contain; object-position: bottom right; filter: drop-shadow(0 6px 10px rgba(4,12,25,.4)); }
@@ -135,8 +140,21 @@
     #app > .footer-note { display: none; }
 
         /* Vertical two-hand drum lanes: notes fall toward the strike line. */
-    .rhythm-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr); column-gap: 8px; }
-    .rhythm-heading { grid-column: 1 / -1; margin-bottom: 4px; font-size: clamp(10px, 2.9vw, 13px); }
+    .rhythm-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto repeat(2,minmax(0,1fr)); column-gap: 8px; top:34%; height:46%; min-height:0; max-height:none; padding:9px; }
+    .lane-rail,.note,.lane-label,.hit-burst { transition: left .2s ease; }
+    .lane[data-lane="0"] .lane-rail,.lane[data-lane="0"] .note,.lane[data-lane="0"] .lane-label,.lane[data-lane="0"] .hit-burst { left:70% !important; }
+    .lane[data-lane="1"] .lane-rail,.lane[data-lane="1"] .note,.lane[data-lane="1"] .lane-label,.lane[data-lane="1"] .hit-burst { left:30% !important; }
+    .lane[data-lane="0"] .hit-line { left:52% !important; right:8% !important; width:auto !important; }
+    .lane[data-lane="1"] .hit-line { left:8% !important; right:52% !important; width:auto !important; }
+    .lane[data-lane="0"] .lane-label,.lane[data-lane="1"] .lane-label { width:max-content; transform:translateX(-50%); }
+    .instrument-dock { left:50%; right:auto; width:min(78%,440px); transform:translateX(-50%); }
+    .rhythm-heading { grid-column: 1 / -1; display:flex; justify-content:center; margin:0 0 2px; min-height:12px; font-size:10px; }
+    .manual-list { margin:0 0 20px; padding-left:21px; color:#e6edf6; font-size:13px; line-height:1.65; text-align:left; }
+    .manual-list li { margin:0 0 9px; }
+    .manual-list strong { color:#ffe3a0; }
+    .manual-card { max-height:calc(100dvh - 40px); overflow:auto; }
+    .feedback { display:none; }
+    .key-hint { display:none; }
     .lane { display: block; width: auto; height: auto; min-height: 0; margin: 0; overflow: hidden; border: 1px solid rgba(235,241,249,.2); border-radius: 14px; background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(6,16,33,.18)); }
     .lane:last-child { border-bottom: 1px solid rgba(235,241,249,.2); }
     .lane-label { position: absolute; top: 8px; left: 50%; width: auto; padding: 2px 11px; border: 1px solid rgba(255,239,198,.25); border-radius: 99px; background: rgba(7,20,39,.78); transform: translateX(-50%); font-size: 12px; }
@@ -145,7 +163,24 @@
     .hit-line::before, .hit-line::after { top: 50%; bottom: auto; left: auto; transform: translateY(-50%); }
     .hit-line::before { left: -2px; }
     .hit-line::after { right: -2px; }
-    .note { left: 50% !important; top: 14%; will-change: top; }
+    .note { left: 50% !important; top: 5%; will-change: top,left; }
+    #app.layout-landscape { width:100vw; height:100dvh; max-width:none; }
+    #app.layout-landscape .rhythm-panel { top:30%; height:50%; left:6px; right:6px; padding:7px; }
+    #app.layout-landscape .performance { inset:18% 0 59%; }
+    #app.layout-landscape .lane { border-top:0; border-bottom:0; }
+    #app.layout-landscape .lane-label { top:8px; }
+    #app.layout-landscape .lane-rail { left:6% !important; right:20% !important; top:50%; bottom:auto; width:auto; height:3px; transform:translateY(-50%); }
+    #app.layout-landscape .note { top:50% !important; left:6% !important; will-change:left; }
+    #app.layout-landscape .hit-line { left:auto !important; right:20% !important; top:12% !important; bottom:12% !important; width:3px !important; height:auto !important; }
+    #app.layout-landscape .hit-line::before { top:-2px; left:50%; right:auto; transform:translateX(-50%); }
+    #app.layout-landscape .hit-line::after { top:auto; bottom:-2px; left:50%; right:auto; transform:translateX(-50%); }
+    #app.layout-landscape .hit-burst { top:50%; left:auto !important; right:20% !important; }
+    #app.layout-landscape .lane[data-lane="0"] .lane-rail,#app.layout-landscape .lane[data-lane="1"] .lane-rail { left:6% !important; }
+    #app.layout-landscape .lane[data-lane="0"] .note,#app.layout-landscape .lane[data-lane="1"] .note { left:6% !important; }
+    #app.layout-landscape .lane[data-lane="0"] .lane-label,#app.layout-landscape .lane[data-lane="1"] .lane-label { left:6% !important; }
+    #app.layout-landscape .lane[data-lane="0"] .hit-burst,#app.layout-landscape .lane[data-lane="1"] .hit-burst { left:auto !important; right:20% !important; }
+    @media (orientation:portrait) { #app.layout-landscape { position:fixed; top:0; left:0; width:100dvh; height:100vw; max-width:none; transform-origin:top left; transform:translateX(100vw) rotate(90deg); } }
+    @media (orientation:landscape) { #app.layout-landscape { position:fixed; inset:0; width:100vw; height:100dvh; transform:none; } }
     .hit-burst { top: 80%; left: 50% !important; }
 
 @keyframes burst { 0% { opacity: .95; transform: translate(-50%,-50%) scale(.55) rotate(-10deg); } 100% { opacity: 0; transform: translate(-50%,-50%) scale(1.22) rotate(10deg); } }
@@ -163,7 +198,7 @@
     @media (max-height: 720px) {
       .menu-hero { min-height: 100px; max-height: 146px; }
       .stage-card { height: 54px; }
-      .rhythm-panel { top: 40%; height: 36%; min-height: 196px; }
+      .rhythm-panel { top:34%; height:46%; min-height:0; max-height:none; }
       .performance { inset-block: 17% 60%; }
       .instrument-button { min-height: 66px; }
       .instrument-button img { width: 36px; height: 35px; }
@@ -188,7 +223,7 @@
           <h1>イワシん祭りばやし</h1>
           <p class="menu-subtitle">氷見の一日を、音でつなごう。</p>
         </div>
-        <button class="sound-toggle" id="soundToggle" type="button" aria-label="音をオンにする" aria-pressed="true">♪</button>
+        <div class="menu-actions"><button class="manual-button" id="manualButton" type="button">遊び方</button><button class="sound-toggle" id="soundToggle" type="button" aria-label="音をオンにする" aria-pressed="true">♪</button></div>
       </header>
 
       <div class="menu-hero" aria-hidden="true">
@@ -205,6 +240,14 @@
       <section class="selector-block" aria-label="イワシんの衣装を選ぶ">
         <div class="section-heading"><span>イワシんの衣装</span><small id="costumeName">波のはっぴ</small></div>
         <div class="costume-row" id="costumeList" role="group" aria-label="衣装"></div>
+      </section>
+
+      <section class="selector-block" aria-label="画面の向き">
+        <div class="section-heading"><span>画面の向き</span><small>演奏スタイルを選択</small></div>
+        <div class="orientation-row" id="orientationList" role="group" aria-label="画面の向き">
+          <button class="orientation-choice" type="button" data-layout="portrait" aria-pressed="true">縦画面</button>
+          <button class="orientation-choice" type="button" data-layout="landscape" aria-pressed="false">横画面</button>
+        </div>
       </section>
 
       <section class="selector-block music-selector" aria-label="歌と難易度を選ぶ">
@@ -246,15 +289,14 @@
       </div>
       <div class="call-and-response" id="festivalCall" aria-hidden="true">いやさー！ いやさー！</div>
 
-      <section class="rhythm-panel" aria-label="上から流れる左右の太鼓レーン">
-        <div class="rhythm-heading"><span>光る玉が下の線に来たら、同じ手の太鼓をタップ！</span><span id="measureLabel">第1幕</span></div>
+      <section class="rhythm-panel" aria-label="左右の太鼓リズムレーン">
+        <div class="rhythm-heading"><span id="measureLabel">第1小節</span></div>
         <div class="lane" data-lane="0"><span class="lane-label">左手</span><div class="lane-rail"></div><div class="hit-line"></div><img class="hit-burst" src="fx_taiko.svg" alt=""></div>
         <div class="lane" data-lane="1"><span class="lane-label">右手</span><div class="lane-rail"></div><div class="hit-line"></div><img class="hit-burst" src="fx_taiko.svg" alt=""></div>
         <div class="feedback" id="feedback" aria-live="polite"></div>
       </section>
       <div class="screen-shout" id="screenShout" aria-hidden="true"></div>
 
-      <div class="key-hint">音に合わせて、下の太鼓を左手・右手でタップ</div>
       <div class="instrument-dock" aria-label="左手・右手の太鼓ボタン">
         <button class="instrument-button" data-lane="0" type="button" aria-label="左手で太鼓を叩く（Aキー）"><img src="icon_taiko.svg" alt="太鼓の絵"><span>左手で太鼓</span></button>
         <button class="instrument-button" data-lane="1" type="button" aria-label="右手で太鼓を叩く（Dキー）"><img src="icon_taiko.svg" alt="太鼓の絵"><span>右手で太鼓</span></button>
@@ -263,6 +305,10 @@
 
     <div id="pauseModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
       <div class="modal-card"><h2 id="pauseTitle">ひと休み</h2><p>お囃子を止めて、ひと息つこう。</p><div class="modal-buttons"><button class="primary-button" id="resumeButton" type="button">演奏にもどる</button><button class="secondary-button" id="retryButton" type="button">はじめから</button><button class="secondary-button" id="backToMenuButton" type="button">舞台選びへ</button></div></div>
+    </div>
+
+    <div id="manualModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="manualTitle" hidden>
+      <div class="modal-card manual-card"><h2 id="manualTitle">ゲームマニュアル</h2><p>流れてくる光の玉が太鼓の線に重なる瞬間、同じ側の太鼓を叩きます。</p><ul class="manual-list"><li><strong>左手・右手：</strong>それぞれ対応する画面下の太鼓をタップします。キーボードは A / D または ← / → です。</li><li><strong>タイミング：</strong>玉が光る線に重なるときに叩くと高得点。早すぎ・遅すぎるとミスになります。</li><li><strong>曲・難易度：</strong>始める前に曲と難易度を選べます。難易度が上がるとノーツが増え、判定も厳しくなります。</li><li><strong>画面の向き：</strong>トップ画面で縦画面（上下に流れる）・横画面（左右に流れる）を切り替えられます。</li></ul><div class="modal-buttons"><button class="primary-button" id="closeManualButton" type="button">ゲームにもどる</button></div></div>
     </div>
 
     <div id="resultModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden>
@@ -323,8 +369,9 @@
       normal: { label: 'ふつう', stride: 1, tolerance: .16, offbeat: false, description: '毎拍・左右交互' },
       hard: { label: 'むずかしい', stride: 1, tolerance: .09, offbeat: true, description: '裏拍・連打あり' }
     };
-    const TRAVEL_SECONDS = 1.72;
+    const TRAVEL_SECONDS = 2.25;
     const TARGET_PERCENT = 20;
+    const NOTE_START_PERCENT = 5;
     const $ = (id) => document.getElementById(id);
     const bg = $('sceneBackground');
     const overlay = $('timeOverlay');
@@ -338,6 +385,7 @@
     let selectedCostume = 0;
     let selectedTrackIndex = 0;
     let selectedDifficulty = 'normal';
+    let selectedLayout = 'portrait';
     let currentTime = 0;
     let gameState = 'menu';
     let pauseAt = 0;
@@ -364,6 +412,11 @@
     const trackAudio = new Audio();
     trackAudio.preload = 'none';
     trackAudio.playsInline = true;
+
+    function applyLayout() {
+      $('app').classList.toggle('layout-landscape', selectedLayout === 'landscape');
+      document.querySelectorAll('.orientation-choice').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.layout === selectedLayout)));
+    }
 
     function setBackground(stageIndex, timeIndex = 0) {
       const stage = STAGES[stageIndex];
@@ -443,6 +496,9 @@
           document.querySelectorAll('.difficulty-choice').forEach((choice) => choice.setAttribute('aria-pressed', String(choice === button)));
           $('difficultyDescription').textContent = DIFFICULTIES[selectedDifficulty].description;
         });
+      });
+      document.querySelectorAll('.orientation-choice').forEach((button) => {
+        button.addEventListener('click', () => { selectedLayout = button.dataset.layout; applyLayout(); });
       });
     }
 
@@ -607,9 +663,13 @@
         if (until > TRAVEL_SECONDS) { note.el.style.display = 'none'; return; }
         note.el.style.display = 'grid';
         const progress = Math.max(0, Math.min(1, until / TRAVEL_SECONDS));
-        const y = 14 + (100 - TARGET_PERCENT - 14) * (1 - progress);
-        
-        note.el.style.top = y + '%';
+        if (selectedLayout === 'landscape') {
+          const x = NOTE_START_PERCENT + (100 - TARGET_PERCENT - NOTE_START_PERCENT) * (1 - progress);
+          note.el.style.left = x + '%';
+        } else {
+          const y = NOTE_START_PERCENT + (100 - TARGET_PERCENT - NOTE_START_PERCENT) * (1 - progress);
+          note.el.style.top = y + '%';
+        }
       });
       raf = requestAnimationFrame(tick);
     }
@@ -738,6 +798,8 @@
     trackAudio.addEventListener('ended', () => { if (gameState === 'playing') finishGame(); });
     $('startButton').addEventListener('click', startGame);
     $('soundToggle').addEventListener('click', () => setSound(!soundOn));
+    $('manualButton').addEventListener('click', () => { $('manualModal').hidden = false; });
+    $('closeManualButton').addEventListener('click', () => { $('manualModal').hidden = true; });
     $('pauseButton').addEventListener('click', pauseGame);
     $('resumeButton').addEventListener('click', resumeGame);
     $('retryButton').addEventListener('click', startGame);
@@ -756,6 +818,7 @@
     document.addEventListener('visibilitychange', () => { if (document.hidden && gameState === 'playing') pauseGame(); });
 
     buildSelectors();
+    applyLayout();
     setBackground(selectedStage, 0);
   })();
   </script>
