@@ -140,7 +140,7 @@
     #app > .footer-note { display: none; }
 
         /* Vertical two-hand drum lanes: notes fall toward the strike line. */
-    .rhythm-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto repeat(2,minmax(0,1fr)); column-gap: 8px; top:34%; height:46%; min-height:0; max-height:none; padding:9px; }
+    .rhythm-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto minmax(0,1fr); column-gap: 8px; top:34%; height:46%; min-height:0; max-height:none; padding:9px; }
     .lane-rail,.note,.lane-label,.hit-burst { transition: left .2s ease; }
     .lane[data-lane="0"] .lane-rail,.lane[data-lane="0"] .note,.lane[data-lane="0"] .lane-label,.lane[data-lane="0"] .hit-burst { left:70% !important; }
     .lane[data-lane="1"] .lane-rail,.lane[data-lane="1"] .note,.lane[data-lane="1"] .lane-label,.lane[data-lane="1"] .hit-burst { left:30% !important; }
@@ -614,8 +614,8 @@
       score = 0; combo = 0; perfects = 0; hits = 0; lastBeat = -1; lastCommentIndex = -1;
       $('scoreLabel').textContent = '000000';
       $('comboLabel').textContent = '0';
-      $('accuracyLabel').textContent = '100%';
-      $('energyFill').style.width = '0%';
+      $('accuracyLabel').textContent = '0%';
+      $('energyFill').style.width = '0%'; $('accuracyLabel').textContent = '0%';
       $('festivalCall').classList.remove('show');
       bubble.classList.remove('show');
       $('gameShishi').classList.remove('dance');
@@ -736,7 +736,7 @@
       else { score += 60; showFeedback('GOOD'); }
       $('scoreLabel').textContent = String(score).padStart(6, '0');
       $('comboLabel').textContent = String(combo);
-      $('accuracyLabel').textContent = Math.round((hits / notes.length) * 100) + '%';
+      $('accuracyLabel').textContent = Math.min(100, combo * 2.4) + '%';
       $('energyFill').style.width = Math.min(100, combo * 2.4) + '%';
       burst(lane); playHitSound(); animateDrum();
       if (combo === 5 || (combo > 5 && combo % 10 === 0)) {
@@ -749,7 +749,7 @@
     function registerMiss() {
       combo = 0;
       $('comboLabel').textContent = '0';
-      $('energyFill').style.width = '0%';
+      $('energyFill').style.width = '0%'; $('accuracyLabel').textContent = '0%';
       showFeedback('つぎの音を聴こう');
     }
 
