@@ -170,7 +170,7 @@
     #app.layout-landscape .lane { border-top:0; border-bottom:0; }
     #app.layout-landscape .lane-label { top:8px; }
     #app.layout-landscape .lane-rail { left:6% !important; right:20% !important; top:50%; bottom:auto; width:auto; height:3px; transform:translateY(-50%); }
-    #app.layout-landscape .note { top:50% !important; left:6% !important; will-change:left; }
+    #app.layout-landscape .note { top:50% !important; left:6%; will-change:left; }
     #app.layout-landscape .hit-line { left:auto !important; right:20% !important; top:12% !important; bottom:12% !important; width:3px !important; height:auto !important; }
     #app.layout-landscape .hit-line::before { top:-2px; left:50%; right:auto; transform:translateX(-50%); }
     #app.layout-landscape .hit-line::after { top:auto; bottom:-2px; left:50%; right:auto; transform:translateX(-50%); }
@@ -665,7 +665,7 @@
         const progress = Math.max(0, Math.min(1, until / TRAVEL_SECONDS));
         if (selectedLayout === 'landscape') {
           const x = NOTE_START_PERCENT + (100 - TARGET_PERCENT - NOTE_START_PERCENT) * (1 - progress);
-          note.el.style.left = x + '%';
+          note.el.style.setProperty('left', x + '%', 'important');
         } else {
           const y = NOTE_START_PERCENT + (100 - TARGET_PERCENT - NOTE_START_PERCENT) * (1 - progress);
           note.el.style.top = y + '%';
