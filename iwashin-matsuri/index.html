@@ -749,7 +749,7 @@
     function registerMiss() {
       combo = 0;
       $('comboLabel').textContent = '0';
-      $('energyFill').style.width = `${Math.min(100, (hits / notes.length) * 100)}%`;
+      $('energyFill').style.width = '0%';
       showFeedback('つぎの音を聴こう');
     }
 
