@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#10213c">
-  <meta name="description" content="太鼓・鉦・笛のリズムで、イワシんと氷見の祭りを盛り上げるリズムゲーム。">
+  <meta name="description" content="左右の手で太鼓を叩き、鉦と笛の囃子に合わせて氷見の祭りを盛り上げるリズムゲーム。">
   <title>イワシん祭りばやし</title>
   <style>
     :root {
@@ -85,11 +85,10 @@
     .rhythm-panel { position: absolute; z-index: 4; top: 41%; left: 10px; right: 10px; height: 35%; min-height: 220px; max-height: 316px; padding: 11px 10px 13px; border: 1px solid rgba(255,230,177,.46); border-radius: 22px; background: rgba(7,20,39,.84); box-shadow: 0 12px 30px rgba(3,10,22,.3), inset 0 1px rgba(255,255,255,.08); backdrop-filter: blur(8px); }
     .rhythm-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 4px 8px; color: #fff3d8; font-size: 12px; font-weight: 800; }
     .rhythm-heading span:last-child { color: #d8c69f; font-size: 10px; font-weight: 600; }
-    .lane { position: relative; display: flex; align-items: center; height: calc((100% - 36px) / 3); min-height: 52px; margin: 0 1px; border-top: 1px solid rgba(235,241,249,.15); }
+    .lane { position: relative; display: flex; align-items: center; height: calc((100% - 36px) / 2); min-height: 62px; margin: 0 1px; border-top: 1px solid rgba(235,241,249,.15); }
     .lane:last-child { border-bottom: 1px solid rgba(235,241,249,.15); }
-    .lane-label { z-index: 2; width: 48px; flex: none; color: var(--gold); font-size: 11px; font-weight: 900; text-align: center; }
-    .lane[data-lane="1"] .lane-label { color: #dfc0fa; }
-    .lane[data-lane="2"] .lane-label { color: #a8e9ff; }
+    .lane-label { z-index: 2; width: 52px; flex: none; color: var(--gold); font-size: 12px; font-weight: 900; text-align: center; }
+    .lane[data-lane="1"] .lane-label { color: #ffe3a0; }
     .lane-rail { position: absolute; left: 50px; right: 2px; top: 50%; height: 2px; transform: translateY(-50%); background: rgba(244,236,219,.26); }
     .hit-line { position: absolute; z-index: 2; top: 7%; bottom: 7%; left: 20%; width: 3px; border-radius: 4px; background: #fff2c4; box-shadow: 0 0 11px #ffdb75, 0 0 22px rgba(255,207,95,.54); }
     .hit-line::before, .hit-line::after { content: ""; position: absolute; left: 50%; width: 12px; height: 12px; border-radius: 50%; background: #fff3cd; transform: translateX(-50%); box-shadow: 0 0 10px #ffdc80; }
@@ -105,12 +104,12 @@
     .feedback.show { animation: feedback .55s ease-out; }
     .call-and-response { position: absolute; z-index: 6; top: 27%; left: 50%; transform: translate(-50%,-8px) scale(.88); opacity: 0; padding: 9px 18px; border: 1px solid rgba(255,234,174,.8); border-radius: 99px; background: rgba(14,34,61,.89); color: #ffe4a4; font-size: clamp(15px,4vw,20px); font-weight: 1000; box-shadow: 0 6px 22px rgba(4,12,25,.38); pointer-events: none; white-space: nowrap; }
     .call-and-response.show { animation: shout .9s ease-out; }
-    .instrument-dock { position: absolute; z-index: 8; left: 11px; right: 11px; bottom: max(12px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 10px 9px 9px; border: 1px solid rgba(255,233,184,.37); border-radius: 23px; background: linear-gradient(180deg, rgba(12,30,54,.86), rgba(7,19,39,.96)); box-shadow: 0 12px 28px rgba(3,10,22,.4); }
-    .instrument-button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 78px; padding: 3px 2px 4px; border: 1px solid rgba(255,245,221,.45); border-radius: 18px; background: rgba(255,255,255,.07); cursor: pointer; transition: transform .08s ease, background .12s ease, box-shadow .12s ease; }
-    .instrument-button img { width: 43px; height: 42px; object-fit: contain; pointer-events: none; }
-    .instrument-button span { color: #fff2d0; font-size: 12px; font-weight: 900; pointer-events: none; }
+    .instrument-dock { position: absolute; z-index: 8; left: 11px; right: 11px; bottom: max(12px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 10px; border: 1px solid rgba(255,233,184,.37); border-radius: 23px; background: linear-gradient(180deg, rgba(12,30,54,.86), rgba(7,19,39,.96)); box-shadow: 0 12px 28px rgba(3,10,22,.4); }
+    .instrument-button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 88px; padding: 4px 2px 5px; border: 1px solid rgba(255,245,221,.45); border-radius: 18px; background: rgba(255,255,255,.07); cursor: pointer; transition: transform .08s ease, background .12s ease, box-shadow .12s ease; }
+    .instrument-button img { width: 50px; height: 46px; object-fit: contain; pointer-events: none; }
+    .instrument-button span { color: #fff2d0; font-size: 14px; font-weight: 900; pointer-events: none; }
     .instrument-button:active, .instrument-button.pressed { transform: scale(.94); background: rgba(242,195,103,.23); box-shadow: inset 0 0 0 2px rgba(255,225,156,.58); }
-    .key-hint { position: absolute; z-index: 8; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 94px); left: 0; right: 0; color: rgba(255,246,222,.76); font-size: 10px; text-align: center; text-shadow: 0 1px 3px #08162a; }
+    .key-hint { position: absolute; z-index: 8; bottom: calc(max(12px, env(safe-area-inset-bottom)) + 138px); left: 8px; right: 8px; color: #fff3d8; font-size: clamp(11px, 3vw, 14px); font-weight: 900; text-align: center; text-shadow: 0 1px 4px #08162a, 0 0 10px #08162a; }
     .screen-shout { position: absolute; z-index: 6; inset: 0; pointer-events: none; background: center/42% no-repeat url('fx_confetti.svg'); opacity: 0; }
     .screen-shout.show { animation: confetti .75s ease-out; }
 
@@ -146,7 +145,7 @@
       .performance { inset-block: 17% 60%; }
       .instrument-button { min-height: 66px; }
       .instrument-button img { width: 36px; height: 35px; }
-      .key-hint { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 79px); }
+      .key-hint { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 138px); }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -212,20 +211,18 @@
       </div>
       <div class="call-and-response" id="festivalCall" aria-hidden="true">いやさー！ いやさー！</div>
 
-      <section class="rhythm-panel" aria-label="太鼓・鉦・笛のリズムレーン">
-        <div class="rhythm-heading"><span>音に合わせてタップ</span><span id="measureLabel">第1幕</span></div>
-        <div class="lane" data-lane="0"><span class="lane-label">太鼓</span><div class="lane-rail"></div><div class="hit-line"></div><img class="hit-burst" src="fx_taiko.svg" alt=""></div>
-        <div class="lane" data-lane="1"><span class="lane-label">鉦</span><div class="lane-rail"></div><div class="hit-line"></div><img class="hit-burst" src="fx_kane.svg" alt=""></div>
-        <div class="lane" data-lane="2"><span class="lane-label">笛</span><div class="lane-rail"></div><div class="hit-line"></div><img class="hit-burst" src="fx_flute.svg" alt=""></div>
+      <section class="rhythm-panel" aria-label="左右の手で叩く太鼓のリズムレーン">
+        <div class="rhythm-heading"><span>光る玉に合わせて太鼓を叩こう</span><span id="measureLabel">第1幕</span></div>
+        <div class="lane" data-lane="0"><span class="lane-label">左手</span><div class="lane-rail"></div><div class="hit-line"></div><img class="hit-burst" src="fx_taiko.svg" alt=""></div>
+        <div class="lane" data-lane="1"><span class="lane-label">右手</span><div class="lane-rail"></div><div class="hit-line"></div><img class="hit-burst" src="fx_taiko.svg" alt=""></div>
         <div class="feedback" id="feedback" aria-live="polite"></div>
       </section>
       <div class="screen-shout" id="screenShout" aria-hidden="true"></div>
 
-      <div class="key-hint">キーボード：A / S / D　・　画面のボタンも使えます</div>
-      <div class="instrument-dock" aria-label="演奏ボタン">
-        <button class="instrument-button" data-lane="0" type="button" aria-label="太鼓を叩く（Aキー）"><img src="icon_taiko.svg" alt=""><span>太鼓</span></button>
-        <button class="instrument-button" data-lane="1" type="button" aria-label="鉦を鳴らす（Sキー）"><img src="icon_kane.svg" alt=""><span>鉦</span></button>
-        <button class="instrument-button" data-lane="2" type="button" aria-label="笛を吹く（Dキー）"><img src="icon_fue.svg" alt=""><span>笛</span></button>
+      <div class="key-hint">音に合わせて、下の太鼓を左手・右手でタップ</div>
+      <div class="instrument-dock" aria-label="左手・右手の太鼓ボタン">
+        <button class="instrument-button" data-lane="0" type="button" aria-label="左手で太鼓を叩く（Aキー）"><img src="icon_taiko.svg" alt="太鼓の絵"><span>左手で太鼓</span></button>
+        <button class="instrument-button" data-lane="1" type="button" aria-label="右手で太鼓を叩く（Dキー）"><img src="icon_taiko.svg" alt="太鼓の絵"><span>右手で太鼓</span></button>
       </div>
     </section>
 
@@ -275,8 +272,8 @@
     const TRAVEL_SECONDS = 1.72;
     const TARGET_PERCENT = 20;
     const CHART = [
-      [0],[1],[0],[2],[0,1],[2],[1],[0],
-      [0],[2],[1],[0],[0,2],[1],[2],[0,1]
+      [0],[1],[0],[1],[0,1],[1],[0],[1],
+      [0],[1],[0,1],[1],[0],[1],[0,1],[1]
     ];
     const $ = (id) => document.getElementById(id);
     const bg = $('sceneBackground');
@@ -455,7 +452,7 @@
 
     async function playHitSound(lane) {
       if (!soundOn || !audioContext || !masterGain || !buffers.hitTaiko) return;
-      const key = ['hitTaiko', 'hitKane', 'hitFue'][lane];
+      const key = 'hitTaiko';
       const source = audioContext.createBufferSource();
       source.buffer = buffers[key];
       const gain = audioContext.createGain();
@@ -510,7 +507,7 @@
       if (beat !== lastBeat) {
         lastBeat = beat;
         const patternBeat = beat % LOOP_BEATS;
-        if (CHART[patternBeat].includes(0)) animateDrum();
+        if (CHART[patternBeat].length) animateDrum();
         if (CHART[patternBeat].length > 1) danceShishi();
       }
       notes.forEach((note) => {
@@ -595,7 +592,7 @@
       $('energyFill').style.width = `${Math.min(100, combo * 2.4)}%`;
       burst(lane);
       playHitSound(lane);
-      if (lane === 0) animateDrum();
+      animateDrum();
       if (combo === 5 || (combo > 5 && combo % 10 === 0)) {
         const call = $('festivalCall');
         call.classList.remove('show'); void call.offsetWidth; call.classList.add('show');
@@ -661,7 +658,7 @@
     document.querySelectorAll('.instrument-button').forEach((button) => button.addEventListener('pointerdown', (event) => { event.preventDefault(); hitLane(Number(button.dataset.lane)); }));
     document.addEventListener('keydown', (event) => {
       if (event.repeat || event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
-      const map = { a: 0, s: 1, d: 2, j: 0, k: 1, l: 2 };
+      const map = { a: 0, d: 1, j: 0, l: 1, arrowleft: 0, arrowright: 1 };
       const lane = map[event.key.toLowerCase()];
       if (lane !== undefined) { event.preventDefault(); hitLane(lane); }
       if (event.key === 'Escape' && gameState === 'playing') pauseGame();
