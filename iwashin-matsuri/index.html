@@ -134,7 +134,21 @@
     #menu > .footer-note { position: static; flex: none; margin: 8px 2px 2px; padding: 0 2px 4px; color: rgba(255,246,224,.88); font-size: 10px; line-height: 1.35; }
     #app > .footer-note { display: none; }
 
-    @keyframes burst { 0% { opacity: .95; transform: translate(-50%,-50%) scale(.55) rotate(-10deg); } 100% { opacity: 0; transform: translate(-50%,-50%) scale(1.22) rotate(10deg); } }
+        /* Vertical two-hand drum lanes: notes fall toward the strike line. */
+    .rhythm-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr); column-gap: 8px; }
+    .rhythm-heading { grid-column: 1 / -1; margin-bottom: 4px; font-size: clamp(10px, 2.9vw, 13px); }
+    .lane { display: block; width: auto; height: auto; min-height: 0; margin: 0; overflow: hidden; border: 1px solid rgba(235,241,249,.2); border-radius: 14px; background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(6,16,33,.18)); }
+    .lane:last-child { border-bottom: 1px solid rgba(235,241,249,.2); }
+    .lane-label { position: absolute; top: 8px; left: 50%; width: auto; padding: 2px 11px; border: 1px solid rgba(255,239,198,.25); border-radius: 99px; background: rgba(7,20,39,.78); transform: translateX(-50%); font-size: 12px; }
+    .lane-rail { left: 50%; right: auto; top: 14%; bottom: 20%; width: 3px; height: auto; transform: translateX(-50%); background: linear-gradient(180deg, rgba(244,236,219,.24), rgba(255,220,128,.5)); }
+    .hit-line { top: auto; bottom: 20%; left: 12% !important; right: 12%; width: auto !important; height: 3px; }
+    .hit-line::before, .hit-line::after { top: 50%; bottom: auto; left: auto; transform: translateY(-50%); }
+    .hit-line::before { left: -2px; }
+    .hit-line::after { right: -2px; }
+    .note { left: 50% !important; top: 14%; will-change: top; }
+    .hit-burst { top: 80%; left: 50% !important; }
+
+@keyframes burst { 0% { opacity: .95; transform: translate(-50%,-50%) scale(.55) rotate(-10deg); } 100% { opacity: 0; transform: translate(-50%,-50%) scale(1.22) rotate(10deg); } }
     @keyframes feedback { 0% { opacity: 0; transform: translate(-50%,-8px) scale(.86); } 18% { opacity: 1; transform: translate(-50%,0) scale(1.06); } 72% { opacity: 1; transform: translate(-50%,0) scale(1); } 100% { opacity: 0; transform: translate(-50%,3px) scale(.96); } }
     @keyframes shout { 0% { opacity: 0; transform: translate(-50%,-8px) scale(.88); } 18% { opacity: 1; transform: translate(-50%,0) scale(1.05); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%,5px) scale(.96); } }
     @keyframes confetti { 0% { opacity: 0; transform: scale(.6); } 20% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.12); } }
@@ -232,8 +246,8 @@
       </div>
       <div class="call-and-response" id="festivalCall" aria-hidden="true">いやさー！ いやさー！</div>
 
-      <section class="rhythm-panel" aria-label="左右の手で叩く太鼓のリズムレーン">
-        <div class="rhythm-heading"><span>光る玉に合わせて太鼓を叩こう</span><span id="measureLabel">第1幕</span></div>
+      <section class="rhythm-panel" aria-label="上から流れる左右の太鼓レーン">
+        <div class="rhythm-heading"><span>光る玉が下の線に来たら、同じ手の太鼓をタップ！</span><span id="measureLabel">第1幕</span></div>
         <div class="lane" data-lane="0"><span class="lane-label">左手</span><div class="lane-rail"></div><div class="hit-line"></div><img class="hit-burst" src="fx_taiko.svg" alt=""></div>
         <div class="lane" data-lane="1"><span class="lane-label">右手</span><div class="lane-rail"></div><div class="hit-line"></div><img class="hit-burst" src="fx_taiko.svg" alt=""></div>
         <div class="feedback" id="feedback" aria-live="polite"></div>
@@ -592,9 +606,10 @@
         if (until < -tolerance) { note.state = 'miss'; note.el.remove(); registerMiss(); return; }
         if (until > TRAVEL_SECONDS) { note.el.style.display = 'none'; return; }
         note.el.style.display = 'grid';
-        const x = TARGET_PERCENT + Math.max(0, Math.min(1, until / TRAVEL_SECONDS)) * (100 - TARGET_PERCENT);
-        const laneWidth = note.el.parentElement.clientWidth;
-        note.el.style.left = (50 + (laneWidth - 56) * x / 100) + 'px';
+        const progress = Math.max(0, Math.min(1, until / TRAVEL_SECONDS));
+        const y = 14 + (100 - TARGET_PERCENT - 14) * (1 - progress);
+        
+        note.el.style.top = y + '%';
       });
       raf = requestAnimationFrame(tick);
     }
