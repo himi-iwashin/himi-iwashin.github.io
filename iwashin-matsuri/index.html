@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#10213c">
-  <meta name="description" content="左右の手で太鼓を叩き、鉦と笛の囃子に合わせて氷見の祭りを盛り上げるリズムゲーム。">
+  <meta name="description" content="中村海産の歌を選び、左右の太鼓で氷見の祭りを楽しむリズムゲーム。">
   <title>イワシん祭りばやし</title>
   <style>
     :root {
@@ -43,8 +43,14 @@
     .menu-fish { position: absolute; left: 0; bottom: 0; width: 32%; height: 100%; background-image: url('iwashin_costumes.png'); background-size: 400% 100%; background-position: 0% center; background-repeat: no-repeat; filter: drop-shadow(0 7px 12px rgba(4,12,25,.42)); transition: background-position .22s ease; }
     .selector-block { flex: none; }
     .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 5px 0 8px; color: #fff4d8; font-size: 15px; font-weight: 800; }
-    .section-heading small { color: #e5d8b9; font-size: 11px; font-weight: 500; }
-    .stage-list { display: grid; grid-template-columns: repeat(4, minmax(94px, 1fr)); gap: 7px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding: 2px 1px 7px; }
+    .section-heading small { color: #e5d8b9; font-size: 11px; font-weight: 500; }    .stage-list { display: grid; grid-template-columns: repeat(4, minmax(94px, 1fr)); gap: 7px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding: 2px 1px 7px; }
+    .song-select { width: 100%; min-height: 40px; padding: 7px 34px 7px 11px; border: 1px solid rgba(255,239,198,.5); border-radius: 12px; background: rgba(12,29,52,.9); color: #fff4d8; font: inherit; font-size: 13px; font-weight: 700; }
+    .song-select option, .song-select optgroup { color: #17253a; background: #fff8e9; }
+    .difficulty-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .difficulty-choice { min-height: 36px; padding: 6px 4px; border: 1px solid rgba(255,247,231,.38); border-radius: 11px; background: rgba(13,30,53,.78); color: #f6ead0; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .difficulty-choice[aria-pressed="true"] { border-color: #ffe5a0; background: linear-gradient(180deg,#ffe6a0,#eeb44e); color: #29283a; }
+    .audio-status { min-height: 14px; margin: 4px 2px 0; color: #ffe2a6; font-size: 10px; line-height: 1.3; }
+    #menu { overflow-y: auto; overscroll-behavior-y: contain; }
     .stage-card { position: relative; min-width: 0; height: 68px; overflow: hidden; padding: 0; border: 1px solid rgba(255,247,231,.38); border-radius: 13px; background: #233b5a; text-align: left; cursor: pointer; }
     .stage-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .86; transition: transform .3s ease, opacity .2s ease; }
     .stage-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent, rgba(4,14,28,.82)); }
@@ -63,7 +69,7 @@
     .game-top { position: absolute; z-index: 5; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 7px; min-height: 92px; padding: max(10px, env(safe-area-inset-top)) 12px 9px; background: linear-gradient(180deg, rgba(7,19,39,.9), rgba(8,22,42,.74)); border-bottom: 1px solid rgba(255,236,190,.23); }
     .stage-name { min-width: 88px; flex: 1; }
     .stage-name strong { display: block; font-size: 15px; line-height: 1.2; color: #fff4d6; }
-    .stage-name span { display: block; margin-top: 4px; color: #ddc995; font-size: 11px; font-weight: 700; }
+    .stage-name span { display: block; margin-top: 4px; color: #ddc995; font-size: 11px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .stat { min-width: 68px; text-align: center; }
     .stat small { display: block; margin-bottom: 2px; color: #bdcce0; font-size: 9px; letter-spacing: .09em; }
     .stat strong { display: block; color: #fff8e7; font-variant-numeric: tabular-nums; font-size: 18px; line-height: 1.1; }
@@ -185,7 +191,19 @@
         <div class="costume-row" id="costumeList" role="group" aria-label="衣装"></div>
       </section>
 
-      <p class="day-note">1回の演奏で、朝から夜へ。夜は提灯がいちばん輝くよ。</p>
+      <section class="selector-block music-selector" aria-label="歌と難易度を選ぶ">
+        <div class="section-heading"><label for="songSelect">演奏する歌</label><small>全19曲</small></div>
+        <select class="song-select" id="songSelect" aria-label="演奏する歌"></select>
+        <div class="section-heading difficulty-heading"><span>難易度</span><small id="difficultyDescription">1拍ごと・標準</small></div>
+        <div class="difficulty-row" id="difficultyList" role="group" aria-label="難易度">
+          <button class="difficulty-choice" type="button" data-difficulty="easy" aria-pressed="false">かんたん</button>
+          <button class="difficulty-choice" type="button" data-difficulty="normal" aria-pressed="true">ふつう</button>
+          <button class="difficulty-choice" type="button" data-difficulty="hard" aria-pressed="false">むずかしい</button>
+        </div>
+        <p class="audio-status" id="audioStatus" aria-live="polite"></p>
+      </section>
+
+      <p class="day-note">鉦・笛は歌の中で鳴るよ。左右の太鼓でリズムに合わせてね。</p>
       <button class="primary-button" id="startButton" type="button">祭りをはじめる</button>
     </section>
 
@@ -263,18 +281,34 @@
       '氷見の風にのったね！', 'いまの一打、きれい！', 'みんなの心が弾んだよ！',
       'いいリズムだね！', '提灯まで喜んでるよ！', 'もう一丁、いこう！'
     ];
-    const LOOP_BEATS = 16;
-    const BPM = 144;
-    const BEAT = 60 / BPM;
-    const LOOPS = 4;
-    const LOOP_SECONDS = LOOP_BEATS * BEAT;
-    const DURATION = LOOP_SECONDS * LOOPS;
+    const TRACKS = [
+      { title: 'みりん★の歌', category: '中村海産の歌', id: '1dFgHREGo0jPp0Qlj9CO9k8K6U6gERZty', bpm: 73.75, offset: .763, duration: 125.36 },
+      { title: '工場の明日をもっと面白く HAIFF', category: '中村海産の歌', id: '1Ea3FdUqIiZUiJmzf30qfEX9Sx1_gmkMK', bpm: 172.25, offset: .114, duration: 29.8 },
+      { title: 'The world of Uogashi', category: '中村海産の歌', id: '1fUt2ieVQdbDcZ-yl3AIF0g_NSrN2Mgtp', bpm: 136, offset: .021, duration: 72.08 },
+      { title: 'ひみージョ プレミアムレモン', category: '商品・PRソング', id: '1u1-_yX24PyTuC68iub16e0Rdb3wX-Tvl', bpm: 83.5, offset: .244, duration: 63.72 },
+      { title: 'さんまみりん干しの歌', category: '商品・PRソング', id: '1LSupzNwfv26QnTKZQdots0hft9Q9vejl', bpm: 83.25, offset: .284, duration: 36.56 },
+      { title: 'uogashiの歌', category: '商品・PRソング', id: '1VO0gGaxWEzH_GyPVTRbkFmLy9aX0gB_E', bpm: 123, offset: .175, duration: 41.6 },
+      { title: 'みりん干しジャムの歌', category: '商品・PRソング', id: '1jzeu63yCk_fzO1e5chKtI6JiawNRA5zq', bpm: 70, offset: .198, duration: 29.88 },
+      { title: 'みりん干しジャムの歌3', category: '商品・PRソング', id: '1lDvh3A0W8_td6lUoErLdlJCeIL_5hZfP', bpm: 129, offset: .017, duration: 24.32 },
+      { title: 'みりん干しジャムの歌2', category: '商品・PRソング', id: '1H_dN3iz-nylaMOQ37kTY13zX9Vpyi9-4', bpm: 123, offset: .134, duration: 24.56 },
+      { title: '氷見鰯、言わしたる', category: '商品・PRソング', id: '16IFW-Wd78pqTSV9sfnA8Lg4FY6qdHoIF', bpm: 95.75, offset: .404, duration: 32.24 },
+      { title: 'カラフトししゃもナンバーワン！', category: '商品・PRソング', id: '1OQcJA86bPxkVoVmReV9GIqD9DPXxPg8D', bpm: 103.25, offset: .488, duration: 29.44 },
+      { title: 'ほたてみりん干し', category: '商品・PRソング', id: '1ppPPf2uRdiBxtsV8kbsXR2DFdJ6Y_ALc', bpm: 89, offset: .042, duration: 31 },
+      { title: 'サーモンみりん干しの歌', category: '商品・PRソング', id: '1mf05SqNApZ-V-Lt6Nqj_cw58DVknSWkF', bpm: 99.5, offset: .587, duration: 33.04 },
+      { title: 'MirinboshiJAM', category: 'EDM', id: '1d5AcGNvubr2xxCQiLHdc21Gx3DhnePo2', bpm: 107.75, offset: .049, duration: 40 },
+      { title: 'カラフトししゃもみりん干しEDM', category: 'EDM', id: '1os2HzKE5N2uaIsBKhSfojd1jbYrnLG7z', bpm: 71.75, offset: .528, duration: 36.8 },
+      { title: 'サーモンのみりんぼしEDM', category: 'EDM', id: '1V0wkQdMh9efKY_ya4n8qVq6yZrB8goPY', bpm: 143.5, offset: .087, duration: 31.6 },
+      { title: 'カレイのみりんぼしEDM', category: 'EDM', id: '1TuqLk6P7Q1S8DHH1EJ5QhxMYv6liOTl1', bpm: 143.75, offset: .026, duration: 33 },
+      { title: 'UOGASHI世界EDM', category: 'EDM', id: '1EypOC8QU6q8PYZ6EIYneQdgdCQwCirxZ', bpm: 129.25, offset: .049, duration: 45.96 },
+      { title: 'ひみのまいわしみりんぼしEDM', category: 'EDM', id: '1yAilbZzWmn1BDRPS5Go9ides6fgcPAWH', bpm: 71.75, offset: .155, duration: 43.56 }
+    ];
+    const DIFFICULTIES = {
+      easy: { label: 'かんたん', stride: 2, tolerance: .25, offbeat: false, description: '2拍ごと・判定ひろめ' },
+      normal: { label: 'ふつう', stride: 1, tolerance: .17, offbeat: false, description: '1拍ごと・標準' },
+      hard: { label: 'むずかしい', stride: 1, tolerance: .10, offbeat: true, description: '裏拍あり・判定せまめ' }
+    };
     const TRAVEL_SECONDS = 1.72;
     const TARGET_PERCENT = 20;
-    const CHART = [
-      [0],[1],[0],[1],[0,1],[1],[0],[1],
-      [0],[1],[0,1],[1],[0],[1],[0,1],[1]
-    ];
     const $ = (id) => document.getElementById(id);
     const bg = $('sceneBackground');
     const overlay = $('timeOverlay');
@@ -286,10 +320,14 @@
     const bubble = $('commentBubble');
     let selectedStage = 0;
     let selectedCostume = 0;
+    let selectedTrackIndex = 0;
+    let selectedDifficulty = 'normal';
     let currentTime = 0;
     let gameState = 'menu';
-    let startAt = 0;
     let pauseAt = 0;
+    let pausedTrackTime = 0;
+    let timelineStartAt = 0;
+    let useAudioClock = true;
     let lastBeat = -1;
     let lastCommentIndex = -1;
     let raf = 0;
@@ -306,14 +344,16 @@
     let audioContext = null;
     let masterGain = null;
     let buffers = {};
-    let musicSources = [];
     let audioLoadPromise = null;
+    const trackAudio = new Audio();
+    trackAudio.preload = 'none';
+    trackAudio.playsInline = true;
 
     function setBackground(stageIndex, timeIndex = 0) {
       const stage = STAGES[stageIndex];
       const time = TIMES[timeIndex];
       $('stageTitle').textContent = `第${stageIndex + 1}幕　${stage.name}`;
-      $('timeLabel').textContent = `${time.label} ${time.clock}`;
+      $('timeLabel').textContent = time.label + ' ' + time.clock + '　♪ ' + TRACKS[selectedTrackIndex].title;
       if (stage.direct) {
         bg.src = ASSET + stage.direct[timeIndex];
         overlay.hidden = true;
@@ -360,6 +400,34 @@
         costumeList.append(button);
       });
       setActorCostume();
+      buildMusicSelector();
+    }
+
+    function buildMusicSelector() {
+      const select = $('songSelect');
+      let currentGroup = null;
+      let groupElement = null;
+      TRACKS.forEach((track, index) => {
+        if (track.category !== currentGroup) {
+          currentGroup = track.category;
+          groupElement = document.createElement('optgroup');
+          groupElement.label = currentGroup;
+          select.append(groupElement);
+        }
+        const option = document.createElement('option');
+        option.value = String(index);
+        option.textContent = track.title;
+        groupElement.append(option);
+      });
+      select.value = String(selectedTrackIndex);
+      select.addEventListener('change', () => { selectedTrackIndex = Number(select.value); $('audioStatus').textContent = ''; });
+      document.querySelectorAll('.difficulty-choice').forEach((button) => {
+        button.addEventListener('click', () => {
+          selectedDifficulty = button.dataset.difficulty;
+          document.querySelectorAll('.difficulty-choice').forEach((choice) => choice.setAttribute('aria-pressed', String(choice === button)));
+          $('difficultyDescription').textContent = DIFFICULTIES[selectedDifficulty].description;
+        });
+      });
     }
 
     function setActorCostume() {
@@ -368,16 +436,23 @@
     }
 
     function makeChart() {
+      const track = TRACKS[selectedTrackIndex];
+      const difficulty = DIFFICULTIES[selectedDifficulty];
+      const beatSeconds = 60 / track.bpm;
       const all = [];
-      for (let loop = 0; loop < LOOPS; loop += 1) {
-        CHART.forEach((lanes, beatIndex) => {
-          if (loop === 0 && beatIndex < 4) return; // a one-bar lead-in so the first note can travel in
-          lanes.forEach((lane) => {
-            all.push({ lane, time: loop * LOOP_SECONDS + beatIndex * BEAT, state: 'pending', el: null });
-          });
-        });
+      let sequence = 0;
+      for (let beatIndex = 0; ; beatIndex += 1) {
+        const time = track.offset + beatIndex * beatSeconds;
+        if (time >= track.duration) break;
+        if (beatIndex % difficulty.stride !== 0 || time < TRAVEL_SECONDS) continue;
+        all.push({ lane: sequence % 2, time: time, state: 'pending', el: null });
+        sequence += 1;
+        if (difficulty.offbeat && beatIndex % 2 === 0 && beatSeconds / 2 >= .22 && time + beatSeconds / 2 < track.duration - .12) {
+          all.push({ lane: sequence % 2, time: time + beatSeconds / 2, state: 'pending', el: null });
+          sequence += 1;
+        }
       }
-      return all;
+      return all.filter((note) => note.time < track.duration - .12);
     }
 
     function mountNotes() {
@@ -405,56 +480,42 @@
         if (!AudioCtx) return false;
         audioContext = audioContext || new AudioCtx();
         masterGain = audioContext.createGain();
-        masterGain.gain.value = soundOn ? 0.78 : 0;
+        masterGain.gain.value = soundOn ? .78 : 0;
         masterGain.connect(audioContext.destination);
-        const files = {
-          taiko: 'music_taiko.wav', kane: 'music_kane.wav', fue: 'music_fue.wav',
-          hitTaiko: 'sfx_taiko.wav', hitKane: 'sfx_kane.wav', hitFue: 'sfx_fue.wav'
-        };
-        const decoded = await Promise.all(Object.entries(files).map(async ([key, file]) => {
-          const response = await fetch(ASSET + file);
-          if (!response.ok) throw new Error(`音源の読み込みに失敗: ${file}`);
-          return [key, await audioContext.decodeAudioData(await response.arrayBuffer())];
-        }));
-        buffers = Object.fromEntries(decoded);
+        const response = await fetch(ASSET + 'sfx_taiko.wav');
+        if (!response.ok) throw new Error('太鼓の音を読み込めませんでした');
+        buffers.hitTaiko = await audioContext.decodeAudioData(await response.arrayBuffer());
         return true;
-      })().catch((error) => {
-        console.warn(error);
-        return false;
-      });
+      })().catch((error) => { console.warn(error); return false; });
       return audioLoadPromise;
     }
 
-    async function startMusic() {
-      const ready = await ensureAudio();
-      if (!ready || !soundOn) return;
-      try {
-        await audioContext.resume();
-        const when = audioContext.currentTime + 0.08;
-        musicSources = [];
-        [['taiko', .42], ['kane', .36], ['fue', .36]].forEach(([key, volume]) => {
-          const source = audioContext.createBufferSource();
-          const gain = audioContext.createGain();
-          source.buffer = buffers[key];
-          source.loop = true;
-          gain.gain.value = volume;
-          source.connect(gain).connect(masterGain);
-          source.start(when);
-          musicSources.push(source);
-        });
-      } catch (error) { console.warn('音楽を開始できませんでした', error); }
+    function startMusic() {
+      const track = TRACKS[selectedTrackIndex];
+      trackAudio.pause();
+      trackAudio.src = 'https://drive.google.com/uc?export=download&id=' + track.id;
+      trackAudio.currentTime = 0;
+      trackAudio.volume = .78;
+      trackAudio.muted = !soundOn;
+      trackAudio.load();
+      return trackAudio.play();
     }
 
     function stopMusic() {
-      musicSources.forEach((source) => { try { source.stop(); } catch (_) {} });
-      musicSources = [];
+      trackAudio.pause();
+      try { trackAudio.currentTime = 0; } catch (_) {}
     }
 
-    async function playHitSound(lane) {
+    function getSongTime() {
+      if (useAudioClock) return trackAudio.currentTime || 0;
+      if (gameState === 'paused') return pausedTrackTime;
+      return Math.max(0, (performance.now() - timelineStartAt) / 1000);
+    }
+
+    async function playHitSound() {
       if (!soundOn || !audioContext || !masterGain || !buffers.hitTaiko) return;
-      const key = 'hitTaiko';
       const source = audioContext.createBufferSource();
-      source.buffer = buffers[key];
+      source.buffer = buffers.hitTaiko;
       const gain = audioContext.createGain();
       gain.gain.value = .82;
       source.connect(gain).connect(masterGain);
@@ -466,13 +527,13 @@
       $('soundToggle').setAttribute('aria-pressed', String(soundOn));
       $('soundToggle').textContent = soundOn ? '♪' : '♪̸';
       $('soundToggle').setAttribute('aria-label', soundOn ? '音をオフにする' : '音をオンにする');
+      trackAudio.muted = !soundOn;
       if (masterGain && audioContext) masterGain.gain.setTargetAtTime(soundOn ? .78 : 0, audioContext.currentTime, .04);
-      if (!soundOn) stopMusic();
-      else if (gameState === 'playing') startMusic();
     }
 
     async function startGame() {
       cancelAnimationFrame(raf);
+      stopMusic();
       $('pauseModal').hidden = true;
       $('resultModal').hidden = true;
       menu.hidden = true;
@@ -486,39 +547,52 @@
       $('festivalCall').classList.remove('show');
       bubble.classList.remove('show');
       $('gameShishi').classList.remove('dance');
+      $('audioStatus').textContent = '';
+      currentTime = 0;
       setActorCostume();
       mountNotes();
       setBackground(selectedStage, 0);
-      await ensureAudio();
-      if (audioContext) await audioContext.resume().catch(() => {});
-      startAt = performance.now() + 100;
-      startMusic();
+      useAudioClock = true;
+      const musicPromise = startMusic();
+      const hitSoundPromise = ensureAudio();
+      if (audioContext && soundOn) audioContext.resume().catch(() => {});
+      try { await musicPromise; }
+      catch (error) {
+        console.warn('選んだ歌を再生できませんでした', error);
+        stopMusic(); gameState = 'menu'; game.hidden = true; menu.hidden = false;
+        $('audioStatus').textContent = '歌を再生できませんでした。通信を確認して、もう一度お試しください。';
+        return;
+      }
+      timelineStartAt = performance.now() - trackAudio.currentTime * 1000;
+      hitSoundPromise.then(() => { if (audioContext && soundOn) audioContext.resume().catch(() => {}); });
       raf = requestAnimationFrame(tick);
     }
 
-    function tick(now) {
+    function tick() {
       if (gameState !== 'playing') return;
-      const elapsed = Math.max(0, (now - startAt) / 1000);
-      if (elapsed >= DURATION) { finishGame(); return; }
-      const timeIndex = Math.min(3, Math.floor(elapsed / (DURATION / 4)));
+      const track = TRACKS[selectedTrackIndex];
+      const elapsed = getSongTime();
+      const duration = Number.isFinite(trackAudio.duration) ? trackAudio.duration : track.duration;
+      if (trackAudio.ended || elapsed >= duration - .05) { finishGame(); return; }
+      const timeIndex = Math.min(3, Math.floor(elapsed / (duration / 4)));
       if (timeIndex !== currentTime) { currentTime = timeIndex; setBackground(selectedStage, timeIndex); }
-      $('measureLabel').textContent = `第${Math.min(4, Math.floor(elapsed / LOOP_SECONDS) + 1)}幕`;
-      const beat = Math.floor(elapsed / BEAT);
-      if (beat !== lastBeat) {
-        lastBeat = beat;
-        const patternBeat = beat % LOOP_BEATS;
-        if (CHART[patternBeat].length) animateDrum();
-        if (CHART[patternBeat].length > 1) danceShishi();
+      const beatSeconds = 60 / track.bpm;
+      const beat = Math.floor((elapsed - track.offset) / beatSeconds);
+      $('measureLabel').textContent = '第' + Math.max(1, Math.floor(Math.max(0, beat) / 4) + 1) + '小節';
+      if (beat !== lastBeat && beat >= 0) {
+        lastBeat = beat; animateDrum();
+        if (beat % 8 === 7) danceShishi();
       }
+      const tolerance = DIFFICULTIES[selectedDifficulty].tolerance;
       notes.forEach((note) => {
         if (note.state !== 'pending') return;
         const until = note.time - elapsed;
-        if (until < -0.19) { note.state = 'miss'; note.el.remove(); registerMiss(); return; }
+        if (until < -tolerance) { note.state = 'miss'; note.el.remove(); registerMiss(); return; }
         if (until > TRAVEL_SECONDS) { note.el.style.display = 'none'; return; }
         note.el.style.display = 'grid';
         const x = TARGET_PERCENT + Math.max(0, Math.min(1, until / TRAVEL_SECONDS)) * (100 - TARGET_PERCENT);
         const laneWidth = note.el.parentElement.clientWidth;
-        note.el.style.left = `${50 + (laneWidth - 56) * x / 100}px`;
+        note.el.style.left = (50 + (laneWidth - 56) * x / 100) + 'px';
       });
       raf = requestAnimationFrame(tick);
     }
@@ -568,34 +642,28 @@
 
     function hitLane(lane) {
       if (gameState !== 'playing') return;
-      const elapsed = Math.max(0, (performance.now() - startAt) / 1000);
+      const elapsed = getSongTime();
+      const tolerance = DIFFICULTIES[selectedDifficulty].tolerance;
       const candidate = notes.filter((note) => note.state === 'pending' && note.lane === lane)
-        .map((note) => ({ note, diff: Math.abs(note.time - elapsed) }))
-        .filter((item) => item.diff <= .17)
+        .map((note) => ({ note: note, diff: Math.abs(note.time - elapsed) }))
+        .filter((item) => item.diff <= tolerance)
         .sort((a, b) => a.diff - b.diff)[0];
-      const button = document.querySelector(`.instrument-button[data-lane="${lane}"]`);
-      button.classList.add('pressed');
-      setTimeout(() => button.classList.remove('pressed'), 100);
+      const button = document.querySelector('.instrument-button[data-lane="' + lane + '"]');
+      button.classList.add('pressed'); setTimeout(() => button.classList.remove('pressed'), 100);
       if (!candidate) { showFeedback('もう一度、音を聴いてね'); return; }
-      const { note, diff } = candidate;
-      note.state = 'hit';
-      note.el.classList.add('hit');
-      setTimeout(() => note.el.remove(), 180);
-      hits += 1;
-      combo += 1;
+      const note = candidate.note; const diff = candidate.diff;
+      note.state = 'hit'; note.el.classList.add('hit'); setTimeout(() => note.el.remove(), 180);
+      hits += 1; combo += 1;
       const perfect = diff <= .055;
       if (perfect) { perfects += 1; score += 100; showFeedback('PERFECT'); showComment(); }
       else { score += 60; showFeedback('GOOD'); }
       $('scoreLabel').textContent = String(score).padStart(6, '0');
       $('comboLabel').textContent = String(combo);
-      $('accuracyLabel').textContent = `${Math.round((hits / notes.length) * 100)}%`;
-      $('energyFill').style.width = `${Math.min(100, combo * 2.4)}%`;
-      burst(lane);
-      playHitSound(lane);
-      animateDrum();
+      $('accuracyLabel').textContent = Math.round((hits / notes.length) * 100) + '%';
+      $('energyFill').style.width = Math.min(100, combo * 2.4) + '%';
+      burst(lane); playHitSound(); animateDrum();
       if (combo === 5 || (combo > 5 && combo % 10 === 0)) {
-        const call = $('festivalCall');
-        call.classList.remove('show'); void call.offsetWidth; call.classList.add('show');
+        const call = $('festivalCall'); call.classList.remove('show'); void call.offsetWidth; call.classList.add('show');
         if (combo >= 10) { const confetti = $('screenShout'); confetti.classList.remove('show'); void confetti.offsetWidth; confetti.classList.add('show'); }
         danceShishi();
       }
@@ -615,7 +683,7 @@
       const accuracy = Math.round((hits / notes.length) * 100);
       const cleared = accuracy >= 62;
       $('resultTitle').textContent = cleared ? '演奏おつかれさま！' : 'あと少し！';
-      $('resultMessage').textContent = cleared ? '氷見の町に、お祭りの音が響いたよ。' : 'リズムを聴いて、もう一度合わせてみよう。';
+      $('resultMessage').textContent = TRACKS[selectedTrackIndex].title + (cleared ? 'を最後まで演奏できたよ！' : '、リズムを聴いてもう一度合わせてみよう。');
       $('resultScore').textContent = score.toLocaleString('ja-JP');
       $('perfectCount').textContent = String(perfects);
       $('resultAccuracy').textContent = `${accuracy}%`;
@@ -625,15 +693,19 @@
 
     async function pauseGame() {
       if (gameState !== 'playing') return;
-      gameState = 'paused'; pauseAt = performance.now();
+      pausedTrackTime = getSongTime(); gameState = 'paused'; pauseAt = performance.now();
+      trackAudio.pause();
       if (audioContext && audioContext.state === 'running') await audioContext.suspend().catch(() => {});
       $('pauseModal').hidden = false;
     }
 
     async function resumeGame() {
       if (gameState !== 'paused') return;
-      startAt += performance.now() - pauseAt;
       $('pauseModal').hidden = true;
+      if (useAudioClock) {
+        try { await trackAudio.play(); }
+        catch (error) { console.warn('歌の再生を再開できませんでした', error); useAudioClock = false; timelineStartAt = performance.now() - pausedTrackTime * 1000; }
+      } else { timelineStartAt += performance.now() - pauseAt; }
       gameState = 'playing';
       if (audioContext && soundOn) await audioContext.resume().catch(() => {});
       raf = requestAnimationFrame(tick);
@@ -646,6 +718,7 @@
       setBackground(selectedStage, 0);
     }
 
+    trackAudio.addEventListener('ended', () => { if (gameState === 'playing') finishGame(); });
     $('startButton').addEventListener('click', startGame);
     $('soundToggle').addEventListener('click', () => setSound(!soundOn));
     $('pauseButton').addEventListener('click', pauseGame);
