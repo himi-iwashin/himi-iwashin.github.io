@@ -142,12 +142,12 @@
         /* Vertical two-hand drum lanes: notes fall toward the strike line. */
     .rhythm-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto minmax(0,1fr); column-gap: 8px; top:34%; height:46%; min-height:0; max-height:none; padding:9px; }
     .lane-rail,.note,.lane-label,.hit-burst { transition: left .2s ease; }
-    .lane[data-lane="0"] .lane-rail,.lane[data-lane="0"] .note,.lane[data-lane="0"] .lane-label,.lane[data-lane="0"] .hit-burst { left:70% !important; }
-    .lane[data-lane="1"] .lane-rail,.lane[data-lane="1"] .note,.lane[data-lane="1"] .lane-label,.lane[data-lane="1"] .hit-burst { left:30% !important; }
-    .lane[data-lane="0"] .hit-line { left:52% !important; right:8% !important; width:auto !important; }
-    .lane[data-lane="1"] .hit-line { left:8% !important; right:52% !important; width:auto !important; }
+    .lane[data-lane="0"] .lane-rail,.lane[data-lane="0"] .note,.lane[data-lane="0"] .lane-label,.lane[data-lane="0"] .hit-burst { left:80% !important; }
+    .lane[data-lane="1"] .lane-rail,.lane[data-lane="1"] .note,.lane[data-lane="1"] .lane-label,.lane[data-lane="1"] .hit-burst { left:20% !important; }
+    .lane[data-lane="0"] .hit-line { left:68% !important; right:8% !important; width:auto !important; }
+    .lane[data-lane="1"] .hit-line { left:8% !important; right:68% !important; width:auto !important; }
     .lane[data-lane="0"] .lane-label,.lane[data-lane="1"] .lane-label { width:max-content; transform:translateX(-50%); }
-    .instrument-dock { left:50%; right:auto; width:min(78%,440px); transform:translateX(-50%); }
+    .instrument-dock { left:50%; right:auto; width:min(64%,440px); transform:translateX(-50%); }
     .rhythm-heading { grid-column: 1 / -1; display:flex; justify-content:center; margin:0 0 2px; min-height:12px; font-size:10px; }
     .manual-list { margin:0 0 20px; padding-left:21px; color:#e6edf6; font-size:13px; line-height:1.65; text-align:left; }
     .manual-list li { margin:0 0 9px; }
