@@ -83,11 +83,11 @@
     .energy { position: absolute; z-index: 4; top: 96px; left: 16px; right: 16px; display: flex; align-items: center; gap: 8px; color: #fff4dc; font-size: 11px; font-weight: 800; text-shadow: 0 1px 3px #0a1930; }
     .energy-track { height: 8px; flex: 1; overflow: hidden; border: 1px solid rgba(255,240,198,.72); border-radius: 99px; background: rgba(8,22,42,.57); }
     .energy-fill { width: 0%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #db7658, #ffd777); transition: width .2s ease; }
-    .performance { position: absolute; z-index: 2; inset: 18% 0 57%; pointer-events: none; }
+    .performance { position: absolute; z-index: 3; inset: 18% 0 59%; pointer-events: none; }
     #gameTaikodai { position: absolute; right: 5%; top: 2%; height: 92%; max-width: 34%; object-fit: contain; filter: drop-shadow(0 5px 8px rgba(4,12,25,.42)); }
-    #gameShishi { position: absolute; right: 0; bottom: -3%; width: 45%; max-height: 66%; object-fit: contain; object-position: bottom right; filter: drop-shadow(0 4px 8px rgba(4,12,25,.52)); transform-origin: 78% 80%; }
+    #gameShishi { position: absolute; right: 0; bottom: 0; width: 49%; max-height: 96%; object-fit: contain; object-position: bottom right; filter: drop-shadow(0 4px 8px rgba(4,12,25,.52)); transform-origin: 78% 80%; }
     #gameShishi.dance { animation: shishi-dance .42s ease-in-out; }
-    .actor-wrap { position: absolute; z-index: 3; left: 1%; bottom: -5%; width: 35%; height: 93%; pointer-events: none; }
+    .actor-wrap { position: absolute; z-index: 3; left: .5%; bottom: 0; width: 40%; height: 100%; pointer-events: none; }
     #gameActor { position: absolute; inset: 0; background-size: 300% 100%; background-repeat: no-repeat; background-position: 0% center; filter: drop-shadow(0 6px 8px rgba(4,12,25,.48)); }
     .bubble-wrap { position: absolute; z-index: 5; left: 0%; top: -4%; width: 120%; height: 34%; opacity: 0; transform: translateY(8px) scale(.94); pointer-events: none; transition: opacity .15s ease, transform .15s ease; }
     .bubble-wrap.show { opacity: 1; transform: translateY(0) scale(1); }
@@ -109,6 +109,8 @@
     .note[data-lane="1"] { color: #e4c4ff; background: radial-gradient(circle at 35% 30%, #fff0ff, #9162b7 75%); }
     .note[data-lane="2"] { color: #b6efff; background: radial-gradient(circle at 35% 30%, #f3ffff, #3a9bc2 75%); }
     .note.hit { opacity: 0; transition: opacity .15s ease; }
+    .note.duet { border-radius: 8px; box-shadow: 0 0 17px #ffe58d; }
+    .note.duet::after { content: "両"; color: #25324a; font-size: 9px; font-weight: 1000; text-shadow: none; }
     .hit-burst { position: absolute; z-index: 5; top: 50%; left: 20%; width: 72px; height: 72px; transform: translate(-50%,-50%) scale(.55); opacity: 0; pointer-events: none; }
     .hit-burst.show { animation: burst .34s ease-out; }
     .feedback { position: absolute; z-index: 7; left: 52%; top: 6px; transform: translate(-50%,-8px) scale(.9); opacity: 0; color: #fff3c2; font-size: 14px; font-weight: 1000; letter-spacing: .1em; text-shadow: 0 2px 8px #09172c, 0 0 14px #f4b74f; pointer-events: none; }
@@ -140,7 +142,7 @@
     #app > .footer-note { display: none; }
 
         /* Vertical two-hand drum lanes: notes fall toward the strike line. */
-    .rhythm-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto minmax(0,1fr); column-gap: 8px; top:34%; height:46%; min-height:0; max-height:none; padding:9px; }
+    .rhythm-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto minmax(0,1fr); column-gap: 8px; top:42%; height:39%; min-height:0; max-height:none; padding:9px; }
     .lane-rail,.note,.lane-label,.hit-burst { transition: left .2s ease; }
     .lane[data-lane="0"] .lane-rail,.lane[data-lane="0"] .note,.lane[data-lane="0"] .lane-label,.lane[data-lane="0"] .hit-burst { left:80% !important; }
     .lane[data-lane="1"] .lane-rail,.lane[data-lane="1"] .note,.lane[data-lane="1"] .lane-label,.lane[data-lane="1"] .hit-burst { left:20% !important; }
@@ -165,8 +167,8 @@
     .hit-line::after { right: -2px; }
     .note { left: 50% !important; top: 5%; will-change: top,left; }
     #app.layout-landscape { width:100vw; height:100dvh; max-width:none; }
-    #app.layout-landscape .rhythm-panel { top:30%; height:50%; left:6px; right:6px; padding:7px; }
-    #app.layout-landscape .performance { inset:18% 0 59%; }
+    #app.layout-landscape .rhythm-panel { top:38%; height:43%; left:6px; right:6px; padding:7px; }
+    #app.layout-landscape .performance { inset:15% 0 62%; }
     #app.layout-landscape .lane { border-top:0; border-bottom:0; }
     #app.layout-landscape .lane-label { top:8px; }
     #app.layout-landscape .lane-rail { left:6% !important; right:20% !important; top:50%; bottom:auto; width:auto; height:3px; transform:translateY(-50%); }
@@ -198,7 +200,7 @@
     @media (max-height: 720px) {
       .menu-hero { min-height: 100px; max-height: 146px; }
       .stage-card { height: 54px; }
-      .rhythm-panel { top:34%; height:46%; min-height:0; max-height:none; }
+      .rhythm-panel { top:42%; height:39%; min-height:0; max-height:none; }
       .performance { inset-block: 17% 60%; }
       .instrument-button { min-height: 66px; }
       .instrument-button img { width: 36px; height: 35px; }
@@ -308,7 +310,7 @@
     </div>
 
     <div id="manualModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="manualTitle" hidden>
-      <div class="modal-card manual-card"><h2 id="manualTitle">ゲームマニュアル</h2><p>流れてくる光の玉が太鼓の線に重なる瞬間、同じ側の太鼓を叩きます。</p><ul class="manual-list"><li><strong>左手・右手：</strong>それぞれ対応する画面下の太鼓をタップします。キーボードは A / D または ← / → です。</li><li><strong>タイミング：</strong>玉が光る線に重なるときに叩くと高得点。早すぎ・遅すぎるとミスになります。</li><li><strong>曲・難易度：</strong>始める前に曲と難易度を選べます。難易度が上がるとノーツが増え、判定も厳しくなります。</li><li><strong>画面の向き：</strong>トップ画面で縦画面（上下に流れる）・横画面（左右に流れる）を切り替えられます。</li><li><strong>演奏：</strong>鉦・笛の音は選んだ歌の中で鳴ります。左手・右手の太鼓をリズムに合わせて叩きます。</li></ul><div class="modal-buttons"><button class="primary-button" id="closeManualButton" type="button">ゲームにもどる</button></div></div>
+      <div class="modal-card manual-card"><h2 id="manualTitle">ゲームマニュアル</h2><p>流れてくる光の玉が太鼓の線に重なる瞬間、同じ側の太鼓を叩きます。</p><ul class="manual-list"><li><strong>左手・右手：</strong>それぞれ対応する画面下の太鼓をタップします。キーボードは A / D または ← / → です。</li><li><strong>タイミング：</strong>玉が光る線に重なるときに叩くと高得点。早すぎ・遅すぎるとミスになります。</li><li><strong>祭りの拍子：</strong>休符、裏拍、同じ手の連打も流れてきます。「両」と書いた玉は左右の太鼓を同時に叩きます。</li><li><strong>曲・難易度：</strong>始める前に曲と難易度を選べます。難易度が上がるとノーツが増え、判定も厳しくなります。</li><li><strong>画面の向き：</strong>トップ画面で縦画面（上下に流れる）・横画面（左右に流れる）を切り替えられます。</li><li><strong>演奏：</strong>鉦・笛の音は選んだ歌の中で鳴ります。左手・右手の太鼓をリズムに合わせて叩きます。</li></ul><div class="modal-buttons"><button class="primary-button" id="closeManualButton" type="button">ゲームにもどる</button></div></div>
     </div>
 
     <div id="resultModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden>
@@ -365,9 +367,9 @@
       { title: 'ひみのまいわしみりんぼしEDM', category: 'EDM', src: 'song-19.mp3', bpm: 71, offset: .429, duration: 43.56 }
     ];
     const DIFFICULTIES = {
-      easy: { label: 'かんたん', stride: 2, tolerance: .25, offbeat: false, description: '2拍ごと・ゆったり' },
-      normal: { label: 'ふつう', stride: 1, tolerance: .16, offbeat: false, description: '毎拍・左右交互' },
-      hard: { label: 'むずかしい', stride: 1, tolerance: .09, offbeat: true, description: '裏拍・連打あり' }
+      easy: { label: 'かんたん', tolerance: .25, description: 'ゆったり・休符あり' },
+      normal: { label: 'ふつう', tolerance: .16, description: '左右変化・裏拍・両手打ち' },
+      hard: { label: 'むずかしい', tolerance: .09, description: '細かい裏拍・連打・両手打ち' }
     };
     const TRAVEL_SECONDS = 2.25;
     const TARGET_PERCENT = 20;
@@ -509,22 +511,48 @@
 
     function makeChart() {
       const track = TRACKS[selectedTrackIndex];
-      const difficulty = DIFFICULTIES[selectedDifficulty];
       const beatSeconds = 60 / track.bpm;
+      // Each four-beat phrase has its own call-and-response rhythm: rests, offbeats,
+      // repeated hands and occasional two-hand hits replace the old strict alternation.
+      const patterns = {
+        easy: [
+          [[0,0],[2,1]], [[0,1],[1.5,1],[3,0]],
+          [[0,0],[2.5,0]], [[0,1],[2,0],[3,1]]
+        ],
+        normal: [
+          [[0,0],[1,1],[2,0],[3,1]],
+          [[0,1],[1,0],[1.5,1],[3,0]],
+          [[0,0],[1.5,1],[2,0],[2.5,0],[3,1]],
+          [[0,1],[1,0],[2,1],[2.5,0],[3,2]],
+          [[0,0],[.5,1],[2,1],[3,0]],
+          [[0,1],[1,1],[2,0],[3,1]],
+          [[0,0],[1,1],[2,0],[2.5,1],[3,0]],
+          [[0,1],[1.5,0],[2,0],[3,1]]
+        ],
+        hard: [
+          [[0,0],[.5,1],[1,0],[2,1],[2.5,0],[3,1],[3.5,0]],
+          [[0,1],[.5,0],[1.5,1],[2,0],[2.5,1],[3.5,0]],
+          [[0,0],[1,1],[1.5,0],[2,0],[3,1],[3.5,0]],
+          [[0,1],[.5,0],[1,1],[2,0],[2.5,2],[3.5,1]],
+          [[0,0],[.5,1],[1.5,1],[2,0],[2.5,1],[3,0],[3.5,1]],
+          [[0,1],[1,0],[1.5,1],[2.5,0],[3,1],[3.5,2]],
+          [[0,0],[1,1],[2,1],[2.5,0],[3,0],[3.5,1]],
+          [[0,1],[.5,0],[1,1],[1.5,0],[2,1],[3,0],[3.5,1]]
+        ]
+      }[selectedDifficulty];
       const all = [];
-      let sequence = 0;
-      for (let beatIndex = 0; ; beatIndex += 1) {
-        const time = track.offset + beatIndex * beatSeconds;
-        if (time >= track.duration) break;
-        if (beatIndex % difficulty.stride !== 0 || time < TRAVEL_SECONDS) continue;
-        all.push({ lane: sequence % 2, time: time, state: 'pending', el: null });
-        sequence += 1;
-        if (difficulty.offbeat && (beatIndex % 4 === 1 || beatIndex % 4 === 3) && beatSeconds / 2 >= .15 && time + beatSeconds / 2 < track.duration - .12) {
-          all.push({ lane: sequence % 2, time: time + beatSeconds / 2, state: 'pending', el: null });
-          sequence += 1;
-        }
+      const patternOffset = Math.floor(Math.random() * patterns.length);
+      const barCount = Math.ceil(track.duration / (beatSeconds * 4));
+      for (let bar = 0; bar < barCount; bar += 1) {
+        const pattern = patterns[(bar + patternOffset) % patterns.length];
+        pattern.forEach(([beatOffset, hand]) => {
+          const time = track.offset + (bar * 4 + beatOffset) * beatSeconds;
+          if (time < TRAVEL_SECONDS || time >= track.duration - .12) return;
+          const lanes = hand === 2 ? [0, 1] : [hand];
+          lanes.forEach((lane) => all.push({ lane, time, duet: hand === 2, state: 'pending', el: null }));
+        });
       }
-      return all.filter((note) => note.time < track.duration - .12);
+      return all.sort((a, b) => a.time - b.time || a.lane - b.lane);
     }
 
     function mountNotes() {
@@ -534,6 +562,7 @@
         const node = document.createElement('div');
         node.className = 'note';
         node.dataset.lane = String(note.lane);
+        if (note.duet) node.classList.add('duet');
         node.setAttribute('aria-hidden', 'true');
         document.querySelector(`.lane[data-lane="${note.lane}"]`).append(node);
         note.el = node;
@@ -717,6 +746,14 @@
       image.classList.add('show');
     }
 
+    function showFestivalCall(message) {
+      const call = $('festivalCall');
+      call.textContent = message;
+      call.classList.remove('show');
+      void call.offsetWidth;
+      call.classList.add('show');
+    }
+
     function hitLane(lane) {
       if (gameState !== 'playing') return;
       const elapsed = getSongTime();
@@ -740,10 +777,11 @@
       $('energyFill').style.width = Math.min(100, combo * 2.4) + '%';
       burst(lane); playHitSound(); animateDrum();
       if (combo === 5 || (combo > 5 && combo % 10 === 0)) {
-        const call = $('festivalCall'); call.classList.remove('show'); void call.offsetWidth; call.classList.add('show');
+        showFestivalCall('いやさー！ いやさー！');
         if (combo >= 10) { const confetti = $('screenShout'); confetti.classList.remove('show'); void confetti.offsetWidth; confetti.classList.add('show'); }
         danceShishi();
       }
+      if (note.duet && !notes.some((other) => other.duet && other.time === note.time && other.state === 'pending')) showFestivalCall('両手でドン！');
     }
 
     function registerMiss() {
