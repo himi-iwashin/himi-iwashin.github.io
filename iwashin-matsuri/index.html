@@ -33,17 +33,17 @@
 
     /* Title and stage selection */
     #menu { display: flex; flex-direction: column; padding: max(16px, env(safe-area-inset-top)) 18px max(12px, env(safe-area-inset-bottom)); }
-    .menu-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .menu-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex: none; }
     h1 { margin: 3px 0 4px; font-size: clamp(25px, 7vw, 34px); line-height: 1.12; letter-spacing: .025em; text-shadow: 0 2px 14px rgba(5,14,28,.48); }
     .menu-subtitle { margin: 0; color: #fff2d5; font-size: 14px; font-weight: 600; text-shadow: 0 1px 8px rgba(5,14,28,.65); }
     .sound-toggle, .pause-button { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 1px solid rgba(255,239,198,.68); border-radius: 50%; background: rgba(15,34,61,.74); color: #fff3ce; font-size: 19px; cursor: pointer; }
-    .menu-hero { position: relative; flex: 1 1 22%; min-height: 132px; max-height: 205px; margin: 4px -4px 2px; }
+    .menu-hero { position: relative; flex: 0 0 clamp(112px, 17dvh, 156px); min-height: 112px; max-height: 156px; margin: 4px -4px 2px; }
     .menu-taikodai { position: absolute; right: 4%; top: 4%; height: 98%; max-width: 40%; object-fit: contain; filter: drop-shadow(0 7px 12px rgba(4,12,25,.36)); }
     .menu-shishi { position: absolute; right: 0; bottom: 0; width: 49%; max-height: 75%; object-fit: contain; object-position: bottom right; filter: drop-shadow(0 6px 10px rgba(4,12,25,.4)); }
     .menu-fish { position: absolute; left: 0; bottom: 0; width: 32%; height: 100%; background-image: url('iwashin_costumes.png'); background-size: 400% 100%; background-position: 0% center; background-repeat: no-repeat; filter: drop-shadow(0 7px 12px rgba(4,12,25,.42)); transition: background-position .22s ease; }
     .selector-block { flex: none; }
     .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 5px 0 8px; color: #fff4d8; font-size: 15px; font-weight: 800; }
-    .section-heading small { color: #e5d8b9; font-size: 11px; font-weight: 500; }    .stage-list { display: grid; grid-template-columns: repeat(4, minmax(94px, 1fr)); gap: 7px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding: 2px 1px 7px; }
+    .section-heading small { color: #e5d8b9; font-size: 11px; font-weight: 500; }    .stage-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; overflow: visible; overscroll-behavior-x: contain; scrollbar-width: none; padding: 2px 1px 7px; }
     .song-select { width: 100%; min-height: 40px; padding: 7px 34px 7px 11px; border: 1px solid rgba(255,239,198,.5); border-radius: 12px; background: rgba(12,29,52,.9); color: #fff4d8; font: inherit; font-size: 13px; font-weight: 700; }
     .song-select option, .song-select optgroup { color: #17253a; background: #fff8e9; }
     .difficulty-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
@@ -131,6 +131,8 @@
     .result-meta { display: flex; justify-content: center; gap: 22px; margin-bottom: 17px; color: #d9e1ec; font-size: 13px; }
     .result-meta strong { color: #fff2c8; }
     .footer-note { position: absolute; z-index: 2; bottom: 3px; left: 10px; right: 10px; color: rgba(255,246,224,.68); font-size: 9px; text-align: center; text-shadow: 0 1px 4px #071326; pointer-events: none; }
+    #menu > .footer-note { position: static; flex: none; margin: 8px 2px 2px; padding: 0 2px 4px; color: rgba(255,246,224,.88); font-size: 10px; line-height: 1.35; }
+    #app > .footer-note { display: none; }
 
     @keyframes burst { 0% { opacity: .95; transform: translate(-50%,-50%) scale(.55) rotate(-10deg); } 100% { opacity: 0; transform: translate(-50%,-50%) scale(1.22) rotate(10deg); } }
     @keyframes feedback { 0% { opacity: 0; transform: translate(-50%,-8px) scale(.86); } 18% { opacity: 1; transform: translate(-50%,0) scale(1.06); } 72% { opacity: 1; transform: translate(-50%,0) scale(1); } 100% { opacity: 0; transform: translate(-50%,3px) scale(.96); } }
@@ -205,6 +207,7 @@
 
       <p class="day-note">鉦・笛は歌の中で鳴るよ。左右の太鼓でリズムに合わせてね。</p>
       <button class="primary-button" id="startButton" type="button">祭りをはじめる</button>
+      <p class="footer-note">氷見をイメージした創作ゲームです。地区ごとの演目・装束を再現したものではありません。</p>
     </section>
 
     <section id="game" class="screen" aria-label="リズムゲーム" hidden>
@@ -282,29 +285,29 @@
       'いいリズムだね！', '提灯まで喜んでるよ！', 'もう一丁、いこう！'
     ];
     const TRACKS = [
-      { title: '工場の明日をもっと面白く HAIFF', category: '中村海産の歌', src: 'song-02.mp3', bpm: 172.25, offset: .114, duration: 29.8 },
-      { title: 'The world of Uogashi', category: '中村海産の歌', src: 'song-03.mp3', bpm: 136, offset: .021, duration: 72.08 },
-      { title: 'ひみージョ プレミアムレモン', category: '商品・PRソング', src: 'song-04.mp3', bpm: 83.5, offset: .244, duration: 63.72 },
-      { title: 'さんまみりん干しの歌', category: '商品・PRソング', src: 'song-05.mp3', bpm: 83.25, offset: .284, duration: 36.56 },
-      { title: 'uogashiの歌', category: '商品・PRソング', src: 'song-06.mp3', bpm: 123, offset: .175, duration: 41.6 },
-      { title: 'みりん干しジャムの歌', category: '商品・PRソング', src: 'song-07.mp3', bpm: 70, offset: .198, duration: 29.88 },
-      { title: 'みりん干しジャムの歌3', category: '商品・PRソング', src: 'song-08.mp3', bpm: 129, offset: .017, duration: 24.32 },
-      { title: 'みりん干しジャムの歌2', category: '商品・PRソング', src: 'song-09.mp3', bpm: 123, offset: .134, duration: 24.56 },
-      { title: '氷見鰯、言わしたる', category: '商品・PRソング', src: 'song-10.mp3', bpm: 95.75, offset: .404, duration: 32.24 },
-      { title: 'カラフトししゃもナンバーワン！', category: '商品・PRソング', src: 'song-11.mp3', bpm: 103.25, offset: .488, duration: 29.44 },
-      { title: 'ほたてみりん干し', category: '商品・PRソング', src: 'song-12.mp3', bpm: 89, offset: .042, duration: 31 },
-      { title: 'サーモンみりん干しの歌', category: '商品・PRソング', src: 'song-13.mp3', bpm: 99.5, offset: .587, duration: 33.04 },
-      { title: 'MirinboshiJAM', category: 'EDM', src: 'song-14.mp3', bpm: 107.75, offset: .049, duration: 40 },
-      { title: 'カラフトししゃもみりん干しEDM', category: 'EDM', src: 'song-15.mp3', bpm: 71.75, offset: .528, duration: 36.8 },
-      { title: 'サーモンのみりんぼしEDM', category: 'EDM', src: 'song-16.mp3', bpm: 143.5, offset: .087, duration: 31.6 },
-      { title: 'カレイのみりんぼしEDM', category: 'EDM', src: 'song-17.mp3', bpm: 143.75, offset: .026, duration: 33 },
-      { title: 'UOGASHI世界EDM', category: 'EDM', src: 'song-18.mp3', bpm: 129.25, offset: .049, duration: 45.96 },
-      { title: 'ひみのまいわしみりんぼしEDM', category: 'EDM', src: 'song-19.mp3', bpm: 71.75, offset: .155, duration: 43.56 }
+      { title: '工場の明日をもっと面白く HAIFF', category: '中村海産の歌', src: 'song-02.mp3', bpm: 171.75, offset: .040, duration: 29.8 },
+      { title: 'The world of Uogashi', category: '中村海産の歌', src: 'song-03.mp3', bpm: 136.5, offset: .070, duration: 72.08 },
+      { title: 'ひみージョ プレミアムレモン', category: '商品・PRソング', src: 'song-04.mp3', bpm: 127, offset: .140, duration: 63.72 },
+      { title: 'さんまみりん干しの歌', category: '商品・PRソング', src: 'song-05.mp3', bpm: 125.25, offset: .259, duration: 36.56 },
+      { title: 'uogashiの歌', category: '商品・PRソング', src: 'song-06.mp3', bpm: 122, offset: .000, duration: 41.6 },
+      { title: 'みりん干しジャムの歌', category: '商品・PRソング', src: 'song-07.mp3', bpm: 103.75, offset: .180, duration: 29.88 },
+      { title: 'みりん干しジャムの歌3', category: '商品・PRソング', src: 'song-08.mp3', bpm: 127.25, offset: .130, duration: 24.32 },
+      { title: 'みりん干しジャムの歌2', category: '商品・PRソング', src: 'song-09.mp3', bpm: 125, offset: .380, duration: 24.56 },
+      { title: '氷見鰯、言わしたる', category: '商品・PRソング', src: 'song-10.mp3', bpm: 95, offset: .430, duration: 32.24 },
+      { title: 'カラフトししゃもナンバーワン！', category: '商品・PRソング', src: 'song-11.mp3', bpm: 102, offset: .000, duration: 29.44 },
+      { title: 'ほたてみりん干し', category: '商品・PRソング', src: 'song-12.mp3', bpm: 88, offset: .130, duration: 31 },
+      { title: 'サーモンみりん干しの歌', category: '商品・PRソング', src: 'song-13.mp3', bpm: 100.25, offset: .080, duration: 33.04 },
+      { title: 'MirinboshiJAM', category: 'EDM', src: 'song-14.mp3', bpm: 107.5, offset: .339, duration: 40 },
+      { title: 'カラフトししゃもみりん干しEDM', category: 'EDM', src: 'song-15.mp3', bpm: 72.5, offset: .790, duration: 36.8 },
+      { title: 'サーモンのみりんぼしEDM', category: 'EDM', src: 'song-16.mp3', bpm: 72.5, offset: .810, duration: 31.6 },
+      { title: 'カレイのみりんぼしEDM', category: 'EDM', src: 'song-17.mp3', bpm: 146.75, offset: .389, duration: 33 },
+      { title: 'UOGASHI世界EDM', category: 'EDM', src: 'song-18.mp3', bpm: 130.5, offset: .439, duration: 45.96 },
+      { title: 'ひみのまいわしみりんぼしEDM', category: 'EDM', src: 'song-19.mp3', bpm: 71, offset: .429, duration: 43.56 }
     ];
     const DIFFICULTIES = {
-      easy: { label: 'かんたん', stride: 2, tolerance: .25, offbeat: false, description: '2拍ごと・判定ひろめ' },
-      normal: { label: 'ふつう', stride: 1, tolerance: .17, offbeat: false, description: '1拍ごと・標準' },
-      hard: { label: 'むずかしい', stride: 1, tolerance: .10, offbeat: true, description: '裏拍あり・判定せまめ' }
+      easy: { label: 'かんたん', stride: 2, tolerance: .25, offbeat: false, description: '2拍ごと・ゆったり' },
+      normal: { label: 'ふつう', stride: 1, tolerance: .16, offbeat: false, description: '毎拍・左右交互' },
+      hard: { label: 'むずかしい', stride: 1, tolerance: .09, offbeat: true, description: '裏拍・連打あり' }
     };
     const TRAVEL_SECONDS = 1.72;
     const TARGET_PERCENT = 20;
@@ -446,7 +449,7 @@
         if (beatIndex % difficulty.stride !== 0 || time < TRAVEL_SECONDS) continue;
         all.push({ lane: sequence % 2, time: time, state: 'pending', el: null });
         sequence += 1;
-        if (difficulty.offbeat && beatIndex % 2 === 0 && beatSeconds / 2 >= .22 && time + beatSeconds / 2 < track.duration - .12) {
+        if (difficulty.offbeat && (beatIndex % 4 === 1 || beatIndex % 4 === 3) && beatSeconds / 2 >= .15 && time + beatSeconds / 2 < track.duration - .12) {
           all.push({ lane: sequence % 2, time: time + beatSeconds / 2, state: 'pending', el: null });
           sequence += 1;
         }
@@ -743,3 +746,4 @@
   </script>
 </body>
 </html>
+  
