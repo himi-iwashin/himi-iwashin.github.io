@@ -185,6 +185,14 @@
     @media (orientation:landscape) { #app.layout-landscape { position:fixed; inset:0; width:100vw; height:100dvh; transform:none; } }
     .hit-burst { top: 80%; left: 50% !important; }
 
+    /* Restore the older horizontal rhythm: both hands travel right-to-left to one strike line. */
+    #app.layout-landscape .lane[data-lane="0"] .lane-rail,
+    #app.layout-landscape .lane[data-lane="1"] .lane-rail { left:6% !important; right:6% !important; }
+    #app.layout-landscape .lane[data-lane="0"] .hit-line,
+    #app.layout-landscape .lane[data-lane="1"] .hit-line { left:20% !important; right:auto !important; top:12% !important; bottom:12% !important; width:3px !important; height:auto !important; }
+    #app.layout-landscape .lane[data-lane="0"] .hit-burst,
+    #app.layout-landscape .lane[data-lane="1"] .hit-burst { left:20% !important; right:auto !important; }
+
 @keyframes burst { 0% { opacity: .95; transform: translate(-50%,-50%) scale(.55) rotate(-10deg); } 100% { opacity: 0; transform: translate(-50%,-50%) scale(1.22) rotate(10deg); } }
     @keyframes feedback { 0% { opacity: 0; transform: translate(-50%,-8px) scale(.86); } 18% { opacity: 1; transform: translate(-50%,0) scale(1.06); } 72% { opacity: 1; transform: translate(-50%,0) scale(1); } 100% { opacity: 0; transform: translate(-50%,3px) scale(.96); } }
     @keyframes shout { 0% { opacity: 0; transform: translate(-50%,-8px) scale(.88); } 18% { opacity: 1; transform: translate(-50%,0) scale(1.05); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%,5px) scale(.96); } }
@@ -310,7 +318,7 @@
     </div>
 
     <div id="manualModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="manualTitle" hidden>
-      <div class="modal-card manual-card"><h2 id="manualTitle">ゲームマニュアル</h2><p>流れてくる光の玉が太鼓の線に重なる瞬間、同じ側の太鼓を叩きます。</p><ul class="manual-list"><li><strong>左手・右手：</strong>それぞれ対応する画面下の太鼓をタップします。キーボードは A / D または ← / → です。</li><li><strong>タイミング：</strong>玉が光る線に重なるときに叩くと高得点。早すぎ・遅すぎるとミスになります。</li><li><strong>祭りの拍子：</strong>休符、裏拍、同じ手の連打も流れてきます。「両」と書いた玉は左右の太鼓を同時に叩きます。</li><li><strong>曲・難易度：</strong>始める前に曲と難易度を選べます。難易度が上がるとノーツが増え、判定も厳しくなります。</li><li><strong>画面の向き：</strong>トップ画面で縦画面（上下に流れる）・横画面（左右に流れる）を切り替えられます。</li><li><strong>演奏：</strong>鉦・笛の音は選んだ歌の中で鳴ります。左手・右手の太鼓をリズムに合わせて叩きます。</li></ul><div class="modal-buttons"><button class="primary-button" id="closeManualButton" type="button">ゲームにもどる</button></div></div>
+      <div class="modal-card manual-card"><h2 id="manualTitle">ゲームマニュアル</h2><p>流れてくる光の玉が太鼓の線に重なる瞬間、同じ側の太鼓を叩きます。</p><ul class="manual-list"><li><strong>左手・右手：</strong>それぞれ対応する画面下の太鼓をタップします。キーボードは A / D または ← / → です。</li><li><strong>タイミング：</strong>玉が光る線に重なるときに叩くと高得点。早すぎ・遅すぎるとミスになります。</li><li><strong>縦画面：</strong>光の玉が上から落ちます。ふつう・むずかしいでは「両」の玉が出ることがあり、その時は左右の太鼓を同じタイミングで叩きます。</li><li><strong>横画面：</strong>以前の流れに戻し、玉は右から左へ流れます。かんたんは2拍ごと、ふつうは毎拍で左右交互、むずかしいは裏拍や連打も加わります。横画面に同時押しは出ません。</li><li><strong>曲・判定：</strong>始める前に曲と難易度を選べます。難易度が上がるとノーツが増え、判定が厳しくなります。</li><li><strong>画面の向き：</strong>トップ画面で縦画面・横画面を切り替えられます。</li><li><strong>演奏：</strong>鉦・笛の音は選んだ歌の中で鳴ります。左手・右手の太鼓をリズムに合わせて叩きます。</li></ul><div class="modal-buttons"><button class="primary-button" id="closeManualButton" type="button">ゲームにもどる</button></div></div>
     </div>
 
     <div id="resultModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden>
@@ -415,9 +423,21 @@
     trackAudio.preload = 'none';
     trackAudio.playsInline = true;
 
+    function updateDifficultyDescription() {
+      const landscapeDescriptions = {
+        easy: '2拍ごと・ゆったり',
+        normal: '毎拍・左右交互',
+        hard: '裏拍・連打あり'
+      };
+      $('difficultyDescription').textContent = selectedLayout === 'landscape'
+        ? landscapeDescriptions[selectedDifficulty]
+        : DIFFICULTIES[selectedDifficulty].description;
+    }
+
     function applyLayout() {
       $('app').classList.toggle('layout-landscape', selectedLayout === 'landscape');
       document.querySelectorAll('.orientation-choice').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.layout === selectedLayout)));
+      updateDifficultyDescription();
     }
 
     function setBackground(stageIndex, timeIndex = 0) {
@@ -496,7 +516,7 @@
         button.addEventListener('click', () => {
           selectedDifficulty = button.dataset.difficulty;
           document.querySelectorAll('.difficulty-choice').forEach((choice) => choice.setAttribute('aria-pressed', String(choice === button)));
-          $('difficultyDescription').textContent = DIFFICULTIES[selectedDifficulty].description;
+          updateDifficultyDescription();
         });
       });
       document.querySelectorAll('.orientation-choice').forEach((button) => {
@@ -512,8 +532,30 @@
     function makeChart() {
       const track = TRACKS[selectedTrackIndex];
       const beatSeconds = 60 / track.bpm;
-      // Each four-beat phrase has its own call-and-response rhythm: rests, offbeats,
-      // repeated hands and occasional two-hand hits replace the old strict alternation.
+      if (selectedLayout === 'landscape') {
+        const stride = selectedDifficulty === 'easy' ? 2 : 1;
+        const addOffbeats = selectedDifficulty === 'hard';
+        const legacyChart = [];
+        let sequence = 0;
+        for (let beatIndex = 0; ; beatIndex += 1) {
+          const time = track.offset + beatIndex * beatSeconds;
+          if (time >= track.duration) break;
+          if (beatIndex % stride === 0 && time >= TRAVEL_SECONDS && time < track.duration - .12) {
+            legacyChart.push({ lane: sequence % 2, time, state: 'pending', el: null });
+            sequence += 1;
+          }
+          if (addOffbeats && (beatIndex % 4 === 1 || beatIndex % 4 === 3) && beatSeconds / 2 >= .15) {
+            const offbeatTime = time + beatSeconds / 2;
+            if (offbeatTime >= TRAVEL_SECONDS && offbeatTime < track.duration - .12) {
+              legacyChart.push({ lane: sequence % 2, time: offbeatTime, state: 'pending', el: null });
+              sequence += 1;
+            }
+          }
+        }
+        return legacyChart.sort((a, b) => a.time - b.time || a.lane - b.lane);
+      }
+      // Portrait mode uses phrase-based patterns with rests, offbeats,
+      // repeated hands and occasional two-hand hits.
       const patterns = {
         easy: [
           [[0,0],[2,1]], [[0,1],[1.5,1],[3,0]],
@@ -693,7 +735,9 @@
         note.el.style.display = 'grid';
         const progress = Math.max(0, Math.min(1, until / TRAVEL_SECONDS));
         if (selectedLayout === 'landscape') {
-          const targetX = note.lane === 0 ? (100 - TARGET_PERCENT) : TARGET_PERCENT; const startX = note.lane === 0 ? NOTE_START_PERCENT : (100 - NOTE_START_PERCENT); const x = startX + (targetX - startX) * (1 - progress);
+          const targetX = TARGET_PERCENT;
+          const startX = 100 - NOTE_START_PERCENT;
+          const x = startX + (targetX - startX) * (1 - progress);
           note.el.style.setProperty('left', x + '%', 'important');
         } else {
           const y = NOTE_START_PERCENT + (100 - TARGET_PERCENT - NOTE_START_PERCENT) * (1 - progress);
