@@ -192,7 +192,7 @@
       </section>
 
       <section class="selector-block music-selector" aria-label="歌と難易度を選ぶ">
-        <div class="section-heading"><label for="songSelect">演奏する歌</label><small>全19曲</small></div>
+        <div class="section-heading"><label for="songSelect">演奏する歌</label><small>全18曲</small></div>
         <select class="song-select" id="songSelect" aria-label="演奏する歌"></select>
         <div class="section-heading difficulty-heading"><span>難易度</span><small id="difficultyDescription">1拍ごと・標準</small></div>
         <div class="difficulty-row" id="difficultyList" role="group" aria-label="難易度">
@@ -282,25 +282,24 @@
       'いいリズムだね！', '提灯まで喜んでるよ！', 'もう一丁、いこう！'
     ];
     const TRACKS = [
-      { title: 'みりん★の歌', category: '中村海産の歌', id: '1dFgHREGo0jPp0Qlj9CO9k8K6U6gERZty', bpm: 73.75, offset: .763, duration: 125.36 },
-      { title: '工場の明日をもっと面白く HAIFF', category: '中村海産の歌', id: '1Ea3FdUqIiZUiJmzf30qfEX9Sx1_gmkMK', bpm: 172.25, offset: .114, duration: 29.8 },
-      { title: 'The world of Uogashi', category: '中村海産の歌', id: '1fUt2ieVQdbDcZ-yl3AIF0g_NSrN2Mgtp', bpm: 136, offset: .021, duration: 72.08 },
-      { title: 'ひみージョ プレミアムレモン', category: '商品・PRソング', id: '1u1-_yX24PyTuC68iub16e0Rdb3wX-Tvl', bpm: 83.5, offset: .244, duration: 63.72 },
-      { title: 'さんまみりん干しの歌', category: '商品・PRソング', id: '1LSupzNwfv26QnTKZQdots0hft9Q9vejl', bpm: 83.25, offset: .284, duration: 36.56 },
-      { title: 'uogashiの歌', category: '商品・PRソング', id: '1VO0gGaxWEzH_GyPVTRbkFmLy9aX0gB_E', bpm: 123, offset: .175, duration: 41.6 },
-      { title: 'みりん干しジャムの歌', category: '商品・PRソング', id: '1jzeu63yCk_fzO1e5chKtI6JiawNRA5zq', bpm: 70, offset: .198, duration: 29.88 },
-      { title: 'みりん干しジャムの歌3', category: '商品・PRソング', id: '1lDvh3A0W8_td6lUoErLdlJCeIL_5hZfP', bpm: 129, offset: .017, duration: 24.32 },
-      { title: 'みりん干しジャムの歌2', category: '商品・PRソング', id: '1H_dN3iz-nylaMOQ37kTY13zX9Vpyi9-4', bpm: 123, offset: .134, duration: 24.56 },
-      { title: '氷見鰯、言わしたる', category: '商品・PRソング', id: '16IFW-Wd78pqTSV9sfnA8Lg4FY6qdHoIF', bpm: 95.75, offset: .404, duration: 32.24 },
-      { title: 'カラフトししゃもナンバーワン！', category: '商品・PRソング', id: '1OQcJA86bPxkVoVmReV9GIqD9DPXxPg8D', bpm: 103.25, offset: .488, duration: 29.44 },
-      { title: 'ほたてみりん干し', category: '商品・PRソング', id: '1ppPPf2uRdiBxtsV8kbsXR2DFdJ6Y_ALc', bpm: 89, offset: .042, duration: 31 },
-      { title: 'サーモンみりん干しの歌', category: '商品・PRソング', id: '1mf05SqNApZ-V-Lt6Nqj_cw58DVknSWkF', bpm: 99.5, offset: .587, duration: 33.04 },
-      { title: 'MirinboshiJAM', category: 'EDM', id: '1d5AcGNvubr2xxCQiLHdc21Gx3DhnePo2', bpm: 107.75, offset: .049, duration: 40 },
-      { title: 'カラフトししゃもみりん干しEDM', category: 'EDM', id: '1os2HzKE5N2uaIsBKhSfojd1jbYrnLG7z', bpm: 71.75, offset: .528, duration: 36.8 },
-      { title: 'サーモンのみりんぼしEDM', category: 'EDM', id: '1V0wkQdMh9efKY_ya4n8qVq6yZrB8goPY', bpm: 143.5, offset: .087, duration: 31.6 },
-      { title: 'カレイのみりんぼしEDM', category: 'EDM', id: '1TuqLk6P7Q1S8DHH1EJ5QhxMYv6liOTl1', bpm: 143.75, offset: .026, duration: 33 },
-      { title: 'UOGASHI世界EDM', category: 'EDM', id: '1EypOC8QU6q8PYZ6EIYneQdgdCQwCirxZ', bpm: 129.25, offset: .049, duration: 45.96 },
-      { title: 'ひみのまいわしみりんぼしEDM', category: 'EDM', id: '1yAilbZzWmn1BDRPS5Go9ides6fgcPAWH', bpm: 71.75, offset: .155, duration: 43.56 }
+      { title: '工場の明日をもっと面白く HAIFF', category: '中村海産の歌', src: 'song-02.mp3', bpm: 172.25, offset: .114, duration: 29.8 },
+      { title: 'The world of Uogashi', category: '中村海産の歌', src: 'song-03.mp3', bpm: 136, offset: .021, duration: 72.08 },
+      { title: 'ひみージョ プレミアムレモン', category: '商品・PRソング', src: 'song-04.mp3', bpm: 83.5, offset: .244, duration: 63.72 },
+      { title: 'さんまみりん干しの歌', category: '商品・PRソング', src: 'song-05.mp3', bpm: 83.25, offset: .284, duration: 36.56 },
+      { title: 'uogashiの歌', category: '商品・PRソング', src: 'song-06.mp3', bpm: 123, offset: .175, duration: 41.6 },
+      { title: 'みりん干しジャムの歌', category: '商品・PRソング', src: 'song-07.mp3', bpm: 70, offset: .198, duration: 29.88 },
+      { title: 'みりん干しジャムの歌3', category: '商品・PRソング', src: 'song-08.mp3', bpm: 129, offset: .017, duration: 24.32 },
+      { title: 'みりん干しジャムの歌2', category: '商品・PRソング', src: 'song-09.mp3', bpm: 123, offset: .134, duration: 24.56 },
+      { title: '氷見鰯、言わしたる', category: '商品・PRソング', src: 'song-10.mp3', bpm: 95.75, offset: .404, duration: 32.24 },
+      { title: 'カラフトししゃもナンバーワン！', category: '商品・PRソング', src: 'song-11.mp3', bpm: 103.25, offset: .488, duration: 29.44 },
+      { title: 'ほたてみりん干し', category: '商品・PRソング', src: 'song-12.mp3', bpm: 89, offset: .042, duration: 31 },
+      { title: 'サーモンみりん干しの歌', category: '商品・PRソング', src: 'song-13.mp3', bpm: 99.5, offset: .587, duration: 33.04 },
+      { title: 'MirinboshiJAM', category: 'EDM', src: 'song-14.mp3', bpm: 107.75, offset: .049, duration: 40 },
+      { title: 'カラフトししゃもみりん干しEDM', category: 'EDM', src: 'song-15.mp3', bpm: 71.75, offset: .528, duration: 36.8 },
+      { title: 'サーモンのみりんぼしEDM', category: 'EDM', src: 'song-16.mp3', bpm: 143.5, offset: .087, duration: 31.6 },
+      { title: 'カレイのみりんぼしEDM', category: 'EDM', src: 'song-17.mp3', bpm: 143.75, offset: .026, duration: 33 },
+      { title: 'UOGASHI世界EDM', category: 'EDM', src: 'song-18.mp3', bpm: 129.25, offset: .049, duration: 45.96 },
+      { title: 'ひみのまいわしみりんぼしEDM', category: 'EDM', src: 'song-19.mp3', bpm: 71.75, offset: .155, duration: 43.56 }
     ];
     const DIFFICULTIES = {
       easy: { label: 'かんたん', stride: 2, tolerance: .25, offbeat: false, description: '2拍ごと・判定ひろめ' },
@@ -493,7 +492,7 @@
     function startMusic() {
       const track = TRACKS[selectedTrackIndex];
       trackAudio.pause();
-      trackAudio.src = 'https://drive.google.com/uc?export=download&id=' + track.id;
+      trackAudio.src = ASSET + track.src;
       trackAudio.currentTime = 0;
       trackAudio.volume = .78;
       trackAudio.muted = !soundOn;
