@@ -2,7 +2,7 @@
 (()=>{
 'use strict';
 if(window.__iwashinStaffTalkV1)return;
-if(typeof s==='undefined'||typeof detailKey==='undefined'){console.warn('[staff-talk] game state unavailable');return;}
+
 const PEOPLE={
 port:[
 {name:'浜野 亮',gender:'男性',age:58,lines:['今朝のブリ、身がきゅっと締まっとる。氷見の海の恵みやね。','仕事終わりは岸壁をひと回りするが、潮風で気持ちが切り替わるちゃ。','孫に魚の見分け方を教える約束したんや。まずは目を見てな。','晴れた日は海の向こうの立山が見えて、何度見てもええちゃ。']},
@@ -79,7 +79,7 @@ const style=document.createElement('style');style.textContent='.staffTalkBubble{
 let scene=null,facility='',staffCount=-1,nodes=[],bubbles=[],speaker=-1,lastSpeaker=-1,round=0,nextAt=0,hideAt=0,lastLines=new Map();
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),pick=(a)=>a[Math.floor(Math.random()*a.length)];
 function clear(){bubbles.forEach(x=>x.remove());bubbles=[];nodes=[];scene=null;facility='';staffCount=-1;speaker=-1;lastSpeaker=-1;round=0;}
-function sync(){const key=detailKey, b=key&&s.buildings[key], current=document.querySelector('#detail .scene');if(!b||!current||!current.isConnected){if(scene)clear();return;}const type=b.t, roster=PEOPLE[type];if(!roster)return;const count=Math.max(0,Math.min(3,b.staff|0));const found=[...current.querySelectorAll('.facilityStaff')].slice(0,count);if(!count||!found.length){if(scene)clear();return;}if(scene!==current||facility!==type||staffCount!==count){clear();scene=current;facility=type;staffCount=count;nodes=found;bubbles=nodes.map(()=>{const el=document.createElement('div');el.className='staffTalkBubble';el.hidden=true;el.setAttribute('aria-hidden','true');el.innerHTML='<span class="staffTalkName"></span><span class="staffTalkLine"></span>';scene.append(el);return el;});nextAt=Date.now()+1400;}
+function sync(){const current=document.querySelector('#detail .scene');const found=current?[...current.querySelectorAll('.facilityStaff[data-uniform]')].slice(0,3):[];const type=found[0]?.dataset.uniform,roster=PEOPLE[type],count=found.length;if(!current||!current.isConnected||!roster||!count){if(scene)clear();return;}if(scene!==current||facility!==type||staffCount!==count){clear();scene=current;facility=type;staffCount=count;nodes=found;bubbles=nodes.map(()=>{const el=document.createElement('div');el.className='staffTalkBubble';el.hidden=true;el.setAttribute('aria-hidden','true');el.innerHTML='<span class="staffTalkName"></span><span class="staffTalkLine"></span>';scene.append(el);return el;});nextAt=Date.now()+1400;}
 else if(found.length!==nodes.length){clear();scene=current;facility=type;staffCount=count;nodes=found;bubbles=nodes.map(()=>{const el=document.createElement('div');el.className='staffTalkBubble';el.hidden=true;el.setAttribute('aria-hidden','true');el.innerHTML='<span class="staffTalkName"></span><span class="staffTalkLine"></span>';scene.append(el);return el;});nextAt=Date.now()+1200;}
 else nodes=found;
 for(let i=0;i<nodes.length;i++){const r=nodes[i].getBoundingClientRect(),sr=scene.getBoundingClientRect();if(!sr.width||!sr.height)continue;const x=clamp((r.left+r.width/2-sr.left)/sr.width*100,24,76);const y=clamp((r.top-sr.top)/sr.height*100-2,20,91);bubbles[i].style.left=x+'%';bubbles[i].style.top=y+'%';}
