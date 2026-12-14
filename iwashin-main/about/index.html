@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eaf8fb">
+<meta name="description" content="イワシんってなあに？氷見の海からやってきた、みりん干しヒーローのプロフィールや物語を紹介します。">
+<title>イワシんってなあに？｜イワシんゲームパーク</title>
+<style>
+:root{--ink:#153c50;--muted:#64808d;--line:#d9edf0;--blue:#168ca6;--shadow:0 14px 32px #2363751c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:linear-gradient(180deg,#e8f8fb,#f8fcf9 48%,#fffaf0);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+a{color:inherit;text-decoration:none}
+.shell{width:min(1080px,calc(100% - 36px));margin:auto}
+header{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.03em}
+.mark{width:42px;height:42px;border-radius:15px;background:#fff;display:grid;place-items:center;box-shadow:0 6px 16px #348ba521;font-size:24px}
+.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.14em;margin-top:2px}
+.nav{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 15px;font-size:12px;font-weight:900;white-space:nowrap}
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:22px;padding:35px 52px;border:1px solid #d7edf0;border-radius:32px;background:radial-gradient(ellipse at 83% 20%,#fff4d4 0 18%,transparent 18.5%),linear-gradient(115deg,#fff,#f3fbfa 56%,#e6f7fa);box-shadow:var(--shadow);min-height:420px}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #b8e3e8;border-radius:50%;opacity:.55;pointer-events:none}
+.hero:before{width:420px;height:420px;right:-100px;bottom:-320px}
+.hero:after{width:300px;height:300px;right:-48px;bottom:-260px}
+.hero-copy{position:relative;z-index:1;min-width:0}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;color:#137b96;font-size:11px;font-weight:900;letter-spacing:.08em;background:#e7f7f8;border-radius:999px;padding:8px 12px}
+h1{font-size:clamp(36px,5.5vw,64px);line-height:1.12;letter-spacing:-.055em;margin:18px 0 12px;font-weight:950}
+h1 em{font-style:normal;color:#1493ad}
+.lead{color:#506f7c;font-size:16px;line-height:1.9;margin:0;max-width:500px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:17px 0 0;padding:0;list-style:none}
+.chips li{background:#fff;border:1px solid #dceeed;border-radius:999px;padding:7px 10px;color:#47717b;font-size:11px;font-weight:800}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px}
+.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:13px 18px;font-size:13px;font-weight:900}
+.primary{background:#ff925f;color:#fff;box-shadow:0 5px 0 #e97a4b}
+.secondary{background:#fff;border:1px solid var(--line);color:#3c7281}
+.hero-art{height:340px;position:relative;display:grid;place-items:center;z-index:1}
+.halo{position:absolute;width:245px;height:245px;border-radius:50%;background:#ffe49b;opacity:.72;right:8%;top:28px}
+.mascot{position:relative;width:min(84%,320px);height:310px;object-fit:contain;filter:drop-shadow(0 15px 13px #337d8c29);animation:float 4.5s ease-in-out infinite}
+.friend{position:absolute;width:76px;height:96px;right:0;top:15px;object-fit:contain;filter:drop-shadow(0 8px 7px #337d8c29);animation:float 3.7s ease-in-out infinite}
+.speech{position:absolute;right:0;bottom:10px;background:#fff;border:1px solid var(--line);padding:10px 13px;border-radius:15px 15px 3px 15px;font-size:12px;font-weight:900;box-shadow:var(--shadow);transform:rotate(2deg)}
+@keyframes float{50%{transform:translateY(-8px)}}
+section{margin:48px 0}
+.section-head{margin:0 4px 18px}
+.kicker{color:#188ca6;font-size:10px;font-weight:900;letter-spacing:.16em}
+h2{font-size:clamp(23px,3vw,30px);letter-spacing:-.04em;margin:5px 0 4px}
+.section-head p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fact{min-width:0;padding:17px 18px;border:1px solid #e1eeee;border-radius:19px;background:#fff;box-shadow:0 7px 20px #255c690b}
+.fact dt{color:#14839b;font-size:11px;font-weight:900;margin-bottom:7px}
+.fact dd{margin:0;font-size:14px;line-height:1.65;font-weight:800;overflow-wrap:anywhere}
+.fact .sub{display:block;color:var(--muted);font-size:11px;font-weight:600;margin-top:3px}
+.story{display:grid;grid-template-columns:.8fr 1.2fr;gap:22px;align-items:center;padding:26px;border-radius:25px;border:1px solid #d8eceb;background:linear-gradient(120deg,#f0fbfa,#fff8e8)}
+.story-art{position:relative;min-height:235px;display:grid;place-items:center;overflow:hidden}
+.story-art:before{content:"";position:absolute;width:190px;height:190px;background:#ffe8a9;border-radius:50%;opacity:.72}
+.story-art img{position:relative;width:210px;height:220px;object-fit:contain;filter:drop-shadow(0 10px 9px #337d8c29)}
+.story-copy h2{margin-top:8px}
+.story-copy p{color:#577482;font-size:14px;line-height:1.9;margin:9px 0}
+.heart{margin-top:15px;padding:14px 16px;border-radius:17px;background:#fff;border:1px solid #dceeed}
+.heart strong{display:block;color:#168ca6;font-size:13px;margin-bottom:4px}
+.heart span{color:#577482;font-size:12px;line-height:1.75}
+.guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.guide{padding:17px;border-radius:18px;background:#fff;border:1px solid #e1eeee}
+.guide b{display:block;font-size:13px;margin-bottom:5px}
+.guide span{display:block;color:#67818b;font-size:12px;line-height:1.7}
+.mission{margin-top:17px;padding:20px 22px;border-radius:20px;background:#e9f7f8;color:#276b7b;text-align:center}
+.mission small{display:block;font-size:10px;font-weight:900;letter-spacing:.12em;margin-bottom:5px}
+.mission strong{font-size:clamp(17px,3vw,23px);line-height:1.55}
+.cta{margin:45px 0 24px;padding:24px;border-radius:23px;background:#153f56;color:#fff;text-align:center}
+.cta h2{margin:0 0 7px;color:#fff}
+.cta p{margin:0 auto 16px;color:#d5e9ec;font-size:13px;line-height:1.7}
+.cta .primary{background:#ff925f}
+footer{display:flex;justify-content:space-between;gap:12px;padding:18px 4px 28px;color:#78909a;font-size:10px}
+@media(max-width:760px){.shell{width:min(100% - 24px,560px)}header{min-height:64px}.brand{gap:8px;font-size:13px}.brand small{display:none}.mark{width:38px;height:38px;font-size:22px}.nav{font-size:11px;padding:9px 12px}.hero{grid-template-columns:1fr;padding:25px 22px 15px;gap:0;min-height:0;border-radius:26px}.lead{font-size:14px}.hero-art{height:240px;margin-top:4px}.halo{width:175px;height:175px;top:20px;right:23%}.mascot{width:225px;height:220px}.friend{width:58px;height:74px;right:2%;top:5px}.speech{right:2%;bottom:5px;font-size:11px}.actions{margin-top:17px}.primary,.secondary{padding:11px 14px;font-size:12px}section{margin:35px 0}.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.fact{padding:14px;border-radius:16px}.fact dd{font-size:13px}.story{grid-template-columns:1fr;gap:7px;padding:19px;border-radius:21px}.story-art{min-height:165px}.story-art:before{width:145px;height:145px}.story-art img{width:165px;height:165px}.story-copy p{font-size:13px}.guide-grid{grid-template-columns:1fr;gap:9px}.guide{padding:14px}.cta{margin-top:34px;padding:21px 16px}footer{flex-direction:column;gap:5px}}
+@media(max-width:390px){.facts{grid-template-columns:1fr}.hero{padding-left:18px;padding-right:18px}.chips li{font-size:10px;padding:6px 8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="shell"><a class="brand" href="../" aria-label="イワシんゲームパークのメインへ"><span class="mark" aria-hidden="true">🐟</span><span>イワシんゲームパーク<small>HIMI · IWASHIN PLAY ISLAND</small></span></a><a class="nav" href="../">🐟 メインへもどる</a></header>
+<main class="shell">
+<section class="hero" aria-labelledby="intro-title"><div class="hero-copy"><span class="eyebrow">🌊 中村海産から生まれたキャラクター</span><h1 id="intro-title">はじめまして。<br><em>イワシん</em>だよ！</h1><p class="lead">イワシんは、富山県氷見市の海からやってきたイワシの男の子。みりん干しヒーローとして、魚のおいしさや氷見の魅力をみんなに伝えているよ。</p><ul class="chips"><li>🐟 イワシの男の子</li><li>🌊 氷見の海うまれ</li><li>🎂 10月4日うまれ</li></ul><div class="actions"><a class="primary" href="../#games">ゲームでいっしょにあそぶ <span aria-hidden="true">→</span></a><a class="secondary" href="#profile">プロフィールを見る ↓</a></div></div><div class="hero-art" aria-label="イワシんと仲間"><div class="halo"></div><img class="mascot" src="https://raw.githubusercontent.com/himi-iwashin/iwashin-casino/main/iwashin.webp" alt="笑顔のイワシん" onerror="this.hidden=true"><img class="friend" src="https://himi-iwashin.github.io/iwashinar/assets-webp/iwashin-cheer.webp" alt="元気に手をあげるイワシん"><div class="speech">みんなの笑顔が、<br>イワシんの元気！</div></div></section>
+<section id="profile" aria-labelledby="profile-title"><div class="section-head"><span class="kicker">IWASHIN PROFILE</span><h2 id="profile-title">イワシんプロフィール</h2><p>「イワシんって何？」に、ひと目で答えるプロフィールだよ。</p></div><dl class="facts"><div class="fact"><dt>なまえ</dt><dd>イワシん</dd></div><div class="fact"><dt>出身</dt><dd>富山県氷見市の海</dd></div><div class="fact"><dt>たんじょうび</dt><dd>10月4日<span class="sub">「いわしの日」</span></dd></div><div class="fact"><dt>どんな子？</dt><dd>明るくてやさしい、がんばりや。好奇心旺盛！</dd></div><div class="fact"><dt>おしごと</dt><dd>みりん干しヒーロー<span class="sub">氷見の魅力を伝えること</span></dd></div><div class="fact"><dt>チャームポイント</dt><dd>おなかの「みりんハート」</dd></div><div class="fact"><dt>すきなもの</dt><dd>みりん干し、子どもたちの笑顔、氷見の海</dd></div><div class="fact"><dt>ちょっと苦手</dt><dd>魚をのこすこと、海をよごすこと</dd></div><div class="fact"><dt>口ぐせ</dt><dd>「みんなの笑顔が、イワシんの元気！」</dd></div></dl></section>
+<section class="story" aria-labelledby="story-title"><div class="story-art"><img src="https://raw.githubusercontent.com/himi-iwashin/iwashin-casino/main/iwashin.webp" alt="氷見の海を思うイワシん"></div><div class="story-copy"><span class="kicker">STORY</span><h2 id="story-title">氷見の海から、みんなのところへ</h2><p>氷見の美しい海で生まれたイワシん。氷見の漁師さんや、みりん干しを作る職人さんと出会い、魚のおいしさと海の大切さを学んだよ。</p><p>「魚っておいしい！」「海ってすてき！」そんな気持ちをたくさんの人に届けるため、今日も氷見のまちを元気にかけまわっているんだ。</p><div class="heart"><strong>💙 みりんハートのひみつ</strong><span>おなかのハートが光ると、焼きたてのみりん干しが登場！みんなにおいしさと笑顔を届けるよ。</span></div></div></section>
+<section aria-labelledby="look-title"><div class="section-head"><span class="kicker">LOOK FOR IWASHIN</span><h2 id="look-title">この子がイワシん！</h2><p>見かけたら、この目印を探してね。</p></div><div class="guide-grid"><div class="guide"><b>🌊 海色の青いせなか</b><span>氷見の海を思わせる、青から水色のグラデーション。</span></div><div class="guide"><b>😊 まあるい体とにっこり笑顔</b><span>親しみやすい丸いフォルムと、くりっとした目が目印。</span></div><div class="guide"><b>💙 おなかのみりんハート</b><span>みりん干しの魅力と、みんなに届けたい元気がつまっているよ。</span></div></div><div class="mission"><small>イワシんのゆめ</small><strong>世界中の魚ぎらいな子どもを<br>ゼロにすること！</strong></div></section>
+<section class="cta" aria-labelledby="cta-title"><h2 id="cta-title">イワシんといっしょにあそぼう！</h2><p>パズルやオセロ、釣りゲームなど、イワシんと遊べるゲームがあるよ。<br>メイン画面から、好きなゲームをえらんでね。</p><a class="primary" href="../#games">ゲーム一覧へすすむ <span aria-hidden="true">→</span></a></section>
+</main>
+<footer class="shell"><span>🐟 イワシんゲームパーク</span><span>© 有限会社中村海産 · 氷見の海からこんにちは</span></footer>
+</body>
+</html>
